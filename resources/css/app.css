@@ -1,0 +1,436 @@
+/* ============================================
+   Icon Libraries (served locally via Vite)
+   ============================================ */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CSS Custom Properties & Base Styles
+   ============================================ */
+
+:root {
+    --color-primary: #2D68C4;
+    --color-secondary: #7BCAEF;
+    --color-accent: #FFB703;
+    --color-text: #161616;
+    --color-background: #F8FAFC;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+}
+
+html, body {
+    color: #161616;
+    background-color: #F8FAFC;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+* {
+    @apply transition-colors duration-300;
+}
+
+/* Custom utilities for text and background */
+.text-text {
+    @apply text-[#161616];
+}
+
+.bg-background {
+    @apply bg-[#F8FAFC];
+}
+
+/* Hover background utility */
+.hover\:bg-background:hover {
+    background-color: #F8FAFC;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(45, 104, 196, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(45, 104, 196, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   Button Styles
+   ============================================ */
+
+.btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-300 hover:shadow-lg;
+}
+
+.btn-primary:active {
+    @apply transform scale-95;
+}
+
+.btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary transition-all duration-300 hover:shadow-lg;
+}
+
+.btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-300;
+}
+
+.btn-accent {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-[#161616] font-semibold rounded-lg hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-all duration-300 hover:shadow-lg;
+}
+
+.btn-small {
+    @apply px-4 py-2 text-sm;
+}
+
+.btn-large {
+    @apply px-8 py-4 text-lg;
+}
+
+/* ============================================
+   Badge & Label Styles
+   ============================================ */
+
+.badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.badge-primary {
+    @apply badge bg-primary/10 text-primary;
+}
+
+.badge-secondary {
+    @apply badge bg-secondary/10 text-secondary;
+}
+
+.badge-success {
+    @apply badge bg-success/10 text-success;
+}
+
+.badge-warning {
+    @apply badge bg-warning/10 text-warning;
+}
+
+.badge-error {
+    @apply badge bg-error/10 text-error;
+}
+
+/* ============================================
+   Card Styles
+   ============================================ */
+
+.card {
+    @apply bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300;
+}
+
+.card-hovered {
+    @apply card hover:border-primary;
+}
+
+.card-image {
+    @apply relative overflow-hidden h-48 bg-gradient-to-br from-gray-100 to-gray-200;
+}
+
+.card-image img {
+    @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.card:hover .card-image img {
+    @apply transform scale-110;
+}
+
+.card-body {
+    @apply p-5;
+}
+
+.card-title {
+    @apply text-xl font-bold text-[#161616] mb-2;
+}
+
+.card-text {
+    @apply text-gray-600 text-sm leading-relaxed mb-4;
+}
+
+/* ============================================
+   Form Styles
+   ============================================ */
+
+.form-group {
+    @apply mb-5;
+}
+
+.form-label {
+    @apply block text-sm font-semibold text-[#161616] mb-2;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+}
+
+.form-input:hover,
+.form-textarea:hover,
+.form-select:hover {
+    @apply border-gray-400;
+}
+
+.form-textarea {
+    @apply resize-none;
+}
+
+.form-error {
+    @apply text-error text-sm mt-1 font-medium;
+}
+
+.form-success {
+    @apply text-success text-sm mt-1 font-medium;
+}
+
+.form-input:is(.error) {
+    @apply border-error focus:ring-error;
+}
+
+.form-input:is(.success) {
+    @apply border-success focus:ring-success;
+}
+
+/* ============================================
+   Header & Navigation
+   ============================================ */
+
+.header {
+    @apply bg-white shadow-md sticky top-0 z-50 transition-all duration-300;
+}
+
+.nav-link {
+    @apply text-[#161616] font-medium hover:text-primary transition-colors duration-300 relative;
+}
+
+.nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+    content: '';
+}
+
+.nav-link:hover::after {
+    @apply w-full;
+}
+
+.dropdown-menu {
+    @apply absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 opacity-0 invisible transition-all duration-300 -translate-y-2;
+}
+
+.dropdown:hover .dropdown-menu {
+    @apply opacity-100 visible translate-y-0;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+    @apply bg-surface-text text-white py-12 mt-16;
+}
+
+.footer-title {
+    @apply text-xl font-bold mb-4;
+}
+
+.footer-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-300;
+}
+
+/* ============================================
+   Sections & Layouts
+   ============================================ */
+
+.section {
+    @apply py-16 px-4 md:px-8;
+}
+
+.section-title {
+    @apply text-4xl md:text-5xl font-bold text-[#161616] text-center mb-4;
+}
+
+.section-subtitle {
+    @apply text-lg text-gray-600 text-center mb-12;
+}
+
+.container-custom {
+    @apply max-w-6xl mx-auto;
+}
+
+.grid-responsive {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+}
+
+.shadow-glow {
+    @apply shadow-lg shadow-primary/20;
+}
+
+.blur-background {
+    @apply backdrop-blur-md bg-white/80;
+}
+
+.loading-spinner {
+    @apply w-8 h-8 border-4 border-gray-300 border-t-primary rounded-full animate-spin;
+}
+
+.divider {
+    @apply h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent my-8;
+}
+
+/* ============================================
+   Responsive Utilities
+   ============================================ */
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        @apply hidden;
+    }
+}
+
+@media (min-width: 769px) {
+    .show-mobile {
+        @apply hidden;
+    }
+}
