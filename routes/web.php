@@ -90,4 +90,7 @@ Route::prefix('informasi')->group(function() {
 // Kontak Route
 Route::view('/kontak', 'pages.kontak')->name('kontak');
 
+// SPMB Route
+Route::view('/spmb', 'components.spmb')->name('spmb');
+
 require __DIR__.'/auth.php';

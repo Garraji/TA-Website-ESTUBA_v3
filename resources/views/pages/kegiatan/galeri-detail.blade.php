@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 <!-- Gallery Detail Page -->
 <section class="bg-primary text-white py-6">
     <div class="max-w-6xl mx-auto px-4">
@@ -29,4 +29,4 @@
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

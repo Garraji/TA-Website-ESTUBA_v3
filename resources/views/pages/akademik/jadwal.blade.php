@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Jadwal Pelajaran - SDN 1 Banjaran';
 
@@ -260,4 +260,4 @@ $classes = ['1', '2', '3', '4', '5', '6'];
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Prestasi - SDN 1 Banjaran';
 
@@ -158,4 +158,4 @@ $years = ['Semua', 2024, 2023, 2022];
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

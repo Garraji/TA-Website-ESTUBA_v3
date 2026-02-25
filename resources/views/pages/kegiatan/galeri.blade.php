@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Galeri - SDN 1 Banjaran';
 
@@ -320,4 +320,4 @@ $categories = ['Semua', 'Upacara', 'Olahraga', 'Seni', 'Organisasi', 'Kegiatan',
 
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Kurikulum - SDN 1 Banjaran';
 
@@ -147,4 +147,4 @@ $subjects = [
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

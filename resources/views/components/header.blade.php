@@ -131,6 +131,10 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                     </div>
                 </div>
 
+                <a href="{{ route('spmb') }}" class="ml-2 bg-secondary hover:bg-secondary/90 text-primary font-bold px-4 py-2 rounded-lg transition shadow-md hover:shadow-lg">
+                    <i class="bi bi-mortarboard mr-2"></i>SPMB
+                </a>
+
                 <!-- CTA Button -->
                 <a href="{{ route('kontak') }}" class="ml-2 bg-accent hover:bg-yellow-600 text-primary font-bold px-4 py-2 rounded-lg transition shadow-md hover:shadow-lg">
                     <i class="bi bi-envelope mr-2"></i>Hubungi
@@ -194,6 +198,10 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                         <a href="{{ route('kegiatan.ekstrakurikuler') }}" @click="mobileMenuOpen = false" class="block hover:text-secondary transition py-2">Ekstrakurikuler</a>
                     </div>
                 </details>
+
+                <a href="{{ route('spmb') }}" @click="mobileMenuOpen = false" class="block bg-secondary hover:bg-secondary/90 text-primary font-bold px-4 py-3 rounded-lg transition mt-2 text-center shadow-md hover:shadow-lg">
+                    <i class="bi bi-mortarboard mr-2"></i>SPMB
+                </a>
 
                 <a href="{{ route('kontak') }}" @click="mobileMenuOpen = false" class="block bg-accent hover:bg-yellow-600 text-primary font-bold px-4 py-3 rounded-lg transition mt-4 text-center">
                     <i class="bi bi-envelope mr-2"></i>Hubungi Kami

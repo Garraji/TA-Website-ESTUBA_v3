@@ -118,18 +118,6 @@ $galleries = [
         </div>
     @endforeach
 
-    <!-- Carousel Controls -->
-    <button @click="prev()" 
-            aria-label="Slide sebelumnya"
-            class="absolute left-6 top-1/2 -translate-y-1/2 z-30 bg-white/50 hover:bg-white text-primary p-3 rounded-full transition shadow-lg hover:shadow-xl duration-300 transform hover:scale-110">
-        <i class="bi bi-chevron-left text-xl"></i>
-    </button>
-    <button @click="next()" 
-            aria-label="Slide berikutnya"
-            class="absolute right-6 top-1/2 -translate-y-1/2 z-30 bg-white/50 hover:bg-white text-primary p-3 rounded-full transition shadow-lg hover:shadow-xl duration-300 transform hover:scale-110">
-        <i class="bi bi-chevron-right text-xl"></i>
-    </button>
-
     <!-- Dots / Indicators -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
         @foreach($heroSlides as $index => $slide)
@@ -338,6 +326,8 @@ $galleries = [
     </div>
 </section>
 
+@include('components.facilities-section')
+
 <!-- Ekstrakurikuler -->
 <section class="max-w-6xl mx-auto px-4 py-16" data-section="ekskul">
     <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Program Ekstrakurikuler</h2>
@@ -345,7 +335,7 @@ $galleries = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($extracurriculars as $index => $ekskul)
             <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer" data-anim="fade-up" data-delay="{{ $index * 110 }}">
-                <div class="mb-3 group-hover:scale-125 transition-transform duration-300"><i class="{{ $ekskul['icon'] }} text-3xl text-primary"></i></div>
+                <div class="mb-3 group-hover:scale-125 transition-transform duration-300"><i class="{{ $ekskul['icon'] }} text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors duration-200">{{ $ekskul['name'] }}</h3>
                 <p class="text-sm text-gray-600 mb-2 flex items-center gap-2">
                     <i class="bi bi-calendar3-event text-accent text-xs"></i>{{ $ekskul['day'] }}

@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Tenaga Pendidik - SDN 1 Banjaran';
 
@@ -145,4 +145,4 @@ foreach ($teachers as $teacher) {
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

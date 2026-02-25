@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Berita & Artikel - SDN 1 Banjaran';
 
@@ -239,4 +239,4 @@ $categoryColors = [
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>

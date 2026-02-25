@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
 @php
 $title = 'Kontak - SDN 1 Banjaran';
 @endphp
@@ -200,4 +200,4 @@ $title = 'Kontak - SDN 1 Banjaran';
     </div>
 </section>
 
-</x-app-layout>
+</x-layouts.app-layout>
