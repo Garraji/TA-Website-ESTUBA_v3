@@ -1,20 +1,6 @@
 <x-layouts.app-layout>
 @php
 $title = 'Prestasi - SDN 1 Banjaran';
-
-$achievements = [
-    ['year' => 2024, 'month' => 11, 'title' => 'Juara 1 Lomba Cerdas Cermat Tingkat Nasional', 'category' => 'Akademik', 'level' => 'Nasional', 'description' => 'Tim SDN 1 Banjaran meraih juara pertama dalam kompetisi cerdas cermat se-Indonesia dengan mempertahankan posisi di lima besar dari ribuan sekolah peserta. Prestasi ini membuktikan kualitas akademik dan dedikasi siswa-siswi kami dalam belajar.'],
-    ['year' => 2024, 'month' => 10, 'title' => 'Juara 1 Futsal Cabang Dinas Pendidikan', 'category' => 'Olahraga', 'level' => 'Kota', 'description' => 'Tim futsal anak laki-laki SDN 1 Banjaran berhasil mempertahankan gelar juara dalam turnamen futsal tingkat kota dengan performa yang sangat mengesankan di setiap pertandingan.'],
-    ['year' => 2024, 'month' => 9, 'title' => 'Juara 2 Karnaval Seni Rupa se-Jawa Barat', 'category' => 'Seni', 'level' => 'Provinsi', 'description' => 'Karya-karya seni rupa siswa SDN 1 Banjaran menempati urutan kedua dalam festival seni rupa tingkat provinsi, menunjukkan kreativitas dan bakat seni yang luar biasa.'],
-    ['year' => 2024, 'month' => 8, 'title' => 'Adiwiyata Sekolah (Program Lingkungan)', 'category' => 'Lingkungan', 'level' => 'Nasional', 'description' => 'SDN 1 Banjaran memperoleh sertifikasi Adiwiyata nasional karena komitmen dalam pelestarian lingkungan dan pembangunan berkelanjutan, dengan program ramah lingkungan yang komprehensif.'],
-    ['year' => 2024, 'month' => 6, 'title' => 'Juara Hafidz Quran Cabang Dinas', 'category' => 'Agama', 'level' => 'Kota', 'description' => 'Program Tahfidz Quran SDN 1 Banjaran mencapai prestasi gemilang dengan siswa meraih juara dalam kompetisi hafalan Quran tingkat kota yang diprakarsai oleh Cabang Dinas Pendidikan.'],
-    ['year' => 2024, 'month' => 5, 'title' => 'Juara Umum Pekan Olahraga Sekolah', 'category' => 'Olahraga', 'level' => 'Kota', 'description' => 'SDN 1 Banjaran meraih predikat juara umum dalam pekan olahraga pelajar tingkat kota dengan perolehan medali emas di berbagai cabang olahraga dari atletik hingga bola voli.'],
-    ['year' => 2024, 'month' => 4, 'title' => 'Juara Robot Kreatif Tingkat Nasional', 'category' => 'Teknologi', 'level' => 'Nasional', 'description' => 'Tim robotika SDN 1 Banjaran meraih juara dalam kompetisi robot kreatif nasional yang menampilkan inovasi teknologi anak-anak dalam merancang dan memprogram robot cerdas.'],
-    ['year' => 2023, 'month' => 11, 'title' => 'Sekolah Berprestasi Cabang Dinas Pendidikan', 'category' => 'Penghargaan Umum', 'level' => 'Kota', 'description' => 'SDN 1 Banjaran menerima penghargaan sebagai sekolah berprestasi dengan memberikan kontribusi terbaik dalam dunia pendidikan dasar dan pembangunan masyarakat.'],
-];
-
-$categories = ['Semua', 'Akademik', 'Olahraga', 'Seni', 'Agama', 'Lingkungan', 'Teknologi', 'Penghargaan Umum'];
-$years = ['Semua', 2024, 2023, 2022];
 @endphp
 
 <!-- Hero Section -->
@@ -30,7 +16,7 @@ $years = ['Semua', 2024, 2023, 2022];
     <div x-data="{
         selectedCategory: 'Semua',
         selectedYear: 'Semua',
-        achievements: {{ json_encode($achievements) }},
+        achievements: {{ json_encode($achievementsArray) }},
         get filteredAchievements() {
             return this.achievements.filter(a => {
                 const categoryMatch = this.selectedCategory === 'Semua' || a.category === this.selectedCategory;

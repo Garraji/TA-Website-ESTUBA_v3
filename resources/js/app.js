@@ -10,16 +10,18 @@ window.Alpine = Alpine;
 window.appState = () => {
     return {
         loading: true,
-        loadingStart: Date.now(),
         scrollY: 0,
         scrollPercentage: 0,
         mobileMenuOpen: false,
         searchOpen: false,
 
         init() {
-            setTimeout(() => {
-                this.loading = false;
-            }, Math.max(1500, 1500 - (Date.now() - this.loadingStart)));
+            const hideLoader = () => { this.loading = false; };
+            if (document.readyState === 'complete') {
+                setTimeout(hideLoader, 250);
+            } else {
+                window.addEventListener('load', () => setTimeout(hideLoader, 250));
+            }
             this.onScroll();
         },
 

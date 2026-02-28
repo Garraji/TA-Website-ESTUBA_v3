@@ -4,27 +4,33 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
+        <title>Login Admin &mdash; SDN 1 Banjaran</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    <body class="font-sans antialiased min-h-screen flex items-center justify-center"
+          style="background: linear-gradient(135deg, #1a3566 0%, #2D68C4 60%, #4a8fd4 100%);">
+        <div class="w-full max-w-sm px-4 py-8">
+            <!-- Logo / Brand -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center mx-auto shadow-lg mb-4">
+                    <i class="bi bi-mortarboard-fill text-[#1a3566] text-3xl"></i>
+                </div>
+                <h1 class="text-white text-xl font-bold">Admin Panel</h1>
+                <p class="text-blue-200/70 text-sm mt-1">SDN 1 Banjaran</p>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="px-8 pt-7 pb-8">
+                    {{ $slot }}
+                </div>
             </div>
+
+            <p class="text-center text-blue-200/50 text-xs mt-6">
+                &copy; {{ date('Y') }} SDN 1 Banjaran. Hak cipta dilindungi.
+            </p>
         </div>
     </body>
 </html>

@@ -20,59 +20,66 @@ $title = 'Kontak - SDN 1 Banjaran';
                 <h2 class="text-3xl font-bold text-primary mb-6 flex items-center gap-2">
                     <i class="fas fa-envelope text-accent"></i>Kirim Pesan
                 </h2>
-                <form x-data="formValidator()" @submit.prevent="submit()" class="space-y-4">
+
+                @if(session('success'))
+                    <div class="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg flex items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-lg"></i>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
+
+                <form action="{{ route('kontak.send') }}" method="POST" class="space-y-4">
+                    @csrf
                     <div>
                         <label class="form-label" for="nama">
                             Nama Lengkap
                             <span class="text-red-500" aria-label="required">*</span>
                         </label>
-                        <input 
-                            type="text" 
+                        <input
+                            type="text"
                             id="nama"
                             name="nama"
-                            required 
-                            aria-required="true"
-                            aria-describedby="nama-error"
-                            class="form-input"
-                            placeholder="Nama Anda"
-                            @blur="validateField($el)"
-                            @input="formData.nama = $el.value">
-                        <p id="nama-error" x-show="errors.nama" x-text="errors.nama" class="form-error-message" role="alert"></p>
+                            required
+                            value="{{ old('nama') }}"
+                            class="form-input @error('nama') border-red-500 @enderror"
+                            placeholder="Nama Anda">
+                        @error('nama')
+                            <p class="form-error-message">{{ $message }}</p>
+                        @enderror
                     </div>
-                    
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="form-label" for="email">
                                 Email
                                 <span class="text-red-500" aria-label="required">*</span>
                             </label>
-                            <input 
-                                type="email" 
+                            <input
+                                type="email"
                                 id="email"
                                 name="email"
-                                required 
-                                aria-required="true"
-                                aria-describedby="email-error"
-                                class="form-input"
-                                placeholder="email@example.com"
-                                @blur="validateField($el)"
-                                @input="formData.email = $el.value">
-                            <p id="email-error" x-show="errors.email" x-text="errors.email" class="form-error-message" role="alert"></p>
+                                required
+                                value="{{ old('email') }}"
+                                class="form-input @error('email') border-red-500 @enderror"
+                                placeholder="email@example.com">
+                            @error('email')
+                                <p class="form-error-message">{{ $message }}</p>
+                            @enderror
                         </div>
                         <div>
                             <label class="form-label" for="telepon">
                                 Nomor Telepon
                             </label>
-                            <input 
-                                type="tel" 
+                            <input
+                                type="tel"
                                 id="telepon"
                                 name="telepon"
-                                aria-describedby="telepon-error"
-                                class="form-input"
-                                placeholder="08xx-xxxx-xxxx"
-                                @blur="validateField($el)"
-                                @input="formData.telepon = $el.value">
-                            <p id="telepon-error" x-show="errors.telepon" x-text="errors.telepon" class="form-error-message" role="alert"></p>
+                                value="{{ old('telepon') }}"
+                                class="form-input @error('telepon') border-red-500 @enderror"
+                                placeholder="08xx-xxxx-xxxx">
+                            @error('telepon')
+                                <p class="form-error-message">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
 
@@ -81,22 +88,20 @@ $title = 'Kontak - SDN 1 Banjaran';
                             Subjek
                             <span class="text-red-500" aria-label="required">*</span>
                         </label>
-                        <select 
+                        <select
                             id="subjek"
                             name="subjek"
                             required
-                            aria-required="true"
-                            aria-describedby="subjek-error"
-                            class="form-input"
-                            @blur="validateField($el)"
-                            @change="formData.subjek = $el.value">
+                            class="form-input @error('subjek') border-red-500 @enderror">
                             <option value="">-- Pilih Subjek --</option>
-                            <option value="pendaftaran">Pendaftaran Siswa Baru</option>
-                            <option value="pertanyaan">Pertanyaan Umum</option>
-                            <option value="keluhan">Keluhan/Saran</option>
-                            <option value="lainnya">Lainnya</option>
+                            <option value="pendaftaran" @selected(old('subjek') === 'pendaftaran')>Pendaftaran Siswa Baru</option>
+                            <option value="pertanyaan" @selected(old('subjek') === 'pertanyaan')>Pertanyaan Umum</option>
+                            <option value="keluhan" @selected(old('subjek') === 'keluhan')>Keluhan/Saran</option>
+                            <option value="lainnya" @selected(old('subjek') === 'lainnya')>Lainnya</option>
                         </select>
-                        <p id="subjek-error" x-show="errors.subjek" x-text="errors.subjek" class="form-error-message" role="alert"></p>
+                        @error('subjek')
+                            <p class="form-error-message">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
@@ -104,40 +109,26 @@ $title = 'Kontak - SDN 1 Banjaran';
                             Pesan
                             <span class="text-red-500" aria-label="required">*</span>
                         </label>
-                        <textarea 
+                        <textarea
                             id="pesan"
-                            rows="5" 
+                            rows="5"
                             name="pesan"
-                            required 
-                            aria-required="true"
-                            aria-describedby="pesan-error pesan-counter"
-                            class="form-input"
+                            required
+                            class="form-input @error('pesan') border-red-500 @enderror"
                             placeholder="Tulis pesan Anda di sini..."
                             minlength="10"
-                            @blur="validateField($el)"
-                            @input="formData.pesan = $el.value"></textarea>
-                        <div class="flex justify-between mt-1">
-                            <p id="pesan-error" x-show="errors.pesan" x-text="errors.pesan" class="form-error-message" role="alert"></p>
-                            <p id="pesan-counter" class="text-xs text-gray-500 text-right" aria-live="polite">
-                                <span x-text="(formData.pesan || '').length"></span>/500
-                            </p>
-                        </div>
+                            maxlength="500">{{ old('pesan') }}</textarea>
+                        @error('pesan')
+                            <p class="form-error-message">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="pt-4">
-                        <button 
-                            type="submit" 
-                            class="w-full btn-primary font-bold shadow-lg hover:shadow-xl transition-all duration-200"
-                            :disabled="Object.keys(errors).length > 0"
-                            :class="Object.keys(errors).length > 0 ? 'opacity-50 cursor-not-allowed' : ''">
+                        <button
+                            type="submit"
+                            class="w-full btn-primary font-bold shadow-lg hover:shadow-xl transition-all duration-200">
                             <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
                         </button>
-                    </div>
-
-                    <!-- Success Message -->
-                    <div x-show="false" class="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.</span>
                     </div>
                 </form>
             </div>

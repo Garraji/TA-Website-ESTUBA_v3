@@ -36,7 +36,7 @@ $title = 'Tentang Kami - SDN 1 Banjaran';
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <p class="text-sm text-gray-500 font-semibold">NPSN</p>
-                        <p class="text-lg font-bold text-primary">20209150</p>
+                        <p class="text-lg font-bold text-primary">{{ $school['school_npsn'] ?? '20209150' }}</p>
                     </div>
                     <div>
                         <p class="text-sm text-gray-500 font-semibold">Status Sekolah</p>
@@ -44,52 +44,12 @@ $title = 'Tentang Kami - SDN 1 Banjaran';
                     </div>
                     <div>
                         <p class="text-sm text-gray-500 font-semibold">Akreditasi</p>
-                        <p class="text-lg font-bold text-accent">A</p>
+                        <p class="text-lg font-bold text-accent">{{ $school['school_accreditation'] ?? 'A' }}</p>
                     </div>
                     <div>
                         <p class="text-sm text-gray-500 font-semibold">Kepala Sekolah</p>
-                        <p class="text-lg font-bold text-primary">Dr. Ahmad Suryanto, S.Pd., M.Pd.</p>
+                        <p class="text-lg font-bold text-primary">{{ $principalName }}</p>
                     </div>
-                </div>
-            </div>
-
-            <!-- Visi & Misi -->
-            <div class="mb-10">
-                <h2 class="text-3xl font-bold text-primary mb-6">Visi & Misi</h2>
-                
-                <div class="mb-8">
-                    <h3 class="text-xl font-bold text-secondary mb-3">Visi</h3>
-                    <div class="bg-blue-50 border-l-4 border-primary p-4 rounded">
-                        <p class="text-gray-700 leading-relaxed italic">
-                            "Menjadi sekolah dasar unggulan yang menghasilkan generasi penerus yang berkarakter mulia, cerdas, inovatif, dan beriman kepada Tuhan Yang Maha Esa."
-                        </p>
-                    </div>
-                </div>
-
-                <div class="mb-8">
-                    <h3 class="text-xl font-bold text-secondary mb-4">Misi</h3>
-                    <ol class="space-y-3">
-                        <li class="flex items-start space-x-3">
-                            <span class="text-accent font-bold">1.</span>
-                            <span class="text-gray-700">Memberikan pendidikan yang berkualitas tinggi dengan pendekatan kurikulum modern dan holistik.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="text-accent font-bold">2.</span>
-                            <span class="text-gray-700">Mengembangkan bakat, minat, dan potensi setiap siswa melalui berbagai program internal dan eksternal.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="text-accent font-bold">3.</span>
-                            <span class="text-gray-700">Membina karakter siswa yang berakhlak mulia, disiplin, dan bertanggung jawab.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="text-accent font-bold">4.</span>
-                            <span class="text-gray-700">Menciptakan lingkungan belajar yang aman, nyaman, dan kondusif untuk semua warga sekolah.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="text-accent font-bold">5.</span>
-                            <span class="text-gray-700">Menjalin kerjasama yang harmonis dengan orang tua, masyarakat, dan stakeholder pendidikan.</span>
-                        </li>
-                    </ol>
                 </div>
             </div>
 
@@ -97,22 +57,12 @@ $title = 'Tentang Kami - SDN 1 Banjaran';
             <div>
                 <h2 class="text-3xl font-bold text-primary mb-6">Nilai-Nilai Inti</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @foreach($values as $val)
                     <div class="bg-white border-l-4 border-accent p-4 rounded">
-                        <h3 class="font-bold text-primary mb-2"><i class="bi bi-heart mr-2 text-accent text-base"></i>Religius</h3>
-                        <p class="text-sm text-gray-600">Beriman dan bertakwa kepada Tuhan Yang Maha Esa sesuai agama dan kepercayaan masing-masing.</p>
+                        <h3 class="font-bold text-primary mb-2"><i class="{{ $val['icon'] }} mr-2 text-accent text-base"></i>{{ $val['name'] }}</h3>
+                        <p class="text-sm text-gray-600">{{ $val['description'] }}</p>
                     </div>
-                    <div class="bg-white border-l-4 border-accent p-4 rounded">
-                        <h3 class="font-bold text-primary mb-2"><i class="bi bi-mortarboard mr-2 text-accent text-base"></i>Intelektual</h3>
-                        <p class="text-sm text-gray-600">Memberikan prioritas pada pembelajaran berkualitas dan pengembangan pengetahuan berkelanjutan.</p>
-                    </div>
-                    <div class="bg-white border-l-4 border-accent p-4 rounded">
-                        <h3 class="font-bold text-primary mb-2"><i class="bi bi-heart mr-2 text-accent text-base"></i>Humanis</h3>
-                        <p class="text-sm text-gray-600">Menghargai setiap individu dengan semangat kemanusiaan yang tinggi dan empati sosial.</p>
-                    </div>
-                    <div class="bg-white border-l-4 border-accent p-4 rounded">
-                        <h3 class="font-bold text-primary mb-2"><i class="bi bi-trophy mr-2 text-accent text-base"></i>Berprestasi</h3>
-                        <p class="text-sm text-gray-600">Mendorong setiap siswa meraih prestasi optimal sesuai potensi dan kemampuan mereka.</p>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -125,11 +75,11 @@ $title = 'Tentang Kami - SDN 1 Banjaran';
                 <ul class="space-y-3 text-sm">
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>
-                        <span>Berdiri sejak 1985</span>
+                        <span>Berdiri sejak {{ $school['school_established'] ?? '1985' }}</span>
                     </li>
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>
-                        <span>Terakreditasi A</span>
+                        <span>Terakreditasi {{ $school['school_accreditation'] ?? 'A' }}</span>
                     </li>
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>

@@ -1,38 +1,67 @@
 <?php
 
+use App\Http\Controllers\Admin\AchievementController;
+use App\Http\Controllers\Admin\AnnouncementController;
+use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\ContactMessageController;
+use App\Http\Controllers\Admin\CurriculumSubjectController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ExtracurricularController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\ScheduleController;
+use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\StatController;
+use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\AkademikController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KegiatanController;
+use App\Http\Controllers\KontakController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
-// Homepage
-Route::view('/', 'pages.home')->name('home');
+// ================================================================
+// PUBLIC ROUTES
+// ================================================================
 
-// Profile Routes
-Route::view('profil/tentang', 'pages.profil.tentang')->name('profil.tentang');
-Route::view('profil/visi-misi', 'pages.profil.visi-misi')->name('profil.visi-misi');
-Route::view('profil/kepala-sekolah', 'pages.profil.kepala-sekolah')->name('profil.kepala-sekolah');
-Route::view('profil/guru', 'pages.profil.guru')->name('profil.guru');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Akademik Routes
-Route::view('akademik/kurikulum', 'pages.akademik.kurikulum')->name('akademik.kurikulum');
-Route::view('akademik/jadwal', 'pages.akademik.jadwal')->name('akademik.jadwal');
-Route::view('akademik/prestasi', 'pages.akademik.prestasi')->name('akademik.prestasi');
+// Profil
+Route::prefix('profil')->group(function () {
+    Route::get('/tentang', [ProfilController::class, 'tentang'])->name('profil.tentang');
+    Route::get('/visi-misi', [ProfilController::class, 'visiMisi'])->name('profil.visi-misi');
+    Route::get('/kepala-sekolah', [ProfilController::class, 'kepalaSekolah'])->name('profil.kepala-sekolah');
+    Route::get('/guru', [ProfilController::class, 'guru'])->name('profil.guru');
+});
 
-// Kegiatan Routes
-Route::view('kegiatan/berita', 'pages.kegiatan.berita')->name('kegiatan.berita');
-Route::view('kegiatan/berita/:id', 'pages.kegiatan.berita-detail')->name('kegiatan.berita-detail');
-Route::view('kegiatan/galeri', 'pages.kegiatan.galeri')->name('kegiatan.galeri');
-Route::view('kegiatan/galeri/:id', 'pages.kegiatan.galeri-detail')->name('kegiatan.galeri-detail');
-Route::view('kegiatan/ekstrakurikuler', 'pages.kegiatan.ekstrakurikuler')->name('kegiatan.ekstrakurikuler');
+// Akademik
+Route::prefix('akademik')->group(function () {
+    Route::get('/kurikulum', [AkademikController::class, 'kurikulum'])->name('akademik.kurikulum');
+    Route::get('/jadwal', [AkademikController::class, 'jadwal'])->name('akademik.jadwal');
+    Route::get('/prestasi', [AkademikController::class, 'prestasi'])->name('akademik.prestasi');
+});
 
-// Informasi Routes
-Route::view('informasi/pengumuman', 'pages.informasi.pengumuman')->name('informasi.pengumuman');
-Route::view('informasi/download', 'pages.informasi.download')->name('informasi.download');
-Route::view('informasi/faq', 'pages.informasi.faq')->name('informasi.faq');
+// Kegiatan
+Route::prefix('kegiatan')->group(function () {
+    Route::get('/berita', [KegiatanController::class, 'berita'])->name('kegiatan.berita');
+    Route::get('/berita/{slug}', [KegiatanController::class, 'beritaDetail'])->name('kegiatan.berita.detail');
+    Route::get('/galeri', [KegiatanController::class, 'galeri'])->name('kegiatan.galeri');
+    Route::get('/galeri/{slug}', [KegiatanController::class, 'galeriDetail'])->name('kegiatan.galeri.detail');
+    Route::get('/ekstrakurikuler', [KegiatanController::class, 'ekstrakurikuler'])->name('kegiatan.ekstrakurikuler');
+});
 
-// Contact Route
-Route::view('kontak', 'pages.kontak')->name('kontak');
+// Kontak
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
+Route::post('/kontak', [KontakController::class, 'send'])->name('kontak.send');
 
-// Dashboard
+// SPMB (static)
+Route::view('/spmb', 'pages.spmb')->name('spmb');
+
+// ================================================================
+// AUTHENTICATED USER ROUTES (Breeze)
+// ================================================================
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -43,54 +72,53 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// ============================================
-// PUBLIC PAGES ROUTES - SDN 1 BANJARAN
-// ============================================
+// ================================================================
+// ADMIN ROUTES
+// ================================================================
 
-// Homepage
-Route::view('/', 'pages.home')->name('home');
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
 
-// Profil Routes
-Route::prefix('profil')->group(function() {
-    Route::view('/tentang', 'pages.profil.tentang')->name('profil.tentang');
-    Route::view('/visi-misi', 'pages.profil.visi-misi')->name('profil.visi-misi');
-    Route::view('/kepala-sekolah', 'pages.profil.kepala-sekolah')->name('profil.kepala-sekolah');
-    Route::view('/guru', 'pages.profil.guru')->name('profil.guru');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
+
+    Route::get('announcement', [AnnouncementController::class, 'edit'])->name('announcement.edit');
+    Route::put('announcement', [AnnouncementController::class, 'update'])->name('announcement.update');
+
+    Route::resource('stats', StatController::class)->except(['show']);
+    Route::resource('achievements', AchievementController::class)->except(['show']);
+    Route::resource('articles', ArticleController::class)->except(['show']);
+    Route::patch('articles/{article}/toggle', [ArticleController::class, 'toggle'])->name('articles.toggle');
+
+    Route::resource('galleries', GalleryController::class)->except(['show']);
+    Route::get('galleries/{gallery}/photos', [GalleryController::class, 'photos'])->name('galleries.photos');
+    Route::post('galleries/{gallery}/photos', [GalleryController::class, 'storePhoto'])->name('galleries.photos.store');
+    Route::delete('gallery-photos/{photo}', [GalleryController::class, 'destroyPhoto'])->name('gallery-photos.destroy');
+
+    Route::resource('teachers', TeacherController::class)->except(['show']);
+
+    Route::resource('curriculum', CurriculumSubjectController::class)
+        ->parameters(['curriculum' => 'subject'])
+        ->except(['show']);
+
+    Route::get('schedules', [ScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('schedules/{classGrade}/edit', [ScheduleController::class, 'edit'])->name('schedules.edit');
+    Route::put('schedules/{classGrade}', [ScheduleController::class, 'update'])->name('schedules.update');
+
+    Route::resource('extracurriculars', ExtracurricularController::class)->except(['show']);
+
+    Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::get('contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
+    Route::delete('contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
+
+    Route::get('settings/school-profile', [SiteSettingController::class, 'schoolProfile'])->name('settings.school-profile');
+    Route::put('settings/school-profile', [SiteSettingController::class, 'updateSchoolProfile'])->name('settings.school-profile.update');
+    Route::get('settings/vision-mission', [SiteSettingController::class, 'visionMission'])->name('settings.vision-mission');
+    Route::put('settings/vision-mission', [SiteSettingController::class, 'updateVisionMission'])->name('settings.vision-mission.update');
+    Route::get('settings/principal', [SiteSettingController::class, 'principal'])->name('settings.principal');
+    Route::put('settings/principal', [SiteSettingController::class, 'updatePrincipal'])->name('settings.principal.update');
+    Route::get('settings/spmb', [SiteSettingController::class, 'spmb'])->name('settings.spmb');
+    Route::put('settings/spmb', [SiteSettingController::class, 'updateSpmb'])->name('settings.spmb.update');
 });
 
-// Akademik Routes
-Route::prefix('akademik')->group(function() {
-    Route::view('/kurikulum', 'pages.akademik.kurikulum')->name('akademik.kurikulum');
-    Route::view('/jadwal', 'pages.akademik.jadwal')->name('akademik.jadwal');
-    Route::view('/prestasi', 'pages.akademik.prestasi')->name('akademik.prestasi');
-});
-
-// Kegiatan Routes
-Route::prefix('kegiatan')->group(function() {
-    Route::view('/berita', 'pages.kegiatan.berita')->name('kegiatan.berita');
-    Route::get('/berita/{slug}', function($slug) {
-        return view('pages.kegiatan.berita-detail', compact('slug'));
-    })->name('kegiatan.berita.detail');
-    
-    Route::view('/galeri', 'pages.kegiatan.galeri')->name('kegiatan.galeri');
-    Route::get('/galeri/{slug}', function($slug) {
-        return view('pages.kegiatan.galeri-detail', compact('slug'));
-    })->name('kegiatan.galeri.detail');
-    
-    Route::view('/ekstrakurikuler', 'pages.kegiatan.ekstrakurikuler')->name('kegiatan.ekstrakurikuler');
-});
-
-// Informasi Routes
-Route::prefix('informasi')->group(function() {
-    Route::view('/pengumuman', 'pages.informasi.pengumuman')->name('informasi.pengumuman');
-    Route::view('/download', 'pages.informasi.download')->name('informasi.download');
-    Route::view('/faq', 'pages.informasi.faq')->name('informasi.faq');
-});
-
-// Kontak Route
-Route::view('/kontak', 'pages.kontak')->name('kontak');
-
-// SPMB Route
-Route::view('/spmb', 'components.spmb')->name('spmb');
-
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

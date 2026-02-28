@@ -1,80 +1,6 @@
 <x-layouts.app-layout>
 @php
 $title = 'Berita & Artikel - SDN 1 Banjaran';
-
-$articles = [
-    [
-        'title'    => 'Pelaksanaan Tes Kesehatan Awal Tahun Ajaran',
-        'slug'     => 'tes-kesehatan',
-        'category' => 'Kesehatan',
-        'date'     => '20 Feb 2025',
-        'author'   => 'Ibu Siti Nurhaliza',
-        'image'    => 'https://picsum.photos/800/400?random=11',
-        'excerpt'  => 'Semua siswa baru telah menjalani pemeriksaan kesehatan menyeluruh oleh tim medis profesional untuk memastikan kondisi kesehatan optimal sebelum memulai kegiatan belajar.',
-        'content'  => '<p>Dalam rangka menyambut tahun ajaran baru, SDN 1 Banjaran mengadakan pemeriksaan kesehatan menyeluruh bagi seluruh siswa baru. Kegiatan ini bekerja sama dengan Puskesmas Banjaran yang menurunkan tim medis lengkap ke sekolah.</p><p class="mt-4">Pemeriksaan meliputi pengecekan tinggi dan berat badan, pemeriksaan mata, gigi, dan telinga, serta skrining tekanan darah. Sebanyak 75 siswa baru mengikuti pemeriksaan ini secara tertib dan antusias.</p><p class="mt-4">Kepala sekolah, Dr. Ahmad Suryanto, menyampaikan bahwa kesehatan siswa adalah prioritas utama sekolah. "Kami ingin memastikan setiap anak dalam kondisi prima sehingga dapat menyerap pelajaran dengan optimal," ujarnya.</p><p class="mt-4">Hasil pemeriksaan akan dikirimkan kepada orang tua masing-masing siswa sebagai bahan evaluasi dan tindak lanjut bila diperlukan.</p>',
-    ],
-    [
-        'title'    => 'Workshop Parenting untuk Orang Tua Siswa',
-        'slug'     => 'workshop-parenting',
-        'category' => 'Event',
-        'date'     => '18 Feb 2025',
-        'author'   => 'Bapak Ahmad Suryanto',
-        'image'    => 'https://picsum.photos/800/400?random=12',
-        'excerpt'  => 'Orang tua siswa diajak untuk sharing dan diskusi tentang mendampingi belajar anak di era digital dengan metode parenting modern yang efektif.',
-        'content'  => '<p>SDN 1 Banjaran menggelar Workshop Parenting bertema "Mendampingi Anak Belajar di Era Digital" yang dihadiri oleh lebih dari 120 orang tua siswa. Acara berlangsung di Aula Sekolah pada Sabtu, 18 Februari 2025.</p><p class="mt-4">Narasumber utama adalah Psikolog Pendidikan dari Universitas Pendidikan Indonesia, Dr. Hani Rahmawati, M.Psi. Beliau memaparkan strategi praktis mendampingi anak belajar di tengah gempuran gadget dan media sosial.</p><p class="mt-4">Peserta tampak antusias mengikuti sesi tanya jawab yang berlangsung interaktif. Banyak orang tua mengaku mendapat pencerahan baru mengenai cara komunikasi yang efektif dengan anak.</p><p class="mt-4">Workshop ini rencananya akan diadakan secara rutin setiap semester sebagai bagian dari program kemitraan sekolah dan keluarga.</p>',
-    ],
-    [
-        'title'    => 'Persiapan Ujian Akhir Semester 2 Sudah Dimulai',
-        'slug'     => 'persiapan-uas',
-        'category' => 'Akademik',
-        'date'     => '15 Feb 2025',
-        'author'   => 'Ibu Linda Suryani',
-        'image'    => 'https://picsum.photos/800/400?random=13',
-        'excerpt'  => 'Tim guru intensif menyiapkan soal-soal ujian yang berkualitas dan representatif untuk mengukur pemahaman siswa secara menyeluruh.',
-        'content'  => '<p>Memasuki bulan Februari, seluruh guru SDN 1 Banjaran mulai mengintensifkan persiapan Ujian Akhir Semester (UAS) 2 yang dijadwalkan berlangsung pada akhir Mei 2025. Rapat koordinasi guru dilaksanakan setiap Rabu untuk menyelaraskan materi dan kisi-kisi soal.</p><p class="mt-4">Setiap guru mata pelajaran diwajibkan menyetor kisi-kisi soal paling lambat akhir Maret. Soal akan divalidasi oleh tim kurikulum sebelum digandakan dan didistribusikan ke kelas.</p><p class="mt-4">Selain itu, sekolah juga menyelenggarakan program Bimbingan Belajar sore hari bagi siswa kelas 6 yang akan menghadapi ujian kelulusan. Program ini gratis dan dipandu langsung oleh wali kelas masing-masing.</p><p class="mt-4">Orang tua diimbau untuk turut mendukung anak belajar di rumah dan memastikan waktu istirahat yang cukup menjelang ujian.</p>',
-    ],
-    [
-        'title'    => 'Turnamen Futsal Antar Kelas Berakhir dengan Sukses',
-        'slug'     => 'turnamen-futsal',
-        'category' => 'Olahraga',
-        'date'     => '12 Feb 2025',
-        'author'   => 'Bapak Hendra Gunawan',
-        'image'    => 'https://picsum.photos/800/400?random=14',
-        'excerpt'  => 'Kelas 5 meraih juara umum dalam event olahraga terbesar sekolah dengan menampilkan permainan yang solid dan penuh semangat sportivitas.',
-        'content'  => '<p>Turnamen Futsal Antar Kelas SDN 1 Banjaran Tahun 2025 resmi berakhir pada Sabtu, 12 Februari. Ajang tahunan ini diikuti oleh 12 tim yang mewakili kelas 3 hingga kelas 6, dengan total 144 peserta.</p><p class="mt-4">Di babak final, Kelas 5 berhasil mengalahkan Kelas 6 dengan skor 3-1 dalam pertandingan yang berlangsung sengit. Kapten tim Kelas 5, Rizki Aditya, dinobatkan sebagai pemain terbaik turnamen.</p><p class="mt-4">Piala dan medali diserahkan langsung oleh Kepala Sekolah di hadapan seluruh siswa dan guru yang hadir menyaksikan final. Turnamen ini selain menjadi ajang olahraga juga mempererat kebersamaan antar kelas.</p><p class="mt-4">"Kami bangga dengan sportivitas yang ditunjukkan semua peserta. Menang atau kalah, yang terpenting adalah semangat juang dan kerja sama tim," ujar Bapak Hendra selaku penanggung jawab kegiatan.</p>',
-    ],
-    [
-        'title'    => 'Kunjungan Ke Museum Geologi Bandung',
-        'slug'     => 'kunjungan-museum',
-        'category' => 'Kegiatan',
-        'date'     => '10 Feb 2025',
-        'author'   => 'Ibu Ratna Wijaya',
-        'image'    => 'https://picsum.photos/800/400?random=15',
-        'excerpt'  => 'Siswa kelas 4 melakukan pembelajaran experiential di Museum Geologi Bandung untuk memahami formasi bumi dan sejarah alam secara langsung.',
-        'content'  => '<p>Sebanyak 60 siswa kelas 4 SDN 1 Banjaran mengunjungi Museum Geologi Bandung pada Senin, 10 Februari 2025. Kegiatan ini merupakan bagian dari program pembelajaran berbasis pengalaman (experiential learning) yang rutin diadakan setiap semester.</p><p class="mt-4">Di museum, siswa dipandu oleh pemandu wisata profesional yang menjelaskan koleksi fosil, batuan, dan peta geologi Indonesia. Siswa antusias bertanya dan mengamati berbagai spesimen yang dipajang.</p><p class="mt-4">Guru pendamping, Ibu Ratna Wijaya, menjelaskan bahwa kunjungan ini bertujuan memperkuat pemahaman siswa tentang materi IPA dan IPS yang sedang dipelajari di kelas. "Belajar langsung dari objek nyata jauh lebih berkesan dibanding hanya membaca buku," katanya.</p><p class="mt-4">Setelah kunjungan, siswa diminta membuat laporan perjalanan yang akan dikumpulkan sebagai tugas mingguan.</p>',
-    ],
-    [
-        'title'    => 'Pembentukan Pengurus OSIS 2025/2026',
-        'slug'     => 'pembentukan-osis',
-        'category' => 'Organisasi',
-        'date'     => '08 Feb 2025',
-        'author'   => 'Ibu Eva Kushandwini',
-        'image'    => 'https://picsum.photos/800/400?random=16',
-        'excerpt'  => 'Pelantikan pengurus organisasi siswa dimulai dengan upacara khidmat dan dihadiri oleh kepala sekolah serta seluruh dewan guru.',
-        'content'  => '<p>SDN 1 Banjaran resmi melantik Pengurus OSIS periode 2025/2026 dalam sebuah upacara yang khidmat pada Jumat, 8 Februari 2025. Sebanyak 15 siswa terpilih melalui proses pemilihan demokratis yang berlangsung selama dua minggu.</p><p class="mt-4">Ketua OSIS terpilih, Naila Putri Ramadhan dari Kelas 6, menyampaikan visinya untuk menjadikan OSIS sebagai wadah kreativitas dan kepemimpinan siswa. "Kami akan berusaha menghadirkan program-program yang bermanfaat dan menyenangkan bagi seluruh warga sekolah," ujarnya dalam pidato pelantikan.</p><p class="mt-4">Kepala Sekolah berpesan agar pengurus OSIS menjalankan amanah dengan penuh tanggung jawab dan menjadi teladan bagi teman-temannya. Pelantikan diakhiri dengan foto bersama dan ramah tamah.</p>',
-    ],
-];
-
-$categories = ['Semua', 'Akademik', 'Event', 'Kesehatan', 'Kegiatan', 'Olahraga', 'Organisasi'];
-
-$categoryColors = [
-    'Akademik'    => 'bg-blue-100 text-blue-700',
-    'Event'       => 'bg-purple-100 text-purple-700',
-    'Kesehatan'   => 'bg-green-100 text-green-700',
-    'Kegiatan'    => 'bg-yellow-100 text-yellow-700',
-    'Olahraga'    => 'bg-orange-100 text-orange-700',
-    'Organisasi'  => 'bg-pink-100 text-pink-700',
-];
 @endphp
 
 <!-- Hero -->
@@ -90,7 +16,7 @@ $categoryColors = [
     x-data="{
         selectedCategory: 'Semua',
         search: '',
-        articles: {{ json_encode($articles) }},
+        articles: {{ json_encode($articlesArray) }},
         get filtered() {
             return this.articles.filter(a => {
                 const matchCat  = this.selectedCategory === 'Semua' || a.category === this.selectedCategory;
@@ -219,16 +145,16 @@ $categoryColors = [
             <div class="bg-white rounded-2xl shadow-sm p-5">
                 <h3 class="font-bold text-primary mb-3"><i class="bi bi-clock mr-2 text-accent"></i>Artikel Terbaru</h3>
                 <ul class="space-y-3">
-                    @foreach(array_slice($articles, 0, 4) as $article)
+                    @foreach($recentArticles as $article)
                         <li class="flex gap-3 group">
-                            <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}"
+                            <img src="{{ $article->image_url }}" alt="{{ $article->title }}"
                                  class="w-14 h-14 object-cover rounded-lg flex-shrink-0">
                             <div>
-                                <a href="/kegiatan/berita/{{ $article['slug'] }}"
+                                <a href="{{ route('kegiatan.berita.detail', $article->slug) }}"
                                    class="text-xs font-semibold text-gray-700 group-hover:text-primary transition line-clamp-2">
-                                    {{ $article['title'] }}
+                                    {{ $article->title }}
                                 </a>
-                                <p class="text-xs text-gray-400 mt-0.5">{{ $article['date'] }}</p>
+                                <p class="text-xs text-gray-400 mt-0.5">{{ $article->formatted_date }}</p>
                             </div>
                         </li>
                     @endforeach

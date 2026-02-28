@@ -1,17 +1,6 @@
 <x-layouts.app-layout>
 @php
 $title = 'Kurikulum - SDN 1 Banjaran';
-
-$subjects = [
-    ['name' => 'Bahasa Indonesia', 'icon' => 'bi bi-book-half', 'description' => 'Pengembangan kemampuan berbahasa, literasi, dan apresiasi sastra Indonesia', 'grade' => '1-6', 'hours' => '10 jam/minggu'],
-    ['name' => 'Matematika', 'icon' => 'bi bi-calculator', 'description' => 'Penalaran matematika, problem solving, dan aplikasi konsep dalam kehidupan', 'grade' => '1-6', 'hours' => '10 jam/minggu'],
-    ['name' => 'Sains (IPA)', 'icon' => 'bi bi-droplet', 'description' => 'Eksplorasi dunia alam, eksperimen, dan pemahaman fenomena ilmiah', 'grade' => '1-6', 'hours' => '8 jam/minggu'],
-    ['name' => 'Ilmu Pengetahuan Sosial', 'icon' => 'bi bi-globe2', 'description' => 'Memahami masyarakat, budaya, dan hubungan sosial dalam konteks historis', 'grade' => '1-6', 'hours' => '8 jam/minggu'],
-    ['name' => 'Bahasa Inggris', 'icon' => 'bi bi-globe2', 'description' => 'Komunikasi global, listening, speaking, reading, dan writing', 'grade' => '1-6', 'hours' => '6 jam/minggu'],
-    ['name' => 'Pendidikan Jasmani', 'icon' => 'bi bi-lightning-charge', 'description' => 'Pengembangan motorik, kesehatan, dan semangat sportivitas', 'grade' => '1-6', 'hours' => '4 jam/minggu'],
-    ['name' => 'Seni Rupa', 'icon' => 'bi bi-palette', 'description' => 'Kreativitas visual, apresiasi seni, dan teknik melukis serta kerajinan', 'grade' => '1-6', 'hours' => '4 jam/minggu'],
-    ['name' => 'Pendidikan Agama', 'icon' => 'bi bi-building', 'description' => 'Nilai-nilai spiritual, moral, dan ajaran agama sesuai kepercayaan masing-masing', 'grade' => '1-6', 'hours' => '2 jam/minggu'],
-];
 @endphp
 
 <!-- Hero Section -->
@@ -84,13 +73,13 @@ $subjects = [
         @foreach($subjects as $subject)
             <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
                 <div class="flex items-start space-x-4">
-                    <div><i class="{{ $subject['icon'] }} text-2xl text-accent"></i></div>
+                    <div><i class="{{ $subject->icon }} text-2xl text-accent"></i></div>
                     <div class="flex-1">
-                        <h3 class="font-bold text-primary text-lg mb-2">{{ $subject['name'] }}</h3>
-                        <p class="text-sm text-gray-600 mb-3">{{ $subject['description'] }}</p>
+                        <h3 class="font-bold text-primary text-lg mb-2">{{ $subject->name }}</h3>
+                        <p class="text-sm text-gray-600 mb-3">{{ $subject->description }}</p>
                         <div class="flex items-center justify-between text-xs text-secondary font-semibold">
-                            <span><i class="bi bi-book mr-1"></i>Kelas {{ $subject['grade'] }}</span>
-                            <span>⏰ {{ $subject['hours'] }}</span>
+                            <span><i class="bi bi-book mr-1"></i>Kelas {{ $subject->grade }}</span>
+                            <span>⏰ {{ $subject->hours_per_week }} jam/minggu</span>
                         </div>
                     </div>
                 </div>

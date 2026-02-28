@@ -17,14 +17,16 @@ $title = 'Kepala Sekolah - SDN 1 Banjaran';
         <!-- Profile Card -->
         <div class="lg:col-span-1">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="https://picsum.photos/400/500?random=200" alt="Dr. Ahmad Suryanto" class="w-full h-96 object-cover">
+                <div class="bg-gradient-to-br from-primary to-secondary flex items-center justify-center h-56">
+                    <div class="w-28 h-28 rounded-full bg-white/20 flex items-center justify-center text-white text-5xl font-bold">
+                        {{ strtoupper(substr($principal['principal_name'] ?? 'A', 0, 1)) }}
+                    </div>
+                </div>
                 <div class="p-6 text-center">
-                    <h3 class="text-2xl font-bold text-primary mb-1">Dr. Ahmad Suryanto</h3>
-                    <p class="text-secondary font-semibold mb-4">S.Pd., M.Pd.</p>
+                    <h3 class="text-2xl font-bold text-primary mb-1">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</h3>
+                    <p class="text-secondary font-semibold mb-4">{{ $principal['principal_title'] ?? '' }}</p>
                     <div class="space-y-3 text-sm text-gray-600">
-                        <p><strong>Tugas Mulai:</strong> 1 Januari 2020</p>
-                        <p><strong>Pendidikan Terakhir:</strong> S3 Pendidikan</p>
-                        <p><strong>Pengalaman:</strong> 25 Tahun</p>
+                        <p><strong>Kepala Sekolah Sejak:</strong> {{ $principal['principal_since'] ?? '' }}</p>
                     </div>
                 </div>
             </div>
@@ -54,33 +56,33 @@ $title = 'Kepala Sekolah - SDN 1 Banjaran';
             <!-- Profil Singkat -->
             <div>
                 <h2 class="text-3xl font-bold text-primary mb-4">Profil Singkat</h2>
-                <p class="text-gray-700 leading-relaxed mb-4">
-                    <strong>Dr. Ahmad Suryanto, S.Pd., M.Pd.</strong> adalah pemimpin yang berpengalaman lebih dari 25 tahun di dunia pendidikan. Sebagai kepala SDN 1 Banjaran sejak 2020, beliau membawa visi transformasi pendidikan yang holistik dan berkelanjutan. 
-                </p>
                 <p class="text-gray-700 leading-relaxed">
-                    Dengan latar belakang akademis yang kuat dan pengalaman mengelola berbagai institusi pendidikan, Dr. Ahmad memiliki komitmen yang dalam untuk meningkatkan kualitas pembelajaran dan pengembangan karakter siswa. Gaya kepemimpinannya yang inspiratif dan collaborative telah membawa SDN 1 Banjaran meraih banyak prestasi gemilang.
+                    {{ $principal['principal_bio'] ?? '' }}
                 </p>
             </div>
+
+            <!-- Sambutan Kepala Sekolah -->
+            @if(!empty($principal['principal_greeting']))
+            <div>
+                <h2 class="text-2xl font-bold text-primary mb-4">Sambutan Kepala Sekolah</h2>
+                <blockquote class="border-l-4 border-accent pl-5 py-2 bg-yellow-50 rounded-r-xl">
+                    <p class="text-gray-700 leading-relaxed italic whitespace-pre-line">{{ $principal['principal_greeting'] }}</p>
+                </blockquote>
+            </div>
+            @endif
 
             <!-- Riwayat Pendidikan -->
             <div>
                 <h2 class="text-2xl font-bold text-primary mb-4">Riwayat Pendidikan</h2>
                 <div class="space-y-4">
+                    @forelse($education as $edu)
                     <div class="border-l-4 border-accent p-4">
-                        <p class="font-bold text-primary">S3 Pendidikan (Doktor)</p>
-                        <p class="text-sm text-gray-600">Universitas Indonesia | 2015-2018</p>
-                        <p class="text-sm text-gray-700 mt-1">Spesialisasi: Manajemen Pendidikan dan Kepemimpinan Sekolah</p>
+                        <p class="font-bold text-primary">{{ $edu['degree'] }}</p>
+                        <p class="text-sm text-gray-600">{{ $edu['institution'] }} | {{ $edu['year'] }}</p>
                     </div>
-                    <div class="border-l-4 border-accent p-4">
-                        <p class="font-bold text-primary">S2 Pendidikan (Master)</p>
-                        <p class="text-sm text-gray-600">Universitas Pendidikan Indonesia | 2010-2013</p>
-                        <p class="text-sm text-gray-700 mt-1">Spesialisasi: Administrasi Pendidikan</p>
-                    </div>
-                    <div class="border-l-4 border-accent p-4">
-                        <p class="font-bold text-primary">S1 Pendidikan (Sarjana)</p>
-                        <p class="text-sm text-gray-600">Universitas Negeri Bandung | 1999-2003</p>
-                        <p class="text-sm text-gray-700 mt-1">Spesialisasi: Pendidikan Umum</p>
-                    </div>
+                    @empty
+                    <p class="text-gray-500 text-sm italic">Data belum tersedia.</p>
+                    @endforelse
                 </div>
             </div>
 
@@ -88,21 +90,14 @@ $title = 'Kepala Sekolah - SDN 1 Banjaran';
             <div>
                 <h2 class="text-2xl font-bold text-primary mb-4">Pengalaman Kerja</h2>
                 <div class="space-y-4">
+                    @forelse($career as $job)
                     <div class="border-l-4 border-primary p-4 bg-background rounded">
-                        <p class="font-bold text-primary">Kepala Sekolah</p>
-                        <p class="text-sm text-gray-600">SDN 1 Banjaran | 2020 - Sekarang</p>
-                        <p class="text-sm text-gray-700 mt-1">Memimpin transformasi kurikulum, meningkatkan prestasi, dan mengembangkan fasilitas sekolah.</p>
+                        <p class="font-bold text-primary">{{ $job['position'] }}</p>
+                        <p class="text-sm text-gray-600">{{ $job['institution'] }} | {{ $job['year'] }}</p>
                     </div>
-                    <div class="border-l-4 border-primary p-4 bg-background rounded">
-                        <p class="font-bold text-primary">Wakil Kepala Sekolah</p>
-                        <p class="text-sm text-gray-600">SDN Sukagalih | 2015-2020</p>
-                        <p class="text-sm text-gray-700 mt-1">Mengelola kurikulum, pengembangan staf, dan program ekstrakurikuler.</p>
-                    </div>
-                    <div class="border-l-4 border-primary p-4 bg-background rounded">
-                        <p class="font-bold text-primary">Guru Kelas VI</p>
-                        <p class="text-sm text-gray-600">SD Cikao | 2003-2015</p>
-                        <p class="text-sm text-gray-700 mt-1">Pembelajaran di kelas, bimbingan siswa, dan koordinasi dengan orang tua.</p>
-                    </div>
+                    @empty
+                    <p class="text-gray-500 text-sm italic">Data belum tersedia.</p>
+                    @endforelse
                 </div>
             </div>
 
@@ -129,13 +124,6 @@ $title = 'Kepala Sekolah - SDN 1 Banjaran';
                 </div>
             </div>
 
-            <!-- Filosofi Kepemimpinan -->
-            <div class="bg-primary text-white rounded-lg p-8">
-                <h3 class="text-2xl font-bold mb-4">Filosofi Kepemimpinan</h3>
-                <p class="text-base leading-relaxed">
-                    "Kepemimpinan yang baik bukanlah tentang memerintah, tetapi tentang melayani dengan hati. Saya percaya bahwa setiap siswa memiliki potensi unik yang perlu digali dan dikembangkan dengan penuh ketulusan. Tugas kita sebagai pendidik adalah menciptakan lingkungan yang aman, mendukung, dan inspiratif sehingga mereka dapat tumbuh menjadi individu yang berguna bagi masyarakat."
-                </p>
-            </div>
         </div>
     </div>
 </section>

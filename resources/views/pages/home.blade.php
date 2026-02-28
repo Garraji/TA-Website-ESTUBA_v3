@@ -1,80 +1,4 @@
 <x-layouts.app-layout>
-<!-- Mock Data -->
-@php
-$heroSlides = [
-    [
-        'title' => 'Selamat Datang di SDN 1 Banjaran',
-        'subtitle' => 'Wujudkan Potensi Penuh Anak Anda dengan Pendidikan Berkualitas',
-        'image' => 'https://picsum.photos/1920/600?random=1'
-    ],
-    [
-        'title' => 'Prestasi Unggulan',
-        'subtitle' => 'Raih Juara Nasional 2024 - Lomba Cerdas Cermat',
-        'image' => 'https://picsum.photos/1920/600?random=2'
-    ],
-    [
-        'title' => 'Aktivitas Seru',
-        'subtitle' => 'Program Ekstrakurikuler yang Mengembangkan Potensi Anak',
-        'image' => 'https://picsum.photos/1920/600?random=3'
-    ]
-];
-
-
-// ============================================
-// PENGUMUMAN TERBARU - Edit bagian ini untuk update notifikasi
-// Ganti 'active' => true untuk aktifkan, false untuk sembunyikan
-// ============================================
-$announcement = [
-    'active'  => false,
-    'text'    => '',
-    'link'    => '#',
-    'label'   => '',
-    'type'    => 'info',
-];
-
-$achievements = [
-    ['title' => 'Juara 1 Lomba Cerdas Cermat', 'category' => 'Akademik', 'level' => 'Nasional', 'date' => '15 Nov 2024', 'description' => 'Prestasi gemilang tim SDN 1 Banjaran di ajang tingkat nasional'],
-    ['title' => 'Juara 1 Futsal Cabang Dinas', 'category' => 'Olahraga', 'level' => 'Kota', 'date' => '10 Nov 2024', 'description' => 'Tim futsal kami mempertahankan gelar juara di tingkat kota'],
-    ['title' => 'Juara 2 Karnaval Seni Rupa', 'category' => 'Seni', 'level' => 'Provinsi', 'date' => '05 Nov 2024', 'description' => 'Karya seni anak-anak SDN 1 diakui di tingkat provinsi'],
-    ['title' => 'Juara Hafidz Quran', 'category' => 'Agama', 'level' => 'Kota', 'date' => '01 Nov 2024', 'description' => 'Program tahfidz quran mencapai prestasi gemilang']
-];
-
-$news = [
-    ['title' => 'Pelaksanaan Tes Kesehatan Awal Tahun Ajaran', 'category' => 'Kesehatan', 'excerpt' => 'Semua siswa baru telah menjalani pemeriksaan kesehatan menyeluruh...', 'date' => '20 Feb 2025'],
-    ['title' => 'Workshop Parenting untuk Orang Tua', 'category' => 'Event', 'excerpt' => 'Orang tua siswa diajak sharing tentang mendampingi belajar anak...', 'date' => '18 Feb 2025'],
-    ['title' => 'Persiapan Ujian Akhir Semester 2', 'category' => 'Akademik', 'excerpt' => 'Tim guru intensif menyiapkan soal-soal ujian yang berkualitas...', 'date' => '15 Feb 2025'],
-    ['title' => 'Turnamen Futsal Antar Kelas Berakhir', 'category' => 'Olahraga', 'excerpt' => 'Kelas 5B meraih juara umum dalam event olahraga terbesar...', 'date' => '12 Feb 2025'],
-    ['title' => 'Kunjungan Ke Museum Geologi Bandung', 'category' => 'Kegiatan', 'excerpt' => 'Siswa kelas 4 melakukan pembelajaran experiential di museum...', 'date' => '10 Feb 2025'],
-    ['title' => 'Pembentukan Pengurus OSIS 2025/2026', 'category' => 'Organisasi', 'excerpt' => 'Pelantikan pengurus organisasi siswa dimulai dengan upacara khidmat...', 'date' => '08 Feb 2025']
-];
-
-$extracurriculars = [
-    ['name' => 'Pramuka', 'day' => 'Jum\'at', 'time' => '14:00-16:00', 'icon' => 'bi bi-tree'],
-    ['name' => 'Tahfidz Quran', 'day' => 'Senin & Rabu', 'time' => '13:00-14:00', 'icon' => 'bi bi-book-half'],
-    ['name' => 'Futsal', 'day' => 'Selasa & Kamis', 'time' => '15:00-16:30', 'icon' => 'bi bi-lightning-charge'],
-    ['name' => 'Melukis', 'day' => 'Rabu', 'time' => '14:00-15:30', 'icon' => 'bi bi-palette'],
-    ['name' => 'Robotika', 'day' => 'Senin', 'time' => '15:00-16:30', 'icon' => 'bi bi-cpu'],
-    ['name' => 'Tari Tradisional', 'day' => 'Kamis', 'time' => '13:00-14:30', 'icon' => 'bi bi-music-note']
-];
-
-$stats = [
-    ['number' => 450, 'label' => 'Siswa Aktif'],
-    ['number' => 35, 'label' => 'Tenaga Pendidik'],
-    ['number' => 120, 'label' => 'Prestasi Diraih'],
-    ['number' => 1985, 'label' => 'Tahun Berdiri']
-];
-
-$galleries = [
-    'Upacara Bendera Setiap Senin',
-    'Field Trip ke Taman Safari',
-    'Pelantikan OSIS 2025',
-    'Acara Hari Olahraga',
-    'Workshop Literasi Digital',
-    'Pentas Seni Akhir Tahun',
-    'Gathering Orang Tua Murid',
-    'Kelas Bersih Program Lingkungan'
-];
-@endphp
 
 <!-- Hero Section - Carousel -->
 <section class="relative w-full h-screen overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()">
@@ -82,34 +6,34 @@ $galleries = [
         <div class="absolute inset-0 w-full h-full bg-gray-300 transition-opacity duration-1000 ease-in-out" 
              :class="currentSlide === {{ $index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'"
              :key="'slide-' + {{ $index }}">
-            <img src="{{ $slide['image'] }}" 
-                 alt="{{ $slide['title'] }}" 
+            <img src="{{ $slide->image_url }}" 
+                 alt="{{ $slide->title }}" 
                  class="w-full h-full object-cover"
                  loading="lazy">
             <div class="absolute inset-0 bg-black/40"></div>
             <div class="absolute inset-0 flex items-center justify-center">
                 <div class="text-center text-white max-w-3xl mx-auto px-4 ">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">{{ $slide['title'] }}</h1>
-                    <p class="text-lg md:text-2xl mb-8 drop-shadow-lg">{{ $slide['subtitle'] }}</p>
-                    @if($announcement['active'])
-                    <a href="{{ $announcement['link'] }}" 
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
+                    <p class="text-lg md:text-2xl mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
+                    @if($announcement->is_active)
+                    <a href="{{ $announcement->link }}" 
                        class="inline-flex items-center gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-5 py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-sm">
                         {{-- Dot animasi --}}
                         <span class="relative flex-shrink-0 w-3 h-3">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75
-                                @if($announcement['type'] === 'success') bg-green-400
-                                @elseif($announcement['type'] === 'warning') bg-yellow-400
+                                @if($announcement->type === 'success') bg-green-400
+                                @elseif($announcement->type === 'warning') bg-yellow-400
                                 @else bg-blue-300 @endif"></span>
                             <span class="relative inline-flex rounded-full w-3 h-3
-                                @if($announcement['type'] === 'success') bg-green-400
-                                @elseif($announcement['type'] === 'warning') bg-yellow-300
+                                @if($announcement->type === 'success') bg-green-400
+                                @elseif($announcement->type === 'warning') bg-yellow-300
                                 @else bg-blue-300 @endif"></span>
                         </span>
                         {{-- Teks notifikasi --}}
-                        <span class="text-sm font-medium italic truncate">{{ $announcement['text'] }}</span>
+                        <span class="text-sm font-medium italic truncate">{{ $announcement->text }}</span>
                         {{-- Label tombol --}}
                         <span class="flex-shrink-0 bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full group-hover:bg-yellow-400 transition-colors duration-200">
-                            {{ $announcement['label'] }} →
+                            {{ $announcement->label }} →
                         </span>
                     </a>
                     @endif
@@ -138,8 +62,8 @@ $galleries = [
             @foreach($stats as $index => $stat)
                 <div class="text-center text-white group"
                      data-counter="true"
-                     data-target="{{ $stat['number'] }}"
-                     data-label="{{ $stat['label'] }}"
+                     data-target="{{ $stat->number }}"
+                     data-label="{{ $stat->label }}"
                      data-index="{{ $index }}">
                     <!-- Icon -->
                     <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
@@ -155,12 +79,12 @@ $galleries = [
                     </div>
                     <!-- Number -->
                     <div class="text-3xl font-bold mb-1 tabular-nums">
-                        <span class="counter-value">0</span>@if(strpos($stat['label'], 'Tahun') === false)<span class="text-yellow-300">+</span>@endif
+                        <span class="counter-value">0</span>@if(strpos($stat->label, 'Tahun') === false)<span class="text-yellow-300">+</span>@endif
                     </div>
                     <!-- Divider -->
                     <div class="w-8 h-0.5 bg-yellow-300 mx-auto my-2 rounded-full counter-bar" style="transform: scaleX(0); transform-origin: left;"></div>
                     <!-- Label -->
-                    <p class="text-sm font-semibold text-blue-100">{{ $stat['label'] }}</p>
+                    <p class="text-sm font-semibold text-blue-100">{{ $stat->label }}</p>
                 </div>
             @endforeach
         </div>
@@ -267,11 +191,12 @@ $galleries = [
             @foreach($achievements as $index => $achievement)
                 <div class="transition-all duration-500 hover:-translate-y-2" data-anim="fade-up" data-delay="{{ $index * 130 }}">
                     @include('components.achievement-card', [
-                        'title' => $achievement['title'],
-                        'category' => $achievement['category'],
-                        'level' => $achievement['level'],
-                        'date' => $achievement['date'],
-                        'description' => $achievement['description']
+                        'title' => $achievement->title,
+                        'category' => $achievement->category,
+                        'level' => $achievement->level,
+                        'date' => $achievement->date_label,
+                        'description' => $achievement->description,
+                        'photo' => $achievement->photo_url,
                     ])
                 </div>
             @endforeach
@@ -284,13 +209,13 @@ $galleries = [
     <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Berita Terbaru</h2>
     <p class="text-center text-gray-600 mb-12">Update terkini dan informasi seputar kegiatan SDN 1 Banjaran</p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @foreach(array_slice($news, 0, 6) as $index => $item)
+        @foreach($news->take(6) as $index => $item)
             <div class="transition-all duration-500" data-anim="fade-up" data-delay="{{ $index * 120 }}">
                 @include('components.news-card', [
-                    'title' => $item['title'],
-                    'category' => $item['category'],
-                    'excerpt' => $item['excerpt'],
-                    'date' => $item['date'],
+                    'title' => $item->title,
+                    'category' => $item->category,
+                    'excerpt' => $item->excerpt,
+                    'date' => $item->formatted_date,
                     'link' => route('kegiatan.berita')
                 ])
             </div>
@@ -309,11 +234,11 @@ $galleries = [
         <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Galeri Kegiatan</h2>
         <p class="text-center text-gray-600 mb-12">Momen-momen berharga dari berbagai kegiatan sekolah</p>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            @foreach(array_slice($galleries, 0, 8) as $index => $gallery)
+            @foreach($galleries->take(8) as $index => $gallery)
                 <div class="transition-all duration-300" data-anim="scale-up" data-delay="{{ $index * 90 }}">
                     @include('components.gallery-card', [
-                        'title' => $gallery,
-                        'imageCount' => rand(5, 10)
+                        'title' => $gallery->title,
+                        'imageCount' => $gallery->photos_count ?? $gallery->photos()->count()
                     ])
                 </div>
             @endforeach
@@ -335,13 +260,13 @@ $galleries = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($extracurriculars as $index => $ekskul)
             <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer" data-anim="fade-up" data-delay="{{ $index * 110 }}">
-                <div class="mb-3 group-hover:scale-125 transition-transform duration-300"><i class="{{ $ekskul['icon'] }} text-3xl text-accent"></i></div>
-                <h3 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors duration-200">{{ $ekskul['name'] }}</h3>
+                <div class="mb-3 group-hover:scale-125 transition-transform duration-300"><i class="{{ $ekskul->icon }} text-3xl text-accent"></i></div>
+                <h3 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors duration-200">{{ $ekskul->name }}</h3>
                 <p class="text-sm text-gray-600 mb-2 flex items-center gap-2">
-                    <i class="bi bi-calendar3-event text-accent text-xs"></i>{{ $ekskul['day'] }}
+                    <i class="bi bi-calendar3-event text-accent text-xs"></i>{{ $ekskul->day }}
                 </p>
                 <p class="text-sm text-secondary font-semibold flex items-center gap-2">
-                    <i class="bi bi-clock text-accent text-xs"></i>{{ $ekskul['time'] }}
+                    <i class="bi bi-clock text-accent text-xs"></i>{{ $ekskul->time_slot }}
                 </p>
             </div>
         @endforeach
@@ -559,7 +484,7 @@ $galleries = [
     function heroCarousel() {
         return {
             currentSlide: 0,
-            slides: {{ count($heroSlides) }},
+            slides: {{ $heroSlides->count() }},
             autoPlayInterval: null,
             
             init() {

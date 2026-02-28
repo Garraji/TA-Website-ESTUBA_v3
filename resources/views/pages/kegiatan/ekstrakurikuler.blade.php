@@ -1,21 +1,6 @@
 <x-layouts.app-layout>
 @php
 $title = 'Ekstrakurikuler - SDN 1 Banjaran';
-
-$extracurriculars = [
-    ['name' => 'Pramuka', 'day' => 'Jumat pukul 14:00-16:00', 'instructor' => 'Bapak Sugeng', 'icon' => 'bi bi-tree', 'description' => 'Program kepramukaan mengembangkan karakter, disiplin, dan jiwa gotong royong siswa'],
-    ['name' => 'Tahfidz Quran', 'day' => 'Senin & Rabu pukul 13:00-14:00', 'instructor' => 'Bapak Dede', 'icon' => 'bi bi-book-open', 'description' => 'Program hafalan Quran untuk memperdalam pemahaman agama dan membina budi pekerti'],
-    ['name' => 'Futsal', 'day' => 'Selasa & Kamis pukul 15:00-16:30', 'instructor' => 'Bapak Hendra', 'icon' => 'bi bi-dribbble', 'description' => 'Latihan futsal untuk mengembangkan kemampuan olahraga dan kerja sama tim'],
-    ['name' => 'Melukis', 'day' => 'Rabu pukul 14:00-15:30', 'instructor' => 'Ibu Eva', 'icon' => 'bi bi-palette', 'description' => 'Kelas seni rupa untuk mengembangkan kreativitas dan ekspresi diri melalui melukis'],
-    ['name' => 'Robotika', 'day' => 'Senin pukul 15:00-16:30', 'instructor' => 'Bapak Arif', 'icon' => 'bi bi-cpu', 'description' => 'Program robotika dan coding untuk mempersiapkan siswa menghadapi era digital'],
-    ['name' => 'Tari Tradisional', 'day' => 'Kamis pukul 13:00-14:30', 'instructor' => 'Ibu Cheryl', 'icon' => 'bi bi-music-note', 'description' => 'Pembelajaran tari tradisional Indonesia untuk melestarikan budaya lokal'],
-    ['name' => 'Musik Angklung', 'day' => 'Selasa pukul 14:00-15:30', 'instructor' => 'Bapak Rino', 'icon' => 'bi bi-music-note-beamed', 'description' => 'Program musik tradisional untuk mengembangkan bakat musik dan apresiasi budaya'],
-    ['name' => 'Debat Bahasa', 'day' => 'Rabu pukul 15:00-16:30', 'instructor' => 'Ibu Siti', 'icon' => 'bi bi-mic', 'description' => 'Kelas debat untuk meningkatkan kemampuan berkomunikasi dan berpikir kritis'],
-    ['name' => 'English Club', 'day' => 'Jumat pukul 15:00-16:30', 'instructor' => 'Ibu Dewi', 'icon' => 'bi bi-globe2', 'description' => 'Klub bahasa Inggris untuk meningkatkan kemampuan berbahasa dan percaya diri'],
-    ['name' => 'Scouts', 'day' => 'Sabtu pukul 07:00-09:00', 'instructor' => 'Bapak Bambang', 'icon' => 'bi bi-mountains', 'description' => 'Kegiatan outdoor dan petualangan untuk membentuk karakter tangguh siswa'],
-    ['name' => 'Jurnalis Sekolah', 'day' => 'Senin pukul 14:00-15:30', 'instructor' => 'Ibu Linda', 'icon' => 'bi bi-newspaper', 'description' => 'Program jurnalisme untuk mengembangkan keterampilan menulis dan komunikasi cetak'],
-    ['name' => 'Taekwondo', 'day' => 'Rabu pukul 16:00-17:30', 'instructor' => 'Master Irwan', 'icon' => 'bi bi-shield', 'description' => 'Pelatihan seni bela diri untuk mengembangkan disiplin, kekuatan, dan kepercayaan diri'],
-];
 @endphp
 
 <!-- Hero Section -->
@@ -46,7 +31,7 @@ $extracurriculars = [
 
     <!-- Grid Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @foreach($extracurriculars as $ekskul)
+        @foreach($extracurricularsArray as $ekskul)
             <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col">
                 <!-- Header dengan icon -->
                 <div class="bg-gradient-to-r from-primary to-secondary p-5 text-center">

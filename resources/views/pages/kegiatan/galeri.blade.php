@@ -1,118 +1,6 @@
 <x-layouts.app-layout>
 @php
 $title = 'Galeri - SDN 1 Banjaran';
-
-$galleries = [
-    [
-        'title'    => 'Upacara Bendera Setiap Senin',
-        'slug'     => 'upacara',
-        'category' => 'Upacara',
-        'date'     => 'Feb 2025',
-        'cover'    => 'https://picsum.photos/600/400?random=101',
-        'photos'   => [
-            ['src' => 'https://picsum.photos/900/600?random=101', 'caption' => 'Pengibaran bendera dipimpin oleh siswa kelas 6'],
-            ['src' => 'https://picsum.photos/900/600?random=102', 'caption' => 'Seluruh siswa berbaris rapi di lapangan'],
-            ['src' => 'https://picsum.photos/900/600?random=103', 'caption' => 'Pembacaan Pancasila oleh pemimpin upacara'],
-            ['src' => 'https://picsum.photos/900/600?random=104', 'caption' => 'Amanat kepala sekolah'],
-            ['src' => 'https://picsum.photos/900/600?random=105', 'caption' => 'Paduan suara menyanyikan lagu nasional'],
-            ['src' => 'https://picsum.photos/900/600?random=106', 'caption' => 'Suasana khidmat upacara bendera'],
-            ['src' => 'https://picsum.photos/900/600?random=107', 'caption' => 'Paskibra SDN 1 Banjaran'],
-            ['src' => 'https://picsum.photos/900/600?random=108', 'caption' => 'Foto bersama setelah upacara'],
-        ],
-    ],
-    [
-        'title'    => 'Field Trip ke Taman Safari',
-        'slug'     => 'field-trip',
-        'category' => 'Kegiatan',
-        'date'     => 'Jan 2025',
-        'cover'    => 'https://picsum.photos/600/400?random=111',
-        'photos'   => [
-            ['src' => 'https://picsum.photos/900/600?random=111', 'caption' => 'Keberangkatan dari sekolah pukul 07.00'],
-            ['src' => 'https://picsum.photos/900/600?random=112', 'caption' => 'Tiba di Taman Safari Prigen'],
-            ['src' => 'https://picsum.photos/900/600?random=113', 'caption' => 'Berkeliling safari dengan bus'],
-            ['src' => 'https://picsum.photos/900/600?random=114', 'caption' => 'Siswa melihat satwa dari dekat'],
-            ['src' => 'https://picsum.photos/900/600?random=115', 'caption' => 'Sesi edukasi tentang konservasi hewan'],
-            ['src' => 'https://picsum.photos/900/600?random=116', 'caption' => 'Makan siang bersama di area piknik'],
-            ['src' => 'https://picsum.photos/900/600?random=117', 'caption' => 'Foto bersama guru pendamping'],
-            ['src' => 'https://picsum.photos/900/600?random=118', 'caption' => 'Bermain di taman hiburan Taman Safari'],
-            ['src' => 'https://picsum.photos/900/600?random=119', 'caption' => 'Oleh-oleh kenangan field trip'],
-            ['src' => 'https://picsum.photos/900/600?random=120', 'caption' => 'Perjalanan pulang penuh cerita'],
-            ['src' => 'https://picsum.photos/900/600?random=121', 'caption' => 'Kenangan bersama kelas 4'],
-            ['src' => 'https://picsum.photos/900/600?random=122', 'caption' => 'Sampai di sekolah dengan selamat'],
-        ],
-    ],
-    [
-        'title'    => 'Pelantikan OSIS 2025',
-        'slug'     => 'osis',
-        'category' => 'Organisasi',
-        'date'     => 'Jan 2025',
-        'cover'    => 'https://picsum.photos/600/400?random=131',
-        'photos'   => [
-            ['src' => 'https://picsum.photos/900/600?random=131', 'caption' => 'Persiapan upacara pelantikan OSIS'],
-            ['src' => 'https://picsum.photos/900/600?random=132', 'caption' => 'Pembacaan SK pengurus OSIS baru'],
-            ['src' => 'https://picsum.photos/900/600?random=133', 'caption' => 'Penyematan pin oleh kepala sekolah'],
-            ['src' => 'https://picsum.photos/900/600?random=134', 'caption' => 'Sambutan ketua OSIS terpilih'],
-            ['src' => 'https://picsum.photos/900/600?random=135', 'caption' => 'Foto bersama pengurus OSIS 2025/2026'],
-            ['src' => 'https://picsum.photos/900/600?random=136', 'caption' => 'Ramah tamah setelah pelantikan'],
-        ],
-    ],
-    [
-        'title'    => 'Acara Hari Olahraga',
-        'slug'     => 'olahraga',
-        'category' => 'Olahraga',
-        'date'     => 'Dec 2024',
-        'cover'    => 'https://picsum.photos/600/400?random=141',
-        'photos'   => [
-            ['src' => 'https://picsum.photos/900/600?random=141', 'caption' => 'Senam bersama membuka hari olahraga'],
-            ['src' => 'https://picsum.photos/900/600?random=142', 'caption' => 'Lomba lari sprint antar kelas'],
-            ['src' => 'https://picsum.photos/900/600?random=143', 'caption' => 'Pertandingan futsal semifinal'],
-            ['src' => 'https://picsum.photos/900/600?random=144', 'caption' => 'Lomba tarik tambang antar kelas'],
-            ['src' => 'https://picsum.photos/900/600?random=145', 'caption' => 'Final bola voli guru vs siswa'],
-            ['src' => 'https://picsum.photos/900/600?random=146', 'caption' => 'Penyerahan piala juara umum'],
-            ['src' => 'https://picsum.photos/900/600?random=147', 'caption' => 'Selebrasi tim pemenang futsal'],
-            ['src' => 'https://picsum.photos/900/600?random=148', 'caption' => 'Pertandingan estafet beregu'],
-            ['src' => 'https://picsum.photos/900/600?random=149', 'caption' => 'Lomba balap karung yang seru'],
-            ['src' => 'https://picsum.photos/900/600?random=150', 'caption' => 'Foto penutupan hari olahraga'],
-        ],
-    ],
-    [
-        'title'    => 'Workshop Literasi Digital',
-        'slug'     => 'literasi',
-        'category' => 'Ekstra',
-        'date'     => 'Dec 2024',
-        'cover'    => 'https://picsum.photos/600/400?random=151',
-        'photos'   => [
-            ['src' => 'https://picsum.photos/900/600?random=151', 'caption' => 'Pembukaan workshop literasi digital'],
-            ['src' => 'https://picsum.photos/900/600?random=152', 'caption' => 'Narasumber memaparkan materi'],
-            ['src' => 'https://picsum.photos/900/600?random=153', 'caption' => 'Praktik langsung di lab komputer'],
-            ['src' => 'https://picsum.photos/900/600?random=154', 'caption' => 'Sesi diskusi kelompok siswa'],
-            ['src' => 'https://picsum.photos/900/600?random=155', 'caption' => 'Sertifikat peserta workshop'],
-        ],
-    ],
-    [
-        'title'    => 'Pentas Seni Akhir Tahun',
-        'slug'     => 'pentas-seni',
-        'category' => 'Seni',
-        'date'     => 'Nov 2024',
-        'cover'    => 'https://picsum.photos/600/400?random=161',
-        'photos'   => [
-            ['src' => 'https://picsum.photos/900/600?random=161', 'caption' => 'Gladi resik pentas seni'],
-            ['src' => 'https://picsum.photos/900/600?random=162', 'caption' => 'Tari Saman oleh siswa kelas 5'],
-            ['src' => 'https://picsum.photos/900/600?random=163', 'caption' => 'Drama musikal kelas 6'],
-            ['src' => 'https://picsum.photos/900/600?random=164', 'caption' => 'Penampilan angklung gabungan'],
-            ['src' => 'https://picsum.photos/900/600?random=165', 'caption' => 'Tari tradisional Jaipongan'],
-            ['src' => 'https://picsum.photos/900/600?random=166', 'caption' => 'Pameran lukisan siswa'],
-            ['src' => 'https://picsum.photos/900/600?random=167', 'caption' => 'Penampilan vokal kelas 4'],
-            ['src' => 'https://picsum.photos/900/600?random=168', 'caption' => 'Stand up comedy siswa kelas 6'],
-            ['src' => 'https://picsum.photos/900/600?random=169', 'caption' => 'Penampilan pantomim'],
-            ['src' => 'https://picsum.photos/900/600?random=170', 'caption' => 'Penutupan oleh kepala sekolah'],
-            ['src' => 'https://picsum.photos/900/600?random=171', 'caption' => 'Foto bersama semua penampil'],
-            ['src' => 'https://picsum.photos/900/600?random=172', 'caption' => 'Hadiah untuk penampil terbaik'],
-        ],
-    ],
-];
-
-$categories = ['Semua', 'Upacara', 'Olahraga', 'Seni', 'Organisasi', 'Kegiatan', 'Ekstra'];
 @endphp
 
 <!-- Hero -->
@@ -127,7 +15,7 @@ $categories = ['Semua', 'Upacara', 'Olahraga', 'Seni', 'Organisasi', 'Kegiatan',
 <section class="max-w-6xl mx-auto px-4 py-12"
     x-data="{
         selectedCategory: 'Semua',
-        galleries: {{ json_encode($galleries) }},
+        galleries: {{ json_encode($galleriesArray) }},
 
         // Lightbox state
         lightboxOpen: false,

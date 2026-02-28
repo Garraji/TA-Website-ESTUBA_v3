@@ -51,7 +51,7 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                 </a>
                 
                 <!-- Profil Dropdown -->
-                <div @mouseenter="activeDropdown = 'profil'" @mouseleave="activeDropdown = null" class="relative">
+                <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'profil'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/10 rounded transition font-medium duration-200 flex items-center space-x-1">
                         <span><i class="bi bi-person-circle mr-1"></i>Profil</span>
                         <i class="bi bi-chevron-down text-xs transition-transform" :class="activeDropdown === 'profil' ? 'rotate-180' : ''"></i>
@@ -80,7 +80,7 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                 </div>
 
                 <!-- Akademik Dropdown -->
-                <div @mouseenter="activeDropdown = 'akademik'" @mouseleave="activeDropdown = null" class="relative">
+                <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'akademik'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/10 rounded transition font-medium duration-200 flex items-center space-x-1">
                         <span><i class="bi bi-book mr-1"></i>Akademik</span>
                         <i class="bi bi-chevron-down text-xs transition-transform" :class="activeDropdown === 'akademik' ? 'rotate-180' : ''"></i>
@@ -106,7 +106,7 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                 </div>
 
                 <!-- Kegiatan Dropdown -->
-                <div @mouseenter="activeDropdown = 'kegiatan'" @mouseleave="activeDropdown = null" class="relative">
+                <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'kegiatan'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/10 rounded transition font-medium duration-200 flex items-center space-x-1">
                         <span><i class="bi bi-calendar3 mr-1"></i>Kegiatan</span>
                         <i class="bi bi-chevron-down text-xs transition-transform" :class="activeDropdown === 'kegiatan' ? 'rotate-180' : ''"></i>
