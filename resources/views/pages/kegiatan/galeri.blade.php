@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Galeri - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero -->
 <section class="bg-primary text-white py-12">
@@ -80,7 +77,9 @@ $title = 'Galeri - SDN 1 Banjaran';
                 <!-- Cover Image — scale on hover -->
                 <img :src="gallery.cover"
                      :alt="gallery.title"
-                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                     loading="lazy"
+                     decoding="async">
 
                 <!-- Overlay muncul saat hover -->
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent
@@ -197,7 +196,9 @@ $title = 'Galeri - SDN 1 Banjaran';
                                     ? 'border-accent scale-110 shadow-lg shadow-accent/30'
                                     : 'border-transparent opacity-50 hover:opacity-100'">
                             <img :src="photo.src" :alt="'Foto ' + (index + 1)"
-                                 class="w-full h-full object-cover">
+                                 class="w-full h-full object-cover"
+                                 loading="lazy"
+                                 decoding="async">
                         </button>
                     </template>
                 </template>

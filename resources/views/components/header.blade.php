@@ -12,19 +12,19 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
     <div class="bg-gradient-to-r from-primary to-secondary text-white text-xs py-2 hidden md:block">
         <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
             <div class="flex items-center space-x-6">
-                <span><i class="bi bi-geo-alt mr-1"></i>Jl. Raya Banjaran No. 123, Bandung 40377</span>
+                <span><i class="bi bi-geo-alt mr-1"></i>Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kab. Jepara 59453</span>
                 <span><i class="bi bi-telephone mr-1"></i>(022) 5947-1234</span>
                 <span><i class="bi bi-envelope mr-1"></i>info@sdn1banjaran.id</span>
             </div>
             <div class="flex items-center space-x-3">
                 <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
-                    <i class="fab fa-facebook-f text-sm"></i>
+                    <i class="bi bi-facebook text-sm"></i>
                 </a>
                 <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
-                    <i class="fab fa-instagram text-sm"></i>
+                    <i class="bi bi-instagram text-sm"></i>
                 </a>
                 <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
-                    <i class="fab fa-youtube text-sm"></i>
+                    <i class="bi bi-youtube text-sm"></i>
                 </a>
             </div>
         </div>
@@ -36,7 +36,7 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
             <!-- Logo & Branding -->
             <a href="/" class="flex items-center space-x-3 hover:opacity-90 transition mr-8">
                 <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg overflow-hidden flex-shrink-0 border-2 border-white/30">
-                    <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain p-0.5">
+                    <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain p-0.5" width="40" height="40" loading="eager" decoding="async" fetchpriority="high">
                 </div>
                 <div>
                     <p class="font-bold text-lg leading-tight">SDN 1 Banjaran</p>

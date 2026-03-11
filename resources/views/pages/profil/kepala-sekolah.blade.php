@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Kepala Sekolah - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero Section -->
 <section class="bg-primary text-white py-12">
@@ -17,17 +14,31 @@ $title = 'Kepala Sekolah - SDN 1 Banjaran';
         <!-- Profile Card -->
         <div class="lg:col-span-1">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <div class="bg-gradient-to-br from-primary to-secondary flex items-center justify-center h-56">
-                    <div class="w-28 h-28 rounded-full bg-white/20 flex items-center justify-center text-white text-5xl font-bold">
-                        {{ strtoupper(substr($principal['principal_name'] ?? 'A', 0, 1)) }}
+                @php
+                    $ppRaw = $principal['principal_photo'] ?? '';
+                    $ppUrl = $ppRaw
+                        ? (str_starts_with($ppRaw, 'http') ? $ppRaw : asset('storage/' . $ppRaw))
+                        : null;
+                @endphp
+                <div class="relative overflow-hidden" style="aspect-ratio: 3/4;">
+                    @if($ppUrl)
+                        <img src="{{ $ppUrl }}"
+                             alt="{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}"
+                             class="w-full h-full object-cover object-top">
+                    @else
+                        <div class="w-full h-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-7xl font-bold">
+                            {{ strtoupper(substr($principal['principal_name'] ?? 'A', 0, 1)) }}
+                        </div>
+                    @endif
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent px-5 py-5">
+                        <p class="text-white font-bold text-base leading-tight">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</p>
+                        <p class="text-blue-200 text-sm mt-0.5">{{ $principal['principal_title'] ?? '' }}</p>
                     </div>
                 </div>
-                <div class="p-6 text-center">
-                    <h3 class="text-2xl font-bold text-primary mb-1">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</h3>
-                    <p class="text-secondary font-semibold mb-4">{{ $principal['principal_title'] ?? '' }}</p>
-                    <div class="space-y-3 text-sm text-gray-600">
-                        <p><strong>Kepala Sekolah Sejak:</strong> {{ $principal['principal_since'] ?? '' }}</p>
-                    </div>
+                <div class="p-5 text-sm text-gray-600 space-y-2 border-t border-gray-100">
+                    @if(!empty($principal['principal_since']))
+                    <p class="flex items-center gap-2"><i class="bi bi-calendar-check text-primary"></i> <span><strong>Sejak:</strong> {{ $principal['principal_since'] }}</span></p>
+                    @endif
                 </div>
             </div>
 
@@ -36,15 +47,15 @@ $title = 'Kepala Sekolah - SDN 1 Banjaran';
                 <h3 class="font-bold text-lg mb-4">Kontak</h3>
                 <ul class="space-y-3 text-sm">
                     <li class="flex items-center space-x-2">
-                        <i class="fas fa-envelope"></i>
+                        <i class="bi bi-envelope-fill"></i>
                         <span>kepala@sdn1banjaran.id</span>
                     </li>
                     <li class="flex items-center space-x-2">
-                        <i class="fas fa-phone"></i>
+                        <i class="bi bi-telephone-fill"></i>
                         <span>(022) 5947-1234 ext. 101</span>
                     </li>
                     <li class="flex items-center space-x-2">
-                        <i class="fas fa-clock"></i>
+                        <i class="bi bi-clock-fill"></i>
                         <span>Senin-Jumat 08:00-14:00</span>
                     </li>
                 </ul>

@@ -2,7 +2,6 @@
    Icon Libraries (served locally via Vite)
    ============================================ */
 @import 'bootstrap-icons/font/bootstrap-icons.css';
-@import '@fortawesome/fontawesome-free/css/all.min.css';
 
 @tailwind base;
 @tailwind components;
@@ -28,12 +27,26 @@ html, body {
     background-color: #F8FAFC;
 }
 
+html {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
 body {
     font-family: 'Inter', sans-serif;
 }
 
-* {
-    @apply transition-colors duration-300;
+a,
+button,
+input,
+select,
+textarea,
+[role='button'] {
+    @apply transition-colors duration-200;
 }
 
 /* Custom utilities for text and background */
@@ -507,5 +520,16 @@ body {
 /* Animate flash message out */
 [x-cloak] {
     display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 

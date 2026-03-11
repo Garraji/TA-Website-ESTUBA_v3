@@ -18,11 +18,55 @@ window.appState = () => {
         init() {
             const hideLoader = () => { this.loading = false; };
             if (document.readyState === 'complete') {
-                setTimeout(hideLoader, 250);
+                setTimeout(hideLoader, 120);
             } else {
-                window.addEventListener('load', () => setTimeout(hideLoader, 250));
+                window.addEventListener('load', () => setTimeout(hideLoader, 120));
             }
             this.onScroll();
+            this.initNavLoading();
+        },
+
+        initNavLoading() {
+            const self = this;
+
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (!link) return;
+
+                const href = link.getAttribute('href');
+                if (!href) return;
+
+                if (
+                    href.startsWith('#') ||
+                    href.startsWith('javascript') ||
+                    href.startsWith('mailto') ||
+                    href.startsWith('tel') ||
+                    href.startsWith('http') ||
+                    link.hasAttribute('download') ||
+                    link.getAttribute('target') === '_blank'
+                ) return;
+
+                const currentPath = window.location.pathname;
+                try {
+                    const targetPath = new URL(href, window.location.origin).pathname;
+                    if (currentPath === targetPath) return;
+                } catch (err) {
+                    return;
+                }
+
+                e.preventDefault();
+                self.loading = true;
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 120);
+            });
+
+            window.addEventListener('pageshow', function(e) {
+                if (e.persisted) {
+                    self.loading = false;
+                }
+            });
         },
 
         onScroll() {

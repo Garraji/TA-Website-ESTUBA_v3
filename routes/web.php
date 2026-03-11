@@ -19,6 +19,8 @@ use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SpmbController;
 use Illuminate\Support\Facades\Route;
 
 // ================================================================
@@ -55,8 +57,11 @@ Route::prefix('kegiatan')->group(function () {
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 Route::post('/kontak', [KontakController::class, 'send'])->name('kontak.send');
 
-// SPMB (static)
-Route::view('/spmb', 'pages.spmb')->name('spmb');
+// SPMB
+Route::get('/spmb', [SpmbController::class, 'index'])->name('spmb');
+
+// Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // ================================================================
 // AUTHENTICATED USER ROUTES (Breeze)
@@ -119,6 +124,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::put('settings/principal', [SiteSettingController::class, 'updatePrincipal'])->name('settings.principal.update');
     Route::get('settings/spmb', [SiteSettingController::class, 'spmb'])->name('settings.spmb');
     Route::put('settings/spmb', [SiteSettingController::class, 'updateSpmb'])->name('settings.spmb.update');
+    Route::get('settings/seo', [SiteSettingController::class, 'seo'])->name('settings.seo');
+    Route::put('settings/seo', [SiteSettingController::class, 'updateSeo'])->name('settings.seo.update');
 });
 
 require __DIR__ . '/auth.php';

@@ -1,18 +1,8 @@
 <x-layouts.app-layout>
-@php
-$title = $gallery->title . ' - Galeri SDN 1 Banjaran';
-@endphp
 
-<!-- Breadcrumb -->
-<section class="bg-primary text-white py-6">
+<!-- Back Button -->
+<section class="bg-primary text-white py-4">
     <div class="max-w-6xl mx-auto px-4">
-        <div class="flex items-center gap-2 text-sm text-blue-200 mb-2">
-            <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
-            <span>/</span>
-            <a href="{{ route('kegiatan.galeri') }}" class="hover:text-white transition">Galeri</a>
-            <span>/</span>
-            <span class="text-white truncate max-w-xs">{{ $gallery->title }}</span>
-        </div>
         <a href="{{ route('kegiatan.galeri') }}" class="text-secondary hover:text-accent inline-flex items-center gap-1 text-sm">
             <i class="bi bi-arrow-left"></i> Kembali ke Galeri
         </a>
@@ -59,7 +49,9 @@ $title = $gallery->title . ' - Galeri SDN 1 Banjaran';
             <div @click="open({{ $index }})"
                  class="relative group cursor-pointer rounded-xl overflow-hidden shadow-md hover:shadow-xl transition h-48">
                 <img src="{{ $photo->src_url }}" alt="{{ $photo->caption }}"
-                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                     loading="lazy"
+                     decoding="async">
                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition flex flex-col items-center justify-center gap-2">
                     <i class="bi bi-arrows-fullscreen text-white text-2xl opacity-0 group-hover:opacity-100 transition"></i>
                     @if($photo->caption)
@@ -120,7 +112,7 @@ $title = $gallery->title . ' - Galeri SDN 1 Banjaran';
                     <button @click="currentIndex = index"
                             class="flex-shrink-0 w-14 h-14 rounded-lg overflow-hidden border-2 transition-all duration-200"
                             :class="currentIndex === index ? 'border-accent scale-110 shadow-lg' : 'border-transparent opacity-50 hover:opacity-100'">
-                        <img :src="photo.src" :alt="'Foto ' + (index + 1)" class="w-full h-full object-cover">
+                        <img :src="photo.src" :alt="'Foto ' + (index + 1)" class="w-full h-full object-cover" loading="lazy" decoding="async">
                     </button>
                 </template>
             </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 
 class KegiatanController extends Controller
@@ -35,9 +36,10 @@ class KegiatanController extends Controller
         ])->toArray();
 
         $recentArticles = $articles->take(4);
+        $seo = SeoService::forPage('kegiatan_berita', route('kegiatan.berita'));
 
         return view('pages.kegiatan.berita', compact(
-            'articlesArray', 'categories', 'categoryColors', 'recentArticles'
+            'articlesArray', 'categories', 'categoryColors', 'recentArticles', 'seo'
         ));
     }
 
@@ -69,7 +71,9 @@ class KegiatanController extends Controller
             'Organisasi'  => 'bg-indigo-100 text-indigo-700',
         ];
 
-        return view('pages.kegiatan.berita-detail', compact('article', 'related', 'categoryColors'));
+        $seo = SeoService::forArticle($article, route('kegiatan.berita.detail', $article->slug));
+
+        return view('pages.kegiatan.berita-detail', compact('article', 'related', 'categoryColors', 'seo'));
     }
 
     public function galeri()
@@ -90,13 +94,16 @@ class KegiatanController extends Controller
             ])->toArray(),
         ])->toArray();
 
-        return view('pages.kegiatan.galeri', compact('galleriesArray', 'categories'));
+        $seo = SeoService::forPage('kegiatan_galeri', route('kegiatan.galeri'));
+
+        return view('pages.kegiatan.galeri', compact('galleriesArray', 'categories', 'seo'));
     }
 
     public function galeriDetail(string $slug)
     {
         $gallery = Gallery::published()->where('slug', $slug)->with('photos')->firstOrFail();
-        return view('pages.kegiatan.galeri-detail', compact('gallery'));
+        $seo     = SeoService::forGallery($gallery, route('kegiatan.galeri.detail', $gallery->slug));
+        return view('pages.kegiatan.galeri-detail', compact('gallery', 'seo'));
     }
 
     public function ekstrakurikuler()
@@ -113,6 +120,8 @@ class KegiatanController extends Controller
             'instructor'  => $e->instructor,
         ])->toArray();
 
-        return view('pages.kegiatan.ekstrakurikuler', compact('extracurricularsArray'));
+        $seo = SeoService::forPage('kegiatan_ekstrakurikuler', route('kegiatan.ekstrakurikuler'));
+
+        return view('pages.kegiatan.ekstrakurikuler', compact('extracurricularsArray', 'seo'));
     }
 }

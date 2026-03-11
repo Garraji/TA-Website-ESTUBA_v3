@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Visi & Misi - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero Section -->
 <section class="bg-primary text-white py-16">

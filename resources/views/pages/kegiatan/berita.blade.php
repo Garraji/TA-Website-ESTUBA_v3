@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Berita & Artikel - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero -->
 <section class="bg-primary text-white py-12">
@@ -58,7 +55,9 @@ $title = 'Berita & Artikel - SDN 1 Banjaran';
                         <!-- Gambar -->
                         <div class="md:w-56 flex-shrink-0">
                             <img :src="article.image" :alt="article.title"
-                                 class="w-full h-48 md:h-full object-cover">
+                                 class="w-full h-48 md:h-full object-cover"
+                                 loading="lazy"
+                                 decoding="async">
                         </div>
                         <!-- Konten -->
                         <div class="p-5 flex flex-col flex-1">
@@ -148,7 +147,11 @@ $title = 'Berita & Artikel - SDN 1 Banjaran';
                     @foreach($recentArticles as $article)
                         <li class="flex gap-3 group">
                             <img src="{{ $article->image_url }}" alt="{{ $article->title }}"
-                                 class="w-14 h-14 object-cover rounded-lg flex-shrink-0">
+                                   class="w-14 h-14 object-cover rounded-lg flex-shrink-0"
+                                   loading="lazy"
+                                   decoding="async"
+                                   width="56"
+                                   height="56">
                             <div>
                                 <a href="{{ route('kegiatan.berita.detail', $article->slug) }}"
                                    class="text-xs font-semibold text-gray-700 group-hover:text-primary transition line-clamp-2">

@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use App\Services\SeoService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class KontakController extends Controller
 {
     public function index()
     {
-        return view('pages.kontak');
+        $seo = SeoService::forPage('kontak', route('kontak'));
+        return view('pages.kontak', compact('seo'));
     }
 
     public function send(Request $request): RedirectResponse
@@ -32,7 +37,16 @@ class KontakController extends Controller
             'pesan.max'        => 'Pesan maksimal 500 karakter.',
         ]);
 
-        ContactMessage::create($validated);
+        $message = ContactMessage::create($validated);
+
+        $recipient = config('mail.to_address', env('MAIL_FROM_ADDRESS'));
+        if ($recipient) {
+            try {
+                Mail::to($recipient)->send(new ContactMessageReceived($message));
+            } catch (\Throwable $e) {
+                Log::error('Gagal mengirim email notifikasi kontak: ' . $e->getMessage());
+            }
+        }
 
         return redirect()->route('kontak')
             ->with('success', 'Pesan Anda telah berhasil dikirim. Kami akan segera menghubungi Anda.');

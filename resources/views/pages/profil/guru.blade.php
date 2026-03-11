@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Tenaga Pendidik - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero Section -->
 <section class="bg-primary text-white py-12">
@@ -14,7 +11,7 @@ $title = 'Tenaga Pendidik - SDN 1 Banjaran';
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-16">
     <div x-data="{
-        teachers: {{ json_encode($teachers->map(fn($t) => ['name' => $t->name, 'subject' => $t->subject, 'education' => $t->education, 'experience' => $t->experience, 'photo' => $t->photo_url])->values()) }}
+        teachers: {{ json_encode($teachers->map(fn($t) => ['name' => $t->name, 'subject' => $t->subject, 'education' => $t->education, 'photo' => $t->photo_url])->values()) }}
     }">
 
         <!-- Teachers Grid -->
@@ -28,27 +25,24 @@ $title = 'Tenaga Pendidik - SDN 1 Banjaran';
 
                     <!-- Foto Portrait -->
                     <div class="relative">
-                        <!-- Badge Status -->
-                        <span class="absolute top-2 right-2 z-10 bg-green-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">
-                            Aktif
-                        </span>
                         <!-- Background header biru -->
                         <div class="bg-gradient-to-b from-blue-100 to-blue-50 pt-4 pb-0">
                             <!-- Foto persegi panjang vertikal -->
                             <div class="mx-4 overflow-hidden rounded-xl shadow-md" style="aspect-ratio: 3/4;">
                                 <img :src="teacher.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(teacher.name) + '&background=2D68C4&color=fff&size=200'"
                                      :alt="teacher.name"
-                                     class="w-full h-full object-cover object-top">
+                                     class="w-full h-full object-cover object-top"
+                                     loading="lazy"
+                                     decoding="async">
                             </div>
                         </div>
                     </div>
 
                     <!-- Info -->
-                    <div class="p-4 flex flex-col flex-1 text-center">
-                        <h3 class="font-bold text-gray-800 text-sm leading-tight mb-1" x-text="teacher.name"></h3>
-                        <p class="text-primary text-xs font-semibold mb-1" x-text="teacher.subject"></p>
-                        <p class="text-gray-400 text-xs mb-3" x-text="teacher.experience + ' pengalaman'"></p>
-                        <div class="mt-auto"></div>
+                    <div class="p-4 flex flex-col text-center">
+                        <h3 class="font-bold text-gray-800 text-sm leading-tight line-clamp-2 min-h-[2.5rem]" x-text="teacher.name"></h3>
+                        <p class="text-primary text-xs font-semibold line-clamp-1 min-h-[1.25rem] mt-1" x-text="teacher.subject"></p>
+                        <p class="text-gray-400 text-xs line-clamp-1 min-h-[1.25rem] mt-1" x-text="teacher.education"></p>
                     </div>
                 </div>
             </template>

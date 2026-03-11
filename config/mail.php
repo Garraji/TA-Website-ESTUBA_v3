@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Form Recipient
+    |--------------------------------------------------------------------------
+    |
+    | The email address that receives notifications when a visitor submits
+    | the contact form. Change MAIL_TO_ADDRESS in your .env file to update.
+    |
+    */
+
+    'to_address' => env('MAIL_TO_ADDRESS'),
+
 ];

@@ -24,7 +24,10 @@ $facilities = [
                         <img src="{{ $facility['image'] }}"
                              alt="{{ $facility['name'] }}"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                             loading="lazy">
+                                loading="lazy"
+                                decoding="async"
+                                width="640"
+                                height="420">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
                     </div>
 

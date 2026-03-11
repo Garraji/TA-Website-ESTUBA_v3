@@ -7,6 +7,22 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Performance Deployment Notes (Apache/Laragon)
+
+Project ini sudah menambahkan optimasi caching dan kompresi di [public/.htaccess](public/.htaccess).
+
+- Static assets umum (`css/js/images/svg/json`) menggunakan `Cache-Control: public, max-age=2592000`.
+- Asset Vite ber-hash pada path `/build/assets/` menggunakan `Cache-Control: public, max-age=31536000, immutable`.
+- Kompresi respons aktif bila modul tersedia: `mod_brotli` (prioritas) dan `mod_deflate`.
+- Header `Vary: Accept-Encoding` ditambahkan untuk cache proxy/CDN yang benar.
+
+### Verifikasi cepat setelah deploy
+
+1. Buka DevTools → Network, reload halaman.
+2. Cek file `app-*.css` dan `app-*.js` dari `/build/assets/` memiliki `immutable` + `max-age=31536000`.
+3. Cek response header memiliki `Content-Encoding: br` atau `gzip` untuk `css/js/html` (tergantung modul server).
+4. Pastikan hit kedua (reload) lebih cepat dan status cache muncul (`from disk cache`/`from memory cache`).
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

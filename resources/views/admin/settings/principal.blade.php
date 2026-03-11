@@ -62,7 +62,12 @@
             </div>
 
             {{-- Foto --}}
-            @php $initPrincipalPhoto = !empty($principal['principal_photo']) ? $principal['principal_photo'] : ''; @endphp
+            @php
+                $rawPP = $principal['principal_photo'] ?? '';
+                $initPrincipalPhoto = $rawPP
+                    ? (str_starts_with($rawPP, 'http') ? $rawPP : asset('storage/' . $rawPP))
+                    : '';
+            @endphp
             <div class="mb-6" x-data="{ preview: {{ json_encode($initPrincipalPhoto) }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Foto Kepala Sekolah</label>
                 <div class="flex items-center gap-4">

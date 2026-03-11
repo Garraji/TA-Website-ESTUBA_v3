@@ -7,7 +7,7 @@
             <div class="space-y-2.5 group">
                 <div class="flex items-center space-x-2.5 mb-2">
                      <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg overflow-hidden flex-shrink-0 border-2 border-white/30">
-                        <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain p-0.5">
+                                <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain p-0.5" width="40" height="40" loading="lazy" decoding="async">
                     </div>
                     <div>
                         <h4 class="font-bold text-base leading-tight">SDN 1 Banjaran</h4>
@@ -19,16 +19,16 @@
                 </p>
                 <div class="flex space-x-2 pt-1">
                     <a href="#" title="Facebook" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
-                        <i class="fab fa-facebook-f text-secondary text-xs"></i>
+                        <i class="bi bi-facebook text-secondary text-xs"></i>
                     </a>
                     <a href="#" title="Instagram" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
-                        <i class="fab fa-instagram text-secondary text-xs"></i>
+                        <i class="bi bi-instagram text-secondary text-xs"></i>
                     </a>
                     <a href="#" title="YouTube" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
-                        <i class="fab fa-youtube text-secondary text-xs"></i>
+                        <i class="bi bi-youtube text-secondary text-xs"></i>
                     </a>
                     <a href="#" title="Twitter" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
-                        <i class="fab fa-twitter text-secondary text-xs"></i>
+                        <i class="bi bi-twitter-x text-secondary text-xs"></i>
                     </a>
                 </div>
             </div>
@@ -75,7 +75,7 @@
                         </div>
                         <div>
                             <p class="font-semibold text-xs mb-0.5">Alamat</p>
-                            <p class="text-gray-300 text-xs">Jl. Raya Banjaran No. 123<br>Bandung, Jawa Barat 40377</p>
+                            <p class="text-gray-300 text-xs">Jl. Ngreco, Karangsari, Banjaran<br>Kec. Bangsri, Kab. Jepara 59453</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-2.5">

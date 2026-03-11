@@ -1,27 +1,11 @@
 <x-layouts.app-layout>
-@php
-$title = ($article->title ?? 'Berita') . ' - SDN 1 Banjaran';
-@endphp
-
-<!-- Breadcrumb -->
-<section class="bg-primary text-white py-6">
-    <div class="max-w-4xl mx-auto px-4">
-        <div class="flex items-center gap-2 text-sm text-blue-200">
-            <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
-            <span>/</span>
-            <a href="{{ route('kegiatan.berita') }}" class="hover:text-white transition">Berita & Artikel</a>
-            <span>/</span>
-            <span class="text-white truncate max-w-xs">{{ $article->title }}</span>
-        </div>
-    </div>
-</section>
 
 <!-- Article Content -->
 <section class="max-w-4xl mx-auto px-4 py-10">
 
     <!-- Gambar Utama -->
     <div class="rounded-2xl overflow-hidden shadow-md mb-8">
-        <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full h-72 md:h-96 object-cover">
+        <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full h-72 md:h-96 object-cover" loading="eager" decoding="async" fetchpriority="high">
     </div>
 
     <div class="bg-white rounded-2xl shadow-sm p-6 md:p-10 mb-8">
@@ -56,12 +40,12 @@ $title = ($article->title ?? 'Berita') . ' - SDN 1 Banjaran';
                 <a href="https://wa.me/?text={{ urlencode($article->title . ' - ' . url()->current()) }}"
                    target="_blank"
                    class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
+                    <i class="bi bi-whatsapp"></i> WhatsApp
                 </a>
                 <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
                    target="_blank"
                    class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
-                    <i class="fab fa-facebook"></i> Facebook
+                    <i class="bi bi-facebook"></i> Facebook
                 </a>
                 <button onclick="navigator.clipboard.writeText('{{ url()->current() }}'); alert('Link disalin!')"
                         class="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl text-sm font-semibold transition">
@@ -85,7 +69,7 @@ $title = ($article->title ?? 'Berita') . ' - SDN 1 Banjaran';
             @foreach($related as $rel)
                 <a href="{{ route('kegiatan.berita.detail', $rel->slug) }}"
                    class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
-                    <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" class="w-full h-36 object-cover">
+                    <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" class="w-full h-36 object-cover" loading="lazy" decoding="async" width="400" height="144">
                     <div class="p-4 flex-1 flex flex-col">
                         <span class="text-xs font-bold px-2 py-0.5 rounded-full w-fit mb-2 {{ $categoryColors[$rel->category] ?? 'bg-gray-100 text-gray-600' }}">
                             {{ $rel->category }}

@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Kontak - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero Section -->
 <section class="bg-primary text-white py-12">
@@ -18,7 +15,7 @@ $title = 'Kontak - SDN 1 Banjaran';
         <div class="lg:col-span-2">
             <div class="bg-white rounded-lg shadow-lg p-8">
                 <h2 class="text-3xl font-bold text-primary mb-6 flex items-center gap-2">
-                    <i class="fas fa-envelope text-accent"></i>Kirim Pesan
+                    <i class="bi bi-envelope-fill text-accent"></i>Kirim Pesan
                 </h2>
 
                 @if(session('success'))
@@ -127,7 +124,7 @@ $title = 'Kontak - SDN 1 Banjaran';
                         <button
                             type="submit"
                             class="w-full btn-primary font-bold shadow-lg hover:shadow-xl transition-all duration-200">
-                            <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                            <i class="bi bi-send-fill mr-2"></i>Kirim Pesan
                         </button>
                     </div>
                 </form>
@@ -139,20 +136,20 @@ $title = 'Kontak - SDN 1 Banjaran';
             <!-- Address -->
             <div class="bg-primary text-white rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 group-hover:text-secondary transition-colors duration-200">
-                    <i class="fas fa-map-marker-alt text-accent"></i>
+                    <i class="bi bi-geo-alt-fill text-accent"></i>
                     <span>Alamat</span>
                 </h3>
                 <p class="text-sm leading-relaxed">
-                    Jl. Raya Banjaran No. 123<br>
-                    Banjaran, Bandung 40377<br>
-                    Jawa Barat, Indonesia
+                    Jl. Ngreco, Karangsari, Banjaran<br>
+                    Kec. Bangsri, Kabupaten Jepara<br>
+                    Jawa Tengah 59453
                 </p>
             </div>
 
             <!-- Phone -->
             <div class="bg-secondary text-white rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 group-hover:text-accent transition-colors duration-200">
-                    <i class="fas fa-phone text-accent"></i>
+                    <i class="bi bi-telephone-fill text-accent"></i>
                     <span>Telepon</span>
                 </h3>
                 <p class="text-sm">
@@ -165,7 +162,7 @@ $title = 'Kontak - SDN 1 Banjaran';
             <!-- Email -->
             <div class="bg-accent text-primary rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 group-hover:text-text transition-colors duration-200">
-                    <i class="fas fa-envelope text-primary"></i>
+                    <i class="bi bi-envelope-fill text-primary"></i>
                     <span>Email</span>
                 </h3>
                 <p class="text-sm">
@@ -178,7 +175,7 @@ $title = 'Kontak - SDN 1 Banjaran';
             <!-- Hours -->
             <div class="bg-background border-2 border-primary rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-primary text-lg mb-3 flex items-center gap-2 group-hover:text-secondary transition-colors duration-200">
-                    <i class="fas fa-clock text-accent"></i>
+                    <i class="bi bi-clock-fill text-accent"></i>
                     <span>Jam Operasional</span>
                 </h3>
                 <p class="text-sm text-gray-700 space-y-2">

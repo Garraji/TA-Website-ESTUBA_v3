@@ -13,7 +13,7 @@ class SiteSettingSeeder extends Seeder
         $schoolSettings = [
             'school_name'          => 'SDN 1 Banjaran',
             'school_npsn'          => '20204567',
-            'school_address'       => 'Jl. Raya Banjaran No. 123, Banjaran, Bandung 40377',
+            'school_address'       => 'Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kabupaten Jepara, Jawa Tengah 59453',
             'school_phone'         => '(022) 5947-1234',
             'school_email'         => 'info@sdn1banjaran.id',
             'school_fax'           => '(022) 5947-1235',
@@ -76,5 +76,84 @@ class SiteSettingSeeder extends Seeder
             ['position' => 'Kepala Sekolah', 'institution' => 'SDN 1 Banjaran', 'year' => '2018–Sekarang'],
         ];
         SiteSetting::set('principal_career', json_encode($career), 'principal');
+
+        // ── SEO Global Settings ───────────────────────────────────────────────
+        SiteSetting::set('seo_site_name',           'SDN 1 Banjaran',                                                    'seo');
+        SiteSetting::set('seo_title_separator',     ' - ',                                                               'seo');
+        SiteSetting::set('seo_default_description', 'SDN 1 Banjaran — Sekolah Dasar berkualitas dengan pendidikan holistik, fasilitas modern, dan prestasi gemilang. Membentuk generasi berakhlak mulia dan berprestasi.',  'seo');
+        SiteSetting::set('seo_default_og_image',    '',                                                                  'seo');
+
+        // ── SEO Per-Page Settings ─────────────────────────────────────────────
+        $seoPages = [
+            'seo_page_home' => [
+                'title'       => 'Beranda',
+                'description' => 'Selamat datang di SDN 1 Banjaran — sekolah dasar berkualitas di Banjaran, Bandung. Pendidikan holistik, fasilitas modern, dan prestasi akademik maupun non-akademik terbaik.',
+                'og_image'    => '',
+            ],
+            'seo_page_profil_tentang' => [
+                'title'       => 'Tentang Kami',
+                'description' => 'Mengenal lebih dekat SDN 1 Banjaran: sejarah, profil sekolah, visi-misi, serta komitmen kami dalam mencetak generasi unggul dan berakhlak mulia.',
+                'og_image'    => '',
+            ],
+            'seo_page_profil_visi_misi' => [
+                'title'       => 'Visi & Misi',
+                'description' => 'Visi dan misi SDN 1 Banjaran: mewujudkan peserta didik yang beriman, berakhlak mulia, cerdas, terampil, dan berwawasan global.',
+                'og_image'    => '',
+            ],
+            'seo_page_profil_kepala_sekolah' => [
+                'title'       => 'Kepala Sekolah',
+                'description' => 'Profil kepala sekolah SDN 1 Banjaran: latar belakang pendidikan, pengalaman, dan komitmen dalam memajukan kualitas pendidikan.',
+                'og_image'    => '',
+            ],
+            'seo_page_profil_guru' => [
+                'title'       => 'Dewan Guru',
+                'description' => 'Kenali tim pendidik SDN 1 Banjaran — guru-guru berpengalaman dan berdedikasi yang membimbing setiap siswa menuju prestasi terbaik.',
+                'og_image'    => '',
+            ],
+            'seo_page_akademik_kurikulum' => [
+                'title'       => 'Kurikulum',
+                'description' => 'Kurikulum SDN 1 Banjaran mengacu pada Kurikulum Merdeka yang mengedepankan pembelajaran aktif, kreatif, inovatif, dan menyenangkan.',
+                'og_image'    => '',
+            ],
+            'seo_page_akademik_jadwal' => [
+                'title'       => 'Jadwal Pelajaran',
+                'description' => 'Jadwal pelajaran SDN 1 Banjaran untuk setiap kelas. Cek jadwal belajar harian siswa dari kelas 1 hingga kelas 6.',
+                'og_image'    => '',
+            ],
+            'seo_page_akademik_prestasi' => [
+                'title'       => 'Prestasi',
+                'description' => 'Daftar prestasi SDN 1 Banjaran di bidang akademik, olahraga, seni, dan kegiatan lainnya di tingkat kecamatan, kabupaten, provinsi, hingga nasional.',
+                'og_image'    => '',
+            ],
+            'seo_page_kegiatan_berita' => [
+                'title'       => 'Berita & Artikel',
+                'description' => 'Ikuti berita terkini dan artikel informatif dari SDN 1 Banjaran — kegiatan sekolah, prestasi siswa, dan perkembangan dunia pendidikan.',
+                'og_image'    => '',
+            ],
+            'seo_page_kegiatan_galeri' => [
+                'title'       => 'Galeri Foto',
+                'description' => 'Galeri foto kegiatan SDN 1 Banjaran: dokumentasi pembelajaran, upacara, perlombaan, kunjungan edukatif, dan momen berkesan lainnya.',
+                'og_image'    => '',
+            ],
+            'seo_page_kegiatan_ekstrakurikuler' => [
+                'title'       => 'Ekstrakurikuler',
+                'description' => 'Program ekstrakurikuler SDN 1 Banjaran: ragam kegiatan pengembangan bakat dan minat siswa di luar jam pelajaran.',
+                'og_image'    => '',
+            ],
+            'seo_page_kontak' => [
+                'title'       => 'Hubungi Kami',
+                'description' => 'Hubungi SDN 1 Banjaran untuk informasi pendaftaran, pertanyaan, atau keperluan lainnya. Kami siap membantu Anda.',
+                'og_image'    => '',
+            ],
+            'seo_page_spmb' => [
+                'title'       => 'SPMB / PPDB',
+                'description' => 'Informasi Sistem Penerimaan Murid Baru (SPMB/PPDB) SDN 1 Banjaran: jadwal, persyaratan, dan cara mendaftar.',
+                'og_image'    => '',
+            ],
+        ];
+
+        foreach ($seoPages as $key => $value) {
+            SiteSetting::set($key, json_encode($value), 'seo_pages');
+        }
     }
 }

@@ -1,6 +1,5 @@
 <x-layouts.app-layout>
 @php
-$title = 'SPMB / PPDB - SDN 1 Banjaran';
 $spmbFormUrl    = \App\Models\SiteSetting::get('spmb_form_url', '');
 $spmbFormActive = \App\Models\SiteSetting::get('spmb_form_active', '1');
 $spmbNote       = \App\Models\SiteSetting::get('spmb_note', '');
@@ -61,11 +60,6 @@ $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
                 <i class="bi bi-briefcase-fill text-yellow-500 text-3xl mb-2 block"></i>
                 <p class="font-bold text-gray-800 text-sm">Jalur Mutasi</p>
                 <p class="text-xs text-gray-500 mt-1">Perpindahan tugas orang tua/wali</p>
-            </div>
-            <div class="bg-purple-50 border border-purple-100 rounded-xl p-5 text-center">
-                <i class="bi bi-calendar-check-fill text-purple-500 text-3xl mb-2 block"></i>
-                <p class="font-bold text-gray-800 text-sm">TA {{ $spmbSchoolYear }}</p>
-                <p class="text-xs text-gray-500 mt-1">Pendaftaran dibuka Mei–Juni 2025</p>
             </div>
         </div>
     </div>

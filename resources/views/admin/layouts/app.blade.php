@@ -159,6 +159,7 @@
             {!! navLink('admin.settings.vision-mission', 'bi bi-eye-fill', 'Visi & Misi', $current) !!}
             {!! navLink('admin.settings.principal', 'bi bi-person-badge-fill', 'Kepala Sekolah', $current) !!}
             {!! navLink('admin.settings.spmb', 'bi bi-backpack2-fill', 'SPMB / PPDB', $current) !!}
+            {!! navLink('admin.settings.seo', 'bi bi-search', 'Pengaturan SEO', $current) !!}
 
             <div class="h-4"></div>
         </nav>

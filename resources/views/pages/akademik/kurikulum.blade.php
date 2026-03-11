@@ -1,7 +1,4 @@
 <x-layouts.app-layout>
-@php
-$title = 'Kurikulum - SDN 1 Banjaran';
-@endphp
 
 <!-- Hero Section -->
 <section class="bg-primary text-white py-12">

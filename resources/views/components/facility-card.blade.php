@@ -7,7 +7,7 @@
     <p class="text-sm text-gray-600 mb-3 leading-relaxed">{{ $description }}</p>
     @if($capacity ?? null)
         <p class="text-xs text-secondary font-semibold flex items-center justify-center gap-1">
-            <i class="fas fa-users text-accent"></i>Kapasitas: {{ $capacity }}
+            <i class="bi bi-people-fill text-accent"></i>Kapasitas: {{ $capacity }}
         </p>
     @endif
 </div>

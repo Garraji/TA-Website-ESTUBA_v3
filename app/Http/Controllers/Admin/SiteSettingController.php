@@ -166,4 +166,75 @@ class SiteSettingController extends Controller
 
         return redirect()->route('admin.settings.principal')->with('success', 'Data kepala sekolah berhasil diperbarui.');
     }
+
+    // ── SEO Settings ──────────────────────────────────────────────────────────
+
+    public function seo()
+    {
+        $globals  = SiteSetting::group('seo');
+        $pages    = SiteSetting::group('seo_pages');
+
+        // Define the ordered list of static pages with labels
+        $pageList = [
+            'seo_page_home'                     => 'Beranda',
+            'seo_page_profil_tentang'            => 'Profil — Tentang Kami',
+            'seo_page_profil_visi_misi'          => 'Profil — Visi & Misi',
+            'seo_page_profil_kepala_sekolah'     => 'Profil — Kepala Sekolah',
+            'seo_page_profil_guru'               => 'Profil — Dewan Guru',
+            'seo_page_akademik_kurikulum'        => 'Akademik — Kurikulum',
+            'seo_page_akademik_jadwal'           => 'Akademik — Jadwal Pelajaran',
+            'seo_page_akademik_prestasi'         => 'Akademik — Prestasi',
+            'seo_page_kegiatan_berita'           => 'Kegiatan — Berita & Artikel',
+            'seo_page_kegiatan_galeri'           => 'Kegiatan — Galeri Foto',
+            'seo_page_kegiatan_ekstrakurikuler'  => 'Kegiatan — Ekstrakurikuler',
+            'seo_page_kontak'                    => 'Hubungi Kami',
+            'seo_page_spmb'                      => 'SPMB / PPDB',
+        ];
+
+        // Parse each page's JSON into an array
+        $pageData = [];
+        foreach ($pageList as $key => $label) {
+            $pageData[$key] = array_merge(
+                ['title' => '', 'description' => '', 'og_image' => ''],
+                json_decode($pages[$key] ?? '{}', true) ?? []
+            );
+        }
+
+        return view('admin.settings.seo', compact('globals', 'pageList', 'pageData'));
+    }
+
+    public function updateSeo(Request $request)
+    {
+        $request->validate([
+            'seo_site_name'           => 'required|string|max:100',
+            'seo_title_separator'     => 'required|string|max:20',
+            'seo_default_description' => 'nullable|string|max:500',
+            'seo_default_og_image'    => 'nullable|url|max:500',
+            'pages'                   => 'nullable|array',
+            'pages.*.title'           => 'nullable|string|max:100',
+            'pages.*.description'     => 'nullable|string|max:500',
+            'pages.*.og_image'        => 'nullable|url|max:500',
+        ]);
+
+        // Global SEO settings
+        SiteSetting::set('seo_site_name',           $request->input('seo_site_name', ''),           'seo');
+        SiteSetting::set('seo_title_separator',     $request->input('seo_title_separator', ' - '),  'seo');
+        SiteSetting::set('seo_default_description', $request->input('seo_default_description', ''), 'seo');
+        SiteSetting::set('seo_default_og_image',    $request->input('seo_default_og_image', ''),    'seo');
+
+        // Per-page SEO settings
+        foreach ($request->input('pages', []) as $key => $data) {
+            // Whitelist allowed page keys to prevent arbitrary key injection
+            if (!preg_match('/^seo_page_[a-z0-9_]+$/', $key)) {
+                continue;
+            }
+            SiteSetting::set($key, json_encode([
+                'title'       => trim($data['title'] ?? ''),
+                'description' => trim($data['description'] ?? ''),
+                'og_image'    => trim($data['og_image'] ?? ''),
+            ]), 'seo_pages');
+        }
+
+        return redirect()->route('admin.settings.seo')->with('success', 'Pengaturan SEO berhasil diperbarui.');
+    }
 }

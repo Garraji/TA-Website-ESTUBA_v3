@@ -9,7 +9,13 @@
             <img src="{{ $slide->image_url }}" 
                  alt="{{ $slide->title }}" 
                  class="w-full h-full object-cover"
-                 loading="lazy">
+                  decoding="async"
+                  @if($index === 0)
+                  loading="eager"
+                  fetchpriority="high"
+                  @else
+                  loading="lazy"
+                  @endif>
             <div class="absolute inset-0 bg-black/40"></div>
             <div class="absolute inset-0 flex items-center justify-center">
                 <div class="text-center text-white max-w-3xl mx-auto px-4 ">
@@ -106,13 +112,23 @@
 
                 <!-- Frame foto -->
                 <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white">
-                    <img src="https://picsum.photos/400/480?random=100"
+                    @php
+                        $ppRaw = $principal['principal_photo'] ?? '';
+                        $ppUrl = $ppRaw
+                            ? (str_starts_with($ppRaw, 'http') ? $ppRaw : asset('storage/' . $ppRaw))
+                            : 'https://picsum.photos/400/480?random=100';
+                    @endphp
+                    <img src="{{ $ppUrl }}"
                          alt="Kepala Sekolah"
                          class="w-full object-cover object-top"
+                         loading="lazy"
+                         decoding="async"
+                         width="400"
+                         height="480"
                          style="aspect-ratio: 10/14;">
                     <!-- Badge nama di bawah foto -->
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 to-transparent px-4 py-4">
-                        <p class="text-white font-bold text-sm leading-tight">Dr. Ahmad Suryanto, S.Pd., M.Pd.</p>
+                        <p class="text-white font-bold text-sm leading-tight">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</p>
                         <p class="text-blue-200 text-xs mt-0.5">Kepala Sekolah SDN 1 Banjaran</p>
                     </div>
                 </div>
@@ -132,22 +148,19 @@
             <!-- Teks sambutan dengan tanda petik -->
             <div class="relative pl-5 border-l-4 border-accent mb-5">
                 <p class="text-gray-600 leading-relaxed text-sm md:text-base italic">
-                    "Assalamu'alaikum Wr. Wb. Selamat datang di SDN 1 Banjaran. Kami percaya bahwa setiap anak memiliki potensi unik yang perlu digali dan dikembangkan secara maksimal."
+                    "{{ $principal['principal_greeting'] ?? 'Selamat datang di SDN 1 Banjaran.' }}"
                 </p>
             </div>
 
             <p class="text-gray-600 leading-relaxed text-sm md:text-base mb-4">
-                Sebagai kepala sekolah, saya berkomitmen untuk menciptakan lingkungan belajar yang mendukung, aman, dan inspiratif bagi seluruh siswa. Dengan dukungan guru yang profesional, kami siap membimbing generasi muda menjadi individu yang berkarakter, cerdas, dan beriman.
-            </p>
-            <p class="text-gray-600 leading-relaxed text-sm md:text-base">
-                Mari bersama-sama membangun masa depan yang lebih cerah untuk anak-anak kita.
+                {{ $principal['principal_bio'] ?? '' }}
             </p>
 
             <!-- Tanda tangan area -->
             <div class="mt-6 flex items-center gap-4 pt-5 border-t border-gray-100">
                 <div>
-                    <p class="font-bold text-primary text-sm">Dr. Ahmad Suryanto, S.Pd., M.Pd.</p>
-                    <p class="text-xs text-gray-400">Kepala SDN 1 Banjaran · Sejak 2018</p>
+                    <p class="font-bold text-primary text-sm">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</p>
+                    <p class="text-xs text-gray-400">Kepala SDN 1 Banjaran{{ !empty($principal['principal_since']) ? ' · Sejak ' . $principal['principal_since'] : '' }}</p>
                 </div>
             </div>
         </div>
@@ -279,7 +292,7 @@
         <h2 class="text-4xl font-bold text-primary text-center mb-12">Lokasi Kami</h2>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div class="lg:col-span-2" data-anim="slide-right">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.2987537450937!2d107.543!3d-6.943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68a0bfbfbfbfbf%3A0x0!2sSDN%201%20Banjaran!5e0!3m2!1sid!2sid!4v1629968449453"
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d989.181!2d110.7821434!3d-6.5286726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7123bdc190d7cb%3A0xf6d250b62565582c!2sSD%20Negeri%201%20BANJARAN!5e0!3m2!1sid!2sid!4v1741600000000!5m2!1sid!2sid"
                         width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
                         class="rounded-xl shadow-lg w-full"></iframe>
             </div>
@@ -288,7 +301,7 @@
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
                         <i class="bi bi-geo-alt text-accent"></i> Alamat
                     </h3>
-                    <p class="text-gray-600 text-sm ml-6">Jl. Raya Banjaran No. 123, Banjaran, Bandung 40377</p>
+                    <p class="text-gray-600 text-sm ml-6">Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kabupaten Jepara, Jawa Tengah 59453</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">

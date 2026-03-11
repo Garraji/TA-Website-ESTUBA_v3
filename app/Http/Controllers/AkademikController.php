@@ -5,13 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Achievement;
 use App\Models\CurriculumSubject;
 use App\Models\Schedule;
+use App\Services\SeoService;
 
 class AkademikController extends Controller
 {
     public function kurikulum()
     {
         $subjects = CurriculumSubject::ordered()->get();
-        return view('pages.akademik.kurikulum', compact('subjects'));
+        $seo      = SeoService::forPage('akademik_kurikulum', route('akademik.kurikulum'));
+        return view('pages.akademik.kurikulum', compact('subjects', 'seo'));
     }
 
     public function jadwal()
@@ -53,8 +55,10 @@ class AkademikController extends Controller
             $schedules[$class] = $record ? $record->data : [];
         }
 
+        $seo = SeoService::forPage('akademik_jadwal', route('akademik.jadwal'));
+
         return view('pages.akademik.jadwal', compact(
-            'days', 'timeSlots', 'istirahat', 'subjectColors', 'classes', 'schedules'
+            'days', 'timeSlots', 'istirahat', 'subjectColors', 'classes', 'schedules', 'seo'
         ));
     }
 
@@ -75,6 +79,8 @@ class AkademikController extends Controller
             'date'        => $a->date_label,
         ])->toArray();
 
-        return view('pages.akademik.prestasi', compact('achievementsArray', 'categories', 'years'));
+        $seo = SeoService::forPage('akademik_prestasi', route('akademik.prestasi'));
+
+        return view('pages.akademik.prestasi', compact('achievementsArray', 'categories', 'years', 'seo'));
     }
 }
