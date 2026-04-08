@@ -29,12 +29,20 @@ class SiteSettingController extends Controller
             'school_accreditation' => 'nullable|string|max:10',
             'school_established'   => 'nullable|string|max:10',
             'school_working_hours' => 'nullable|string|max:100',
+            'social_facebook'      => 'nullable|url|max:500',
+            'social_instagram'     => 'nullable|url|max:500',
+            'social_youtube'       => 'nullable|url|max:500',
+            'social_twitter'       => 'nullable|url|max:500',
+            'social_tiktok'        => 'nullable|url|max:500',
+            'social_whatsapp'      => 'nullable|url|max:500',
         ]);
 
         $keys = [
             'school_name', 'school_npsn', 'school_address', 'school_phone',
             'school_email', 'school_fax', 'school_accreditation',
             'school_established', 'school_working_hours',
+            'social_facebook', 'social_instagram', 'social_youtube',
+            'social_twitter', 'social_tiktok', 'social_whatsapp',
         ];
 
         foreach ($keys as $key) {
@@ -82,8 +90,7 @@ class SiteSettingController extends Controller
     public function spmb()
     {
         $spmb = SiteSetting::group('spmb');
-        $schedule = json_decode($spmb['spmb_schedule'] ?? '[]', true) ?? [];
-        return view('admin.settings.spmb', compact('spmb', 'schedule'));
+        return view('admin.settings.spmb', compact('spmb'));
     }
 
     public function updateSpmb(Request $request)
@@ -94,10 +101,13 @@ class SiteSettingController extends Controller
             'spmb_note'        => 'nullable|string|max:300',
             'spmb_school_year' => 'nullable|string|max:20',
             'spmb_banner_text' => 'nullable|string|max:400',
-            'schedule'         => 'nullable|array',
-            'schedule.*.label' => 'nullable|string|max:100',
-            'schedule.*.tanggal' => 'nullable|string|max:80',
-            'schedule.*.icon'  => 'nullable|string|max:60',
+            'spmb_main_deadline' => 'nullable|string|max:100',
+            'spmb_requirements' => 'nullable|array',
+            'spmb_requirements.*' => 'nullable|string|max:300',
+            'contact_names'    => 'nullable|array',
+            'contact_names.*'  => 'nullable|string|max:100',
+            'contact_phones'   => 'nullable|array',
+            'contact_phones.*' => 'nullable|string|max:30',
         ]);
 
         SiteSetting::set('spmb_form_url',    $request->input('spmb_form_url', ''),  'spmb');
@@ -105,20 +115,31 @@ class SiteSettingController extends Controller
         SiteSetting::set('spmb_note',        $request->input('spmb_note', ''),       'spmb');
         SiteSetting::set('spmb_school_year', $request->input('spmb_school_year', '2025/2026'), 'spmb');
         SiteSetting::set('spmb_banner_text', $request->input('spmb_banner_text', ''), 'spmb');
+        SiteSetting::set('spmb_main_deadline', $request->input('spmb_main_deadline', '30 Juni 2026'), 'spmb');
 
-        // Save schedule as JSON (filter out empty rows)
-        $schedule = collect($request->input('schedule', []))
-            ->filter(fn($row) => !empty(trim($row['label'] ?? '')))
+        $requirements = collect($request->input('spmb_requirements', []))
+            ->map(fn($item) => trim((string) $item))
+            ->filter(fn($item) => $item !== '')
             ->values()
-            ->map(fn($row, $i) => [
-                'no'      => str_pad($i + 1, 2, '0', STR_PAD_LEFT),
-                'label'   => trim($row['label']),
-                'tanggal' => trim($row['tanggal'] ?? ''),
-                'icon'    => trim($row['icon'] ?? 'bi-calendar3'),
-            ])
             ->toArray();
+        SiteSetting::set('spmb_requirements', json_encode($requirements), 'spmb');
 
-        SiteSetting::set('spmb_schedule', json_encode($schedule), 'spmb');
+        $names = $request->input('contact_names', []);
+        $phones = $request->input('contact_phones', []);
+        $maxCount = max(count($names), count($phones));
+        $contacts = collect();
+        for ($i = 0; $i < $maxCount; $i++) {
+            $contacts->push([
+                'name' => trim((string) ($names[$i] ?? '')),
+                'phone' => trim((string) ($phones[$i] ?? '')),
+            ]);
+        }
+
+        $contacts = $contacts
+            ->filter(fn($row) => $row['name'] !== '' || $row['phone'] !== '')
+            ->values()
+            ->toArray();
+        SiteSetting::set('spmb_contacts', json_encode($contacts), 'spmb');
 
         return redirect()->route('admin.settings.spmb')->with('success', 'Pengaturan SPMB berhasil diperbarui.');
     }
@@ -129,7 +150,7 @@ class SiteSettingController extends Controller
     {
         $principal = SiteSetting::group('principal');
         $education = json_decode($principal['principal_education'] ?? '[]', true) ?? [];
-        $career    = json_decode($principal['principal_career'] ?? '[]', true) ?? [];
+        $career = json_decode($principal['principal_career'] ?? '[]', true) ?? [];
         return view('admin.settings.principal', compact('principal', 'education', 'career'));
     }
 
@@ -137,16 +158,34 @@ class SiteSettingController extends Controller
     {
         $request->validate([
             'principal_name'       => 'required|string|max:200',
-            'principal_title'      => 'nullable|string|max:200',
+            'principal_nip'        => 'nullable|string|max:50',
+            'principal_position'   => 'nullable|string|max:200',
+            'principal_phone'      => 'nullable|string|max:30',
+            'principal_email'      => 'nullable|email|max:100',
             'principal_since'      => 'nullable|string|max:20',
             'principal_bio'        => 'nullable|string',
             'principal_greeting'   => 'nullable|string',
             'principal_photo'      => 'nullable|image|max:3072',
             'principal_education'  => 'nullable|array',
+            'principal_education.*.degree' => 'nullable|string|max:120',
+            'principal_education.*.institution' => 'nullable|string|max:200',
+            'principal_education.*.year' => 'nullable|string|max:20',
             'principal_career'     => 'nullable|array',
+            'principal_career.*.position' => 'nullable|string|max:200',
+            'principal_career.*.institution' => 'nullable|string|max:200',
+            'principal_career.*.year' => 'nullable|string|max:30',
         ]);
 
-        $keys = ['principal_name', 'principal_title', 'principal_since', 'principal_bio', 'principal_greeting'];
+        $keys = [
+            'principal_name',
+            'principal_nip',
+            'principal_position',
+            'principal_phone',
+            'principal_email',
+            'principal_since',
+            'principal_bio',
+            'principal_greeting',
+        ];
         foreach ($keys as $key) {
             SiteSetting::set($key, $request->input($key, ''), 'principal');
         }
@@ -158,10 +197,16 @@ class SiteSettingController extends Controller
             SiteSetting::set('principal_photo', $path, 'principal');
         }
 
-        $edu = collect($request->input('principal_education', []))->filter(fn($v) => !empty($v['degree']))->values()->toArray();
-        SiteSetting::set('principal_education', json_encode($edu), 'principal');
+        $education = collect($request->input('principal_education', []))
+            ->filter(fn($v) => !empty(trim($v['degree'] ?? '')) || !empty(trim($v['institution'] ?? '')) || !empty(trim($v['year'] ?? '')))
+            ->values()
+            ->toArray();
+        SiteSetting::set('principal_education', json_encode($education), 'principal');
 
-        $career = collect($request->input('principal_career', []))->filter(fn($v) => !empty($v['position']))->values()->toArray();
+        $career = collect($request->input('principal_career', []))
+            ->filter(fn($v) => !empty(trim($v['position'] ?? '')) || !empty(trim($v['institution'] ?? '')) || !empty(trim($v['year'] ?? '')))
+            ->values()
+            ->toArray();
         SiteSetting::set('principal_career', json_encode($career), 'principal');
 
         return redirect()->route('admin.settings.principal')->with('success', 'Data kepala sekolah berhasil diperbarui.');

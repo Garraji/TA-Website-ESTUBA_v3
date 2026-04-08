@@ -19,9 +19,9 @@
             {{-- Visi --}}
             <div class="mb-6">
                 <h4 class="text-sm font-semibold text-gray-700 mb-2">Visi Sekolah</h4>
-                <textarea name="vision" rows="4"
-                          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">{{ old('vision', $visi ?? '') }}</textarea>
-                @error('vision') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <textarea name="vision_text" rows="4"
+                          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">{{ old('vision_text', $visi ?? '') }}</textarea>
+                @error('vision_text') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             {{-- Misi --}}

@@ -13,13 +13,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user
-        User::firstOrCreate(
-            ['email' => 'admin@sdn1banjaran.id'],
+        $adminEmail = env('ADMIN_EMAIL', 'banjaran1.sdn@gmail.com');
+        $adminPassword = env('ADMIN_PASSWORD', 'Banjaran1sdn@');
+
+        // Create or update admin user with strong default credentials.
+        User::updateOrCreate(
+            ['email' => $adminEmail],
             [
                 'name'              => 'Admin',
                 'email_verified_at' => now(),
-                'password'          => Hash::make('password'),
+                'password'          => Hash::make($adminPassword),
                 'is_admin'          => true,
             ]
         );
@@ -36,6 +39,7 @@ class DatabaseSeeder extends Seeder
             CurriculumSubjectSeeder::class,
             ScheduleSeeder::class,
             ExtracurricularSeeder::class,
+            FacilitySeeder::class,
         ]);
     }
 }

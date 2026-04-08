@@ -37,9 +37,13 @@
             {{-- Kategori --}}
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Kategori <span class="text-red-500">*</span></label>
-                <input type="text" name="category" value="{{ old('category', $achievement->category ?? '') }}"
-                       required
-                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                <select name="category" required
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                    <option value="">— Pilih Kategori —</option>
+                    @foreach(['Agama', 'Akademik', 'Lingkungan', 'Olahraga', 'Penghargaan Umum', 'Seni', 'Teknologi'] as $cat)
+                        <option value="{{ $cat }}" {{ old('category', $achievement->category ?? '') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                    @endforeach
+                </select>
                 @error('category') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\CurriculumSubjectController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExtracurricularController;
+use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\ScheduleController;
@@ -55,7 +56,7 @@ Route::prefix('kegiatan')->group(function () {
 
 // Kontak
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
-Route::post('/kontak', [KontakController::class, 'send'])->name('kontak.send');
+Route::post('/kontak', [KontakController::class, 'send'])->name('kontak.send')->middleware('throttle:5,1');
 
 // SPMB
 Route::get('/spmb', [SpmbController::class, 'index'])->name('spmb');
@@ -68,6 +69,9 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap')
 // ================================================================
 
 Route::get('/dashboard', function () {
+    if (auth()->user()->is_admin) {
+        return redirect()->route('admin.dashboard');
+    }
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -111,6 +115,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::put('schedules/{classGrade}', [ScheduleController::class, 'update'])->name('schedules.update');
 
     Route::resource('extracurriculars', ExtracurricularController::class)->except(['show']);
+    Route::resource('facilities', FacilityController::class)->except(['show']);
 
     Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
     Route::get('contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');

@@ -46,10 +46,19 @@ class Gallery extends Model
 
     public function getCoverUrlAttribute(): string
     {
-        if (!$this->cover_image) {
-            return 'https://picsum.photos/640/400?random=' . $this->id;
+        if ($this->cover_image) {
+            return str_starts_with($this->cover_image, 'http') ? $this->cover_image : asset('storage/' . $this->cover_image);
         }
-        return str_starts_with($this->cover_image, 'http') ? $this->cover_image : asset('storage/' . $this->cover_image);
+
+        $firstPhoto = $this->relationLoaded('photos')
+            ? $this->photos->first()
+            : $this->photos()->orderBy('sort_order')->first();
+
+        if ($firstPhoto && $firstPhoto->src_url) {
+            return $firstPhoto->src_url;
+        }
+
+        return 'https://picsum.photos/640/400?random=' . $this->id;
     }
 
     // Alias used in admin views

@@ -1,19 +1,23 @@
 <?php
 
-test('registration screen can be rendered', function () {
-    $response = $this->get('/register');
+use function Pest\Laravel\assertGuest;
+use function Pest\Laravel\get;
+use function Pest\Laravel\post;
 
-    $response->assertStatus(200);
+test('registration screen can be rendered', function () {
+    $response = get('/register');
+
+    $response->assertStatus(404);
 });
 
-test('new users can register', function () {
-    $response = $this->post('/register', [
+test('new users can not register', function () {
+    $response = post('/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
     ]);
 
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    assertGuest();
+    $response->assertStatus(404);
 });

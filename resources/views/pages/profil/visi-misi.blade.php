@@ -22,9 +22,19 @@
         'from-[#163460] to-[#2D68C4]',
         'from-[#3a7bd5] to-[#5fa8e8]',
     ];
-    $misiIcons = ['bi bi-book-half', 'bi bi-star-fill', 'bi bi-heart', 'bi bi-building', 'bi bi-people', 'bi bi-rocket'];
+    $misiIcons = [
+        'bi bi-journal-richtext',
+        'bi bi-person-check-fill',
+        'bi bi-calendar-check-fill',
+        'bi bi-moon-stars-fill',
+        'bi bi-shield-check',
+        'bi bi-tree-fill',
+        'bi bi-globe-asia-australia',
+        'bi bi-flag-fill',
+        'bi bi-people-fill',
+    ];
     @endphp
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mt-12">
         @foreach($misi as $i => $item)
         @php
             $g    = $misiGradients[$i % count($misiGradients)];
@@ -42,13 +52,32 @@
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-4xl font-bold text-primary text-center mb-12">Nilai-Nilai Inti Kami</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach($values as $val)
-            <div class="text-center">
-                <div class="mb-3"><i class="{{ $val['icon'] }} text-3xl text-accent"></i></div>
-                <h3 class="text-xl font-bold text-primary mb-3">{{ $val['name'] }}</h3>
-                <p class="text-gray-600">{{ $val['description'] }}</p>
+        <p class="text-center text-gray-700 max-w-4xl mx-auto leading-relaxed mb-4">{{ $valuesIntro }}</p>
+        <p class="text-center font-semibold text-primary mb-12">Semboyan: #banggamelayanibangsa</p>
+        @php
+            $featuredValue = $values[0] ?? null;
+            $otherValues = array_slice($values, 1);
+        @endphp
+
+        @if($featuredValue)
+        <article class="bg-primary text-white rounded-2xl shadow-md p-8 md:p-10 mb-8 text-center">
+            <div class="mx-auto mb-4 h-16 w-16 rounded-full bg-white/15 text-accent flex items-center justify-center">
+                <i class="{{ $featuredValue['icon'] ?? 'bi bi-star-fill' }} text-3xl"></i>
             </div>
+            <h3 class="text-2xl font-bold mb-3">{{ $featuredValue['name'] ?? '-' }}</h3>
+            <p class="leading-relaxed max-w-3xl mx-auto text-white/90">{{ $featuredValue['description'] ?? '' }}</p>
+        </article>
+        @endif
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            @foreach($otherValues as $val)
+            <article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 p-6 text-center h-full flex flex-col">
+                <div class="mx-auto mb-4 h-14 w-14 rounded-full bg-accent/15 text-accent flex items-center justify-center">
+                    <i class="{{ $val['icon'] ?? 'bi bi-star-fill' }} text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-primary mb-2">{{ $val['name'] ?? '-' }}</h3>
+                <p class="text-gray-600 leading-relaxed mt-1">{{ $val['description'] ?? '' }}</p>
+            </article>
             @endforeach
         </div>
     </div>

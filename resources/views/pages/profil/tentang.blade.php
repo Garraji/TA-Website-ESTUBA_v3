@@ -17,13 +17,13 @@
             <div class="mb-10">
                 <h2 class="text-3xl font-bold text-primary mb-4">Sejarah Singkat</h2>
                 <p class="text-gray-700 mb-4 leading-relaxed">
-                    SDN 1 Banjaran berdiri pada tahun 1985 dengan visi untuk memberikan pendidikan berkualitas bagi anak-anak di wilayah Banjaran, Bandung. Dimulai dari sebuah bangunan sederhana dengan fasilitas terbatas, kini SDN 1 Banjaran telah berkembang menjadi sekolah dasar modern dengan fasilitas lengkap dan prestasi yang gemilang.
+                    SD Negeri 1 Banjaran merupakan salah satu sekolah dasar negeri yang berada di wilayah Kecamatan Bangsri, Kabupaten Jepara. SDN 1 Banjaran didirikan pada 1 April 1985 dengan SK Pendirian No. 421.2/0020/VI/95.
                 </p>
                 <p class="text-gray-700 mb-4 leading-relaxed">
-                    Selama kurang lebih 40 tahun, sekolah ini terus berinovasi dalam meningkatkan kualitas pendidikan. Kami telah menghasilkan ribuan alumni yang tersebar di berbagai bidang, dari akademisi, profesional, hingga tokoh masyarakat yang berkontribusi nyata bagi pembangunan bangsa.
+                    Lokasi sekolah berada di jalan utama Banjaran-Srikandang, tepatnya di RT 02 RW 08 Dukuh Nglembah, Desa Banjaran. Posisi ini cukup strategis sehingga mudah dijangkau oleh peserta didik dan masyarakat sekitar.
                 </p>
                 <p class="text-gray-700 leading-relaxed">
-                    Komitmen kami adalah tetap menjadi pilihan utama orang tua dalam mendidik anak-anak mereka, dengan mempertahankan nilai-nilai moral, meningkatkan prestasi akademik, dan mengembangkan potensi lokal maupun global.
+                    SDN 1 Banjaran telah terakreditasi A dengan Nomor SK Akreditasi 1347/BAN-SM/SK/2021 pada tanggal 8 Desember 2021. Capaian ini menjadi bukti komitmen sekolah dalam menjaga mutu layanan pendidikan secara berkelanjutan.
                 </p>
             </div>
 
@@ -53,8 +53,23 @@
             <!-- Nilai-Nilai Inti -->
             <div>
                 <h2 class="text-3xl font-bold text-primary mb-6">Nilai-Nilai Inti</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    @foreach($values as $val)
+                <p class="text-gray-700 mb-6 leading-relaxed">{{ $valuesIntro }}</p>
+                @php
+                    $featuredValue = $values[0] ?? null;
+                    $otherValues = array_slice($values, 1);
+                @endphp
+
+                @if($featuredValue)
+                <article class="bg-primary text-white rounded-lg p-6 mb-5">
+                    <h3 class="font-bold text-lg mb-2">
+                        <i class="{{ $featuredValue['icon'] }} mr-2 text-accent"></i>{{ $featuredValue['name'] }}
+                    </h3>
+                    <p class="text-sm leading-relaxed text-white/90">{{ $featuredValue['description'] }}</p>
+                </article>
+                @endif
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    @foreach($otherValues as $val)
                     <div class="bg-white border-l-4 border-accent p-4 rounded">
                         <h3 class="font-bold text-primary mb-2"><i class="{{ $val['icon'] }} mr-2 text-accent text-base"></i>{{ $val['name'] }}</h3>
                         <p class="text-sm text-gray-600">{{ $val['description'] }}</p>
@@ -80,11 +95,11 @@
                     </li>
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>
-                        <span>450 Siswa Aktif</span>
+                        <span>136 Siswa Aktif</span>
                     </li>
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>
-                        <span>35 Tenaga Pendidik</span>
+                        <span>13 Guru dan Tenaga Pendidik</span>
                     </li>
                 </ul>
             </div>

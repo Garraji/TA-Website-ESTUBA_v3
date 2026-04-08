@@ -39,7 +39,7 @@ class KontakController extends Controller
 
         $message = ContactMessage::create($validated);
 
-        $recipient = config('mail.to_address', env('MAIL_FROM_ADDRESS'));
+        $recipient = config('mail.to_address') ?: config('mail.from.address');
         if ($recipient) {
             try {
                 Mail::to($recipient)->send(new ContactMessageReceived($message));

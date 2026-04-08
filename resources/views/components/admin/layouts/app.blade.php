@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logo_sd.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/logo_sd.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo_sd.png') }}">
     <title>@isset($title){{ $title }} – @endisset Admin · SDN 1 Banjaran</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
         [x-cloak] { display: none !important; }
@@ -80,10 +81,7 @@
         {{-- Brand --}}
         <div class="flex items-center gap-3 px-4 py-4"
              style="border-bottom: 1px solid rgba(255,255,255,0.07);">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg"
-                 style="background: linear-gradient(135deg, #FFB703 0%, #f07c00 100%);">
-                <i class="bi bi-mortarboard-fill text-white" style="font-size:17px;"></i>
-            </div>
+            <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-10 h-10 object-contain flex-shrink-0" width="40" height="40" loading="eager" decoding="async">
             <div class="min-w-0">
                 <p class="font-extrabold text-white leading-tight" style="font-size:13px;">SDN 1 Banjaran</p>
                 <p style="font-size:10px; color:rgba(255,183,3,0.65); font-weight:600; letter-spacing:0.04em;">Admin Panel</p>
@@ -161,6 +159,11 @@
                class="nav-item {{ sidebarIsActive('admin.extracurriculars', $cur) ? 'active' : '' }}">
                 <span class="nav-icon"><i class="bi bi-lightning-charge-fill"></i></span>
                 <span>Ekstrakurikuler</span>
+            </a>
+            <a href="{{ route('admin.facilities.index') }}"
+               class="nav-item {{ sidebarIsActive('admin.facilities', $cur) ? 'active' : '' }}">
+                <span class="nav-icon"><i class="bi bi-building-fill"></i></span>
+                <span>Fasilitas</span>
             </a>
 
             <div class="nav-section"><span>Pesan &amp; Pengaturan</span></div>
@@ -260,6 +263,7 @@
                             str_contains($rn, 'stats')            => 'Statistik',
                             str_contains($rn, 'achievements')     => 'Prestasi',
                             str_contains($rn, 'articles')         => 'Artikel / Berita',
+                            str_contains($rn, 'facilities')       => 'Fasilitas',
                             str_contains($rn, 'gallery-photos')   => 'Galeri',
                             str_contains($rn, 'galleries')        => 'Galeri',
                             str_contains($rn, 'teachers')         => 'Guru & Staf',

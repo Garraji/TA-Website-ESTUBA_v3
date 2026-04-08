@@ -1,41 +1,58 @@
 <?php
 
 use App\Models\User;
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertAuthenticated;
+use function Pest\Laravel\assertGuest;
+use function Pest\Laravel\get;
+use function Pest\Laravel\post;
 
 test('login screen can be rendered', function () {
-    $response = $this->get('/login');
+    $response = get('/login');
 
     $response->assertStatus(200);
 });
 
 test('users can authenticate using the login screen', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['is_admin' => true]);
 
-    $response = $this->post('/login', [
+    $response = post('/login', [
         'email' => $user->email,
         'password' => 'password',
     ]);
 
-    $this->assertAuthenticated();
+    assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
 });
 
 test('users can not authenticate with invalid password', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['is_admin' => true]);
 
-    $this->post('/login', [
+    post('/login', [
         'email' => $user->email,
         'password' => 'wrong-password',
     ]);
 
-    $this->assertGuest();
+    assertGuest();
+});
+
+test('non admin users can not authenticate using the login screen', function () {
+    $user = User::factory()->create(['is_admin' => false]);
+
+    post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+    ]);
+
+    assertGuest();
 });
 
 test('users can logout', function () {
-    $user = User::factory()->create();
+    /** @var User $user */
+    $user = User::factory()->create(['is_admin' => true]);
 
-    $response = $this->actingAs($user)->post('/logout');
+    $response = actingAs($user)->post('/logout');
 
-    $this->assertGuest();
+    assertGuest();
     $response->assertRedirect('/');
 });

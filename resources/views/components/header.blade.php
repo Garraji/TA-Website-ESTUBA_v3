@@ -1,31 +1,43 @@
 <!-- Header Component -->
-<header x-data="{ 
-    isSticky: false, 
+@php
+    $socialFacebook = \App\Models\SiteSetting::get('social_facebook', '');
+    $socialInstagram = \App\Models\SiteSetting::get('social_instagram', '');
+    $socialYoutube = \App\Models\SiteSetting::get('social_youtube', '');
+@endphp
+
+<header x-data="{
+    isSticky: false,
     mobileMenuOpen: false,
     activeDropdown: null,
     dropdownTimer: null
-}" 
+}"
 @scroll.window="isSticky = window.scrollY > 0"
-class="sticky top-0 z-40 bg-white transition-all duration-300" 
+class="sticky top-0 z-40 bg-white transition-all duration-300"
 :class="isSticky ? 'shadow-lg border-b-4 border-accent' : 'shadow-md'">
     <!-- Top Bar Info -->
     <div class="bg-gradient-to-r from-primary to-secondary text-white text-xs py-2 hidden md:block">
         <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
             <div class="flex items-center space-x-6">
                 <span><i class="bi bi-geo-alt mr-1"></i>Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kab. Jepara 59453</span>
-                <span><i class="bi bi-telephone mr-1"></i>(022) 5947-1234</span>
-                <span><i class="bi bi-envelope mr-1"></i>info@sdn1banjaran.id</span>
+                <span><i class="bi bi-telephone mr-1"></i>087722947376</span>
+                <span><i class="bi bi-envelope mr-1"></i>esde1banjaran@gmail.com</span>
             </div>
             <div class="flex items-center space-x-3">
-                <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
+                @if($socialFacebook)
+                <a href="{{ $socialFacebook }}" target="_blank" rel="noopener noreferrer" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
                     <i class="bi bi-facebook text-sm"></i>
                 </a>
-                <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
+                @endif
+                @if($socialInstagram)
+                <a href="{{ $socialInstagram }}" target="_blank" rel="noopener noreferrer" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
                     <i class="bi bi-instagram text-sm"></i>
                 </a>
-                <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
+                @endif
+                @if($socialYoutube)
+                <a href="{{ $socialYoutube }}" target="_blank" rel="noopener noreferrer" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
                     <i class="bi bi-youtube text-sm"></i>
                 </a>
+                @endif
             </div>
         </div>
     </div>
@@ -34,13 +46,11 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
     <nav class="bg-primary text-white">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <!-- Logo & Branding -->
-            <a href="/" class="flex items-center space-x-3 hover:opacity-90 transition mr-8">
-                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg overflow-hidden flex-shrink-0 border-2 border-white/30">
-                    <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain p-0.5" width="40" height="40" loading="eager" decoding="async" fetchpriority="high">
-                </div>
-                <div>
-                    <p class="font-bold text-lg leading-tight">SDN 1 Banjaran</p>
-                    <p class="text-xs text-secondary font-medium">Sekolah Dasar Negeri</p>
+            <a href="/" class="flex min-w-0 items-center space-x-3 hover:opacity-90 transition mr-3 sm:mr-8">
+                <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="h-10 w-auto object-contain flex-shrink-0" height="40" loading="eager" decoding="async" fetchpriority="high">
+                <div class="min-w-0">
+                    <p class="font-bold text-base sm:text-lg leading-tight truncate">SDN 1 Banjaran</p>
+                    <p class="text-xs text-secondary font-medium truncate">Sekolah Dasar Negeri</p>
                 </div>
             </a>
 
@@ -49,14 +59,14 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                 <a href="/" class="px-4 py-2 hover:bg-white/10 rounded transition font-medium duration-200">
                     <i class="bi bi-house mr-2"></i>Beranda
                 </a>
-                
+
                 <!-- Profil Dropdown -->
                 <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'profil'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/10 rounded transition font-medium duration-200 flex items-center space-x-1">
                         <span><i class="bi bi-person-circle mr-1"></i>Profil</span>
                         <i class="bi bi-chevron-down text-xs transition-transform" :class="activeDropdown === 'profil' ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="activeDropdown === 'profil'" 
+                    <div x-show="activeDropdown === 'profil'"
                          x-transition:enter="transition ease-out duration-200"
                          x-transition:enter-start="opacity-0 -translate-y-2"
                          x-transition:enter-end="opacity-100 translate-y-0"
@@ -142,13 +152,13 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
             </div>
 
             <!-- Mobile Menu Toggle -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen" data-menu-toggle class="lg:hidden text-2xl hover:text-primary transition duration-200" :class="mobileMenuOpen ? 'text-primary' : ''">
+            <button @click="mobileMenuOpen = !mobileMenuOpen" data-menu-toggle class="lg:hidden flex-shrink-0 text-2xl hover:text-primary transition duration-200" :class="mobileMenuOpen ? 'text-primary' : ''">
                 <i :class="mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
             </button>
         </div>
 
         <!-- Mobile Menu -->
-        <div x-show="mobileMenuOpen" 
+        <div x-show="mobileMenuOpen"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 max-h-0"
              x-transition:enter-end="opacity-100 max-h-screen"
@@ -161,7 +171,7 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                 <a href="/" @click="mobileMenuOpen = false" class="block hover:bg-white/10 hover:text-secondary rounded px-4 py-3 transition font-medium duration-200">
                     <i class="bi bi-house mr-2"></i>Beranda
                 </a>
-                
+
                 <details class="cursor-pointer group rounded px-4">
                     <summary class="hover:bg-white/10 rounded transition font-medium duration-200 py-3 flex items-center justify-between">
                         <span><i class="bi bi-person-circle mr-2"></i>Profil</span>

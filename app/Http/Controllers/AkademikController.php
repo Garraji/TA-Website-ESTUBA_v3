@@ -12,6 +12,30 @@ class AkademikController extends Controller
     public function kurikulum()
     {
         $subjects = CurriculumSubject::ordered()->get();
+
+        $ipa = $subjects->first(fn($subject) => preg_match('/\bIPA\b/i', $subject->name) === 1);
+        $ips = $subjects->first(fn($subject) => preg_match('/\bIPS\b/i', $subject->name) === 1);
+
+        if ($ipa || $ips) {
+            $subjects = $subjects
+                ->reject(fn($subject) => preg_match('/\bIPA\b|\bIPS\b/i', $subject->name) === 1)
+                ->values();
+
+            $ipasSubject = new CurriculumSubject([
+                'name'           => 'Ilmu Pengetahuan Alam dan Sosial (IPAS)',
+                'icon'           => $ipa?->icon ?: $ips?->icon ?: 'bi bi-globe',
+                'description'    => 'Integrasi pembelajaran sains dan sosial untuk memahami fenomena alam serta kehidupan bermasyarakat secara kontekstual',
+                'grade'          => $ipa?->grade ?: $ips?->grade ?: 'Kelas 3–6',
+                'hours_per_week' => '5 Jam/Minggu',
+                'sort_order'     => min($ipa?->sort_order ?? 999, $ips?->sort_order ?? 999),
+            ]);
+
+            $subjects = $subjects
+                ->push($ipasSubject)
+                ->sortBy('sort_order')
+                ->values();
+        }
+
         $seo      = SeoService::forPage('akademik_kurikulum', route('akademik.kurikulum'));
         return view('pages.akademik.kurikulum', compact('subjects', 'seo'));
     }

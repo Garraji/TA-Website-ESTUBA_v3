@@ -1,6 +1,6 @@
 <!-- Gallery Card Component -->
 <div class="relative rounded-lg overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group cursor-pointer h-64 hover:-translate-y-1">
-    <img src="https://picsum.photos/400/400?random={{ rand(1, 1000) }}" alt="{{ $title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" decoding="async" width="400" height="400">
+    <img src="{{ $image ?? ('https://picsum.photos/400/400?random=' . rand(1, 1000)) }}" alt="{{ $title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" decoding="async" width="400" height="400">
     <div class="absolute inset-0 bg-gradient-to-b from-black/0 to-black/0 group-hover:from-black/20 group-hover:to-black/60 transition-all duration-300 flex flex-col items-end justify-end p-4">
         <div class="text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 w-full">
             <h3 class="font-bold text-lg leading-tight mb-1">{{ $title }}</h3>

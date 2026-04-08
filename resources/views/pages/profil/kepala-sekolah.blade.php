@@ -1,10 +1,17 @@
 <x-layouts.app-layout>
 
+@php
+    $ppRaw = $principal['principal_photo'] ?? '';
+    $ppUrl = $ppRaw
+        ? (str_starts_with($ppRaw, 'http') ? $ppRaw : asset('storage/' . $ppRaw))
+        : null;
+@endphp
+
 <!-- Hero Section -->
 <section class="bg-primary text-white py-12">
     <div class="max-w-6xl mx-auto px-4">
         <h1 class="text-4xl font-bold mb-2">Kepala Sekolah</h1>
-        <p class="text-lg text-secondary">Pemimpin yang berdedikasi untuk kemajuan SDN 1 Banjaran</p>
+        <p class="text-lg text-secondary">Profil resmi pimpinan SD Negeri 1 Banjaran</p>
     </div>
 </section>
 
@@ -14,12 +21,6 @@
         <!-- Profile Card -->
         <div class="lg:col-span-1">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                @php
-                    $ppRaw = $principal['principal_photo'] ?? '';
-                    $ppUrl = $ppRaw
-                        ? (str_starts_with($ppRaw, 'http') ? $ppRaw : asset('storage/' . $ppRaw))
-                        : null;
-                @endphp
                 <div class="relative overflow-hidden" style="aspect-ratio: 3/4;">
                     @if($ppUrl)
                         <img src="{{ $ppUrl }}"
@@ -32,37 +33,47 @@
                     @endif
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent px-5 py-5">
                         <p class="text-white font-bold text-base leading-tight">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</p>
-                        <p class="text-blue-200 text-sm mt-0.5">{{ $principal['principal_title'] ?? '' }}</p>
+                        @if(!empty($principal['principal_position']))
+                        <p class="text-blue-200 text-sm mt-0.5">{{ $principal['principal_position'] }}</p>
+                        @endif
                     </div>
                 </div>
-                <div class="p-5 text-sm text-gray-600 space-y-2 border-t border-gray-100">
-                    @if(!empty($principal['principal_since']))
-                    <p class="flex items-center gap-2"><i class="bi bi-calendar-check text-primary"></i> <span><strong>Sejak:</strong> {{ $principal['principal_since'] }}</span></p>
-                    @endif
-                </div>
-            </div>
 
-            <!-- Quick Info -->
-            <div class="bg-primary text-white rounded-lg p-6 mt-6">
-                <h3 class="font-bold text-lg mb-4">Kontak</h3>
-                <ul class="space-y-3 text-sm">
-                    <li class="flex items-center space-x-2">
-                        <i class="bi bi-envelope-fill"></i>
-                        <span>kepala@sdn1banjaran.id</span>
-                    </li>
-                    <li class="flex items-center space-x-2">
-                        <i class="bi bi-telephone-fill"></i>
-                        <span>(022) 5947-1234 ext. 101</span>
-                    </li>
-                    <li class="flex items-center space-x-2">
-                        <i class="bi bi-clock-fill"></i>
-                        <span>Senin-Jumat 08:00-14:00</span>
-                    </li>
-                </ul>
+                <div class="p-5 border-t border-gray-100">
+                    <dl class="space-y-3 text-sm text-gray-700">
+                        @if(!empty($principal['principal_nip']))
+                        <div>
+                            <dt class="font-semibold text-primary">NIP</dt>
+                            <dd>{{ $principal['principal_nip'] }}</dd>
+                        </div>
+                        @endif
+
+                        @if(!empty($principal['principal_since']))
+                        <div>
+                            <dt class="font-semibold text-primary">Menjabat Sejak</dt>
+                            <dd>{{ $principal['principal_since'] }}</dd>
+                        </div>
+                        @endif
+
+                        @if(!empty($principal['principal_phone']))
+                        <div>
+                            <dt class="font-semibold text-primary">Nomor Telepon / HP</dt>
+                            <dd>{{ $principal['principal_phone'] }}</dd>
+                        </div>
+                        @endif
+
+                        @if(!empty($principal['principal_email']))
+                        <div>
+                            <dt class="font-semibold text-primary">Email Kepala Sekolah</dt>
+                            <dd class="break-all">{{ $principal['principal_email'] }}</dd>
+                        </div>
+                        @endif
+                    </dl>
+                </div>
             </div>
         </div>
 
-        <!-- Biography -->
+        <!-- Main Narrative -->
         <div class="lg:col-span-2 space-y-8">
             <!-- Profil Singkat -->
             <div>
@@ -85,56 +96,38 @@
             <!-- Riwayat Pendidikan -->
             <div>
                 <h2 class="text-2xl font-bold text-primary mb-4">Riwayat Pendidikan</h2>
-                <div class="space-y-4">
-                    @forelse($education as $edu)
-                    <div class="border-l-4 border-accent p-4">
-                        <p class="font-bold text-primary">{{ $edu['degree'] }}</p>
-                        <p class="text-sm text-gray-600">{{ $edu['institution'] }} | {{ $edu['year'] }}</p>
+                <div class="space-y-3">
+                    @forelse($education as $row)
+                    <div class="bg-white rounded-lg border border-gray-200 p-4">
+                        <p class="font-semibold text-primary">{{ $row['degree'] ?? '-' }}</p>
+                        <p class="text-sm text-gray-700">{{ $row['institution'] ?? '-' }}</p>
+                        @if(!empty($row['year']))
+                        <p class="text-xs text-gray-500 mt-1">{{ $row['year'] }}</p>
+                        @endif
                     </div>
                     @empty
-                    <p class="text-gray-500 text-sm italic">Data belum tersedia.</p>
+                    <p class="text-sm text-gray-500 italic">Data riwayat pendidikan belum tersedia.</p>
                     @endforelse
                 </div>
             </div>
 
-            <!-- Pengalaman Kerja -->
+            <!-- Riwayat Karir / Jabatan Sebelumnya -->
             <div>
-                <h2 class="text-2xl font-bold text-primary mb-4">Pengalaman Kerja</h2>
-                <div class="space-y-4">
-                    @forelse($career as $job)
-                    <div class="border-l-4 border-primary p-4 bg-background rounded">
-                        <p class="font-bold text-primary">{{ $job['position'] }}</p>
-                        <p class="text-sm text-gray-600">{{ $job['institution'] }} | {{ $job['year'] }}</p>
+                <h2 class="text-2xl font-bold text-primary mb-4">Riwayat Karir / Jabatan Sebelumnya</h2>
+                <div class="space-y-3">
+                    @forelse($career as $row)
+                    <div class="bg-background rounded-lg border border-gray-200 p-4">
+                        <p class="font-semibold text-primary">{{ $row['position'] ?? '-' }}</p>
+                        <p class="text-sm text-gray-700">{{ $row['institution'] ?? '-' }}</p>
+                        @if(!empty($row['year']))
+                        <p class="text-xs text-gray-500 mt-1">{{ $row['year'] }}</p>
+                        @endif
                     </div>
                     @empty
-                    <p class="text-gray-500 text-sm italic">Data belum tersedia.</p>
+                    <p class="text-sm text-gray-500 italic">Data riwayat karir belum tersedia.</p>
                     @endforelse
                 </div>
             </div>
-
-            <!-- Prestasi & Penghargaan -->
-            <div>
-                <h2 class="text-2xl font-bold text-primary mb-4">Prestasi & Penghargaan</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-yellow-50 border-l-4 border-accent p-4 rounded">
-                        <p class="font-bold text-primary text-sm">2024</p>
-                        <p class="text-sm text-gray-700">Kepala Sekolah Terbaik Tingkat Kota</p>
-                    </div>
-                    <div class="bg-yellow-50 border-l-4 border-accent p-4 rounded">
-                        <p class="font-bold text-primary text-sm">2023</p>
-                        <p class="text-sm text-gray-700">Penghargaan Inovasi Pendidikan Nasional</p>
-                    </div>
-                    <div class="bg-yellow-50 border-l-4 border-accent p-4 rounded">
-                        <p class="font-bold text-primary text-sm">2022</p>
-                        <p class="text-sm text-gray-700">Sekolah Adiwiyata Program Lingkungan</p>
-                    </div>
-                    <div class="bg-yellow-50 border-l-4 border-accent p-4 rounded">
-                        <p class="font-bold text-primary text-sm">2021</p>
-                        <p class="text-sm text-gray-700">Sertifikat Kepemimpinan Pendidikan Internasional</p>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
 </section>

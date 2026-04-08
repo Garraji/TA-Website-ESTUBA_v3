@@ -5,6 +5,26 @@ $spmbFormActive = \App\Models\SiteSetting::get('spmb_form_active', '1');
 $spmbNote       = \App\Models\SiteSetting::get('spmb_note', '');
 $spmbSchoolYear = \App\Models\SiteSetting::get('spmb_school_year', '2025/2026');
 $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
+$spmbMainDeadline = \App\Models\SiteSetting::get('spmb_main_deadline', '30 Juni 2026');
+
+$spmbContactsDefault = [
+    ['name' => 'Bu Mahmudah', 'phone' => '6285165662411'],
+    ['name' => 'Pak Sahal', 'phone' => '6285263256114'],
+    ['name' => 'Pak Nuryanto', 'phone' => '6281215577100'],
+    ['name' => 'Bu Windarti', 'phone' => '6282327099084'],
+];
+$spmbContactsDb = json_decode(\App\Models\SiteSetting::get('spmb_contacts', '[]'), true) ?? [];
+$spmbContacts = count($spmbContactsDb) ? $spmbContactsDb : $spmbContactsDefault;
+
+$spmbRequirementsDefault = [
+    'Mengisi Formulir atau Link Pendaftaran',
+    'Fotokopi Kartu Keluarga',
+    'Fotokopi Akta Kelahiran',
+    'Fotokopi STKB TK (boleh menyusul)',
+    'Fotokopi PKH/KKS/KPS/KIP (jika punya)',
+];
+$spmbRequirementsDb = json_decode(\App\Models\SiteSetting::get('spmb_requirements', '[]'), true) ?? [];
+$spmbRequirements = count($spmbRequirementsDb) ? $spmbRequirementsDb : $spmbRequirementsDefault;
 @endphp
 
 <!-- Hero -->
@@ -27,7 +47,7 @@ $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
 
 <!-- Penjelasan SPMB -->
 <section class="max-w-6xl mx-auto px-4 py-14">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div>
         <!-- Teks -->
         <div>
             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase">Tentang SPMB / PPDB</span>
@@ -38,29 +58,11 @@ $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
                 <strong>SPMB (Sistem Penerimaan Murid Baru)</strong> atau yang sebelumnya dikenal sebagai <strong>PPDB (Penerimaan Peserta Didik Baru)</strong> adalah proses resmi penerimaan calon siswa baru ke jenjang Sekolah Dasar yang diselenggarakan setiap awal tahun ajaran.
             </p>
             <p class="text-gray-600 leading-relaxed mb-4">
-                SDN 1 Banjaran membuka pendaftaran siswa baru melalui mekanisme yang transparan, adil, dan mengacu pada ketentuan dari <strong>Dinas Pendidikan Kabupaten Bandung</strong>. Proses seleksi mengutamakan jalur <strong>zonasi</strong>, <strong>afirmasi</strong>, dan <strong>perpindahan tugas orang tua</strong>.
+                SDN 1 Banjaran membuka pendaftaran siswa baru melalui mekanisme yang transparan, sederhana, dan mengacu pada ketentuan dari <strong>Dinas Pendidikan Kabupaten Jepara</strong>. Pada jenjang SD, proses ini berfokus pada kelengkapan administrasi tanpa penyeleksian jalur.
             </p>
             <p class="text-gray-600 leading-relaxed">
-                Dengan bergabung di SDN 1 Banjaran, putra-putri Anda akan mendapatkan pendidikan berkualitas yang memadukan akademik, pembentukan karakter, dan pengembangan kreativitas sejak dini.
+                Orang tua/wali cukup mengisi formulir pendaftaran dan melengkapi berkas sesuai persyaratan yang tercantum pada halaman ini.
             </p>
-        </div>
-        <!-- Info Boxes -->
-        <div class="grid grid-cols-2 gap-4">
-            <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 text-center">
-                <i class="bi bi-people-fill text-blue-500 text-3xl mb-2 block"></i>
-                <p class="font-bold text-gray-800 text-sm">Jalur Zonasi</p>
-                <p class="text-xs text-gray-500 mt-1">Prioritas berdasarkan jarak domisili ke sekolah</p>
-            </div>
-            <div class="bg-green-50 border border-green-100 rounded-xl p-5 text-center">
-                <i class="bi bi-heart-fill text-green-500 text-3xl mb-2 block"></i>
-                <p class="font-bold text-gray-800 text-sm">Jalur Afirmasi</p>
-                <p class="text-xs text-gray-500 mt-1">Untuk keluarga tidak mampu & penyandang disabilitas</p>
-            </div>
-            <div class="bg-yellow-50 border border-yellow-100 rounded-xl p-5 text-center">
-                <i class="bi bi-briefcase-fill text-yellow-500 text-3xl mb-2 block"></i>
-                <p class="font-bold text-gray-800 text-sm">Jalur Mutasi</p>
-                <p class="text-xs text-gray-500 mt-1">Perpindahan tugas orang tua/wali</p>
-            </div>
         </div>
     </div>
 </section>
@@ -98,49 +100,46 @@ $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
     </div>
 </section>
 
-<!-- Jadwal PPDB -->
+<!-- Tenggat Waktu dan Berkas -->
 <section class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-primary mb-2 text-center">Jadwal Pendaftaran</h2>
-    <p class="text-gray-500 text-center mb-10">Rencana jadwal PPDB Tahun Ajaran {{ $spmbSchoolYear }}</p>
+    <h2 class="text-3xl font-bold text-primary mb-2 text-center">Tenggat Waktu Penting</h2>
+    <p class="text-gray-500 text-center mb-10">Informasi batas waktu pendaftaran SDN 1 Banjaran Tahun Ajaran {{ $spmbSchoolYear }}</p>
+    <p class="text-center text-base sm:text-lg font-semibold text-primary mb-8">Deadline Utama: {{ $spmbMainDeadline }} (23.59 WIB)</p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        @php
-        $jadwalDefault = [
-            ['no'=>'01','label'=>'Pengumuman PPDB',   'tanggal'=>'1 Mei',       'icon'=>'bi-megaphone'],
-            ['no'=>'02','label'=>'Pendaftaran Online','tanggal'=>'12–20 Mei',   'icon'=>'bi-laptop'],
-            ['no'=>'03','label'=>'Verifikasi Berkas', 'tanggal'=>'22–26 Mei',   'icon'=>'bi-file-check'],
-            ['no'=>'04','label'=>'Pengumuman Hasil',  'tanggal'=>'1 Juni',      'icon'=>'bi-check-circle'],
-            ['no'=>'05','label'=>'Daftar Ulang',      'tanggal'=>'3–7 Juni',    'icon'=>'bi-pencil-square'],
-            ['no'=>'06','label'=>'Masa Orientasi',    'tanggal'=>'14 Juli',     'icon'=>'bi-mortarboard'],
-            ['no'=>'07','label'=>'Awal Pembelajaran', 'tanggal'=>'14 Juli',     'icon'=>'bi-flag'],
-        ];
-        $jadwalDb  = json_decode(\App\Models\SiteSetting::get('spmb_schedule', '[]'), true) ?? [];
-        $jadwal    = !empty($jadwalDb) ? $jadwalDb : $jadwalDefault;
-        $jadwalPalette = [
-            ['color'=>'bg-blue-50 border-blue-200',    'badge'=>'bg-blue-100 text-blue-700'],
-            ['color'=>'bg-green-50 border-green-200',  'badge'=>'bg-green-100 text-green-700'],
-            ['color'=>'bg-yellow-50 border-yellow-200','badge'=>'bg-yellow-100 text-yellow-700'],
-            ['color'=>'bg-purple-50 border-purple-200','badge'=>'bg-purple-100 text-purple-700'],
-            ['color'=>'bg-orange-50 border-orange-200','badge'=>'bg-orange-100 text-orange-700'],
-            ['color'=>'bg-pink-50 border-pink-200',    'badge'=>'bg-pink-100 text-pink-700'],
-            ['color'=>'bg-primary/5 border-primary/20','badge'=>'bg-primary/10 text-primary'],
-        ];
-        @endphp
-        @foreach($jadwal as $i => $j)
-        @php $pal = $jadwalPalette[$i % count($jadwalPalette)]; @endphp
-        <div class="border rounded-xl p-5 {{ $pal['color'] }} flex items-start gap-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm">
-                <i class="bi {{ $j['icon'] ?? 'bi-calendar3' }} text-primary text-lg"></i>
-            </div>
-            <div>
-                <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full mb-1.5 {{ $pal['badge'] }}">Tahap {{ $j['no'] ?? str_pad($i+1,2,'0',STR_PAD_LEFT) }}</span>
-                <p class="font-bold text-gray-800 text-sm leading-snug">{{ $j['label'] }}</p>
-                <p class="text-xs text-gray-500 mt-1"><i class="bi bi-calendar3 mr-1"></i>{{ $j['tanggal'] }}</p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+            <h4 class="text-lg font-bold text-gray-800 mb-2">Narahubung SPMB</h4>
+            <p class="text-sm text-gray-500 mb-4">Klik tombol berikut untuk menghubungi panitia melalui WhatsApp.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                @foreach($spmbContacts as $contact)
+                    @php
+                        $name = trim((string) ($contact['name'] ?? ''));
+                        $phoneDisplay = trim((string) ($contact['phone'] ?? ''));
+                        $waNumber = preg_replace('/\D+/', '', $phoneDisplay);
+                        if ($waNumber && str_starts_with($waNumber, '0')) {
+                            $waNumber = '62' . substr($waNumber, 1);
+                        }
+                    @endphp
+                    @if($name !== '' && $waNumber !== '')
+                    <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-green-200 bg-green-50 hover:bg-green-100 text-green-800 transition">
+                        <span class="font-semibold text-sm">{{ $name }}</span>
+                        <span class="text-xs">{{ $phoneDisplay }}</span>
+                    </a>
+                    @endif
+                @endforeach
             </div>
         </div>
-        @endforeach
+
+        <div class="bg-white border border-gray-200 rounded-2xl p-6">
+            <h4 class="text-lg font-bold text-gray-800 mb-4">Persyaratan Pendaftaran</h4>
+            <ul class="space-y-3 text-sm text-gray-600">
+                @foreach($spmbRequirements as $requirement)
+                <li class="flex items-start gap-2"><i class="bi bi-check-circle-fill text-green-500 mt-0.5"></i><span>{{ $requirement }}</span></li>
+                @endforeach
+            </ul>
+        </div>
     </div>
-    <p class="text-center text-sm text-gray-400 mt-4">* Jadwal dapat berubah sesuai kebijakan Dinas Pendidikan. Pantau terus halaman ini.</p>
 </section>
 
 <!-- CTA -->
@@ -152,12 +151,6 @@ $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
             Jadikan SDN 1 Banjaran sebagai tempat awal perjalanan pendidikan buah hati Anda. Kami berkomitmen memberikan pendidikan terbaik yang menyeimbangkan akademik, karakter, dan kreativitas.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            @if($spmbFormActive && $spmbFormUrl)
-            <a href="{{ $spmbFormUrl }}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 bg-white text-primary font-bold px-8 py-3 rounded-xl hover:bg-gray-100 transition">
-                <i class="bi bi-pen-fill"></i> Daftar Sekarang
-            </a>
-            @endif
             <a href="{{ route('kontak') }}"
                class="inline-flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 text-white font-bold px-8 py-3 rounded-xl transition border border-white/30">
                 <i class="bi bi-envelope-fill"></i> Hubungi Kami

@@ -2,24 +2,53 @@
     <x-admin.components.page-header title="Pengaturan SPMB / PPDB" />
 
     @php
-    $jadwalIcons = [
-        'bi-megaphone'       => 'Megaphone',
-        'bi-laptop'          => 'Laptop',
-        'bi-file-check'      => 'Cek Berkas',
-        'bi-check-circle'    => 'Centang',
-        'bi-pencil-square'   => 'Verifikasi',
-        'bi-mortarboard'     => 'Wisuda',
-        'bi-flag'            => 'Bendera',
-        'bi-calendar3'       => 'Kalender',
-        'bi-person-check'    => 'Person OK',
-        'bi-clipboard-check' => 'Clipboard',
-        'bi-info-circle'     => 'Info',
+    $defaultContacts = [
+        ['name' => 'Bu Mahmudah', 'phone' => '6285165662411'],
+        ['name' => 'Pak Sahal', 'phone' => '6285263256114'],
+        ['name' => 'Pak Nuryanto', 'phone' => '6281215577100'],
+        ['name' => 'Bu Windarti', 'phone' => '6282327099084'],
     ];
+    $savedContacts = json_decode($spmb['spmb_contacts'] ?? '[]', true) ?? [];
+    $oldNames = old('contact_names');
+    $oldPhones = old('contact_phones');
+
+    if (is_array($oldNames) || is_array($oldPhones)) {
+        $count = max(count($oldNames ?? []), count($oldPhones ?? []), 4);
+        $contacts = [];
+        for ($i = 0; $i < $count; $i++) {
+            $contacts[] = [
+                'name' => $oldNames[$i] ?? '',
+                'phone' => $oldPhones[$i] ?? '',
+            ];
+        }
+    } else {
+        $contacts = count($savedContacts) ? $savedContacts : $defaultContacts;
+    }
+
+    if (count($contacts) < 4) {
+        for ($i = count($contacts); $i < 4; $i++) {
+            $contacts[] = ['name' => '', 'phone' => ''];
+        }
+    }
+
+    $defaultRequirements = [
+        'Mengisi Formulir atau Link Pendaftaran',
+        'Fotokopi Kartu Keluarga',
+        'Fotokopi Akta Kelahiran',
+        'Fotokopi STKB TK (boleh menyusul)',
+        'Fotokopi PKH/KKS/KPS/KIP (jika punya)',
+    ];
+    $savedRequirements = json_decode($spmb['spmb_requirements'] ?? '[]', true) ?? [];
+    $oldRequirements = old('spmb_requirements');
+    $requirements = is_array($oldRequirements)
+        ? $oldRequirements
+        : (count($savedRequirements) ? $savedRequirements : $defaultRequirements);
+
+    $contactsJson = json_encode(array_values($contacts));
+    $requirementsJson = json_encode(array_values($requirements));
     @endphp
 
-    <div class="max-w-3xl space-y-6" x-data="{
-        rows: {{ json_encode(count($schedule) ? $schedule : []) }}
-    }">
+    <div class="max-w-3xl space-y-6" x-data="{ contacts: {{ $contactsJson }}, requirements: {{ $requirementsJson }} }">
 
         @if($errors->any())
         <div class="p-4 bg-red-50 border border-red-200 rounded-2xl">
@@ -47,8 +76,18 @@
                            value="{{ old('spmb_school_year', $spmb['spmb_school_year'] ?? '2025/2026') }}"
                            placeholder="Contoh: 2025/2026"
                            class="w-full max-w-xs border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                    <p class="text-xs text-gray-400 mt-1">Digunakan pada judul dan informasi jadwal di halaman publik.</p>
+                    <p class="text-xs text-gray-400 mt-1">Digunakan pada judul halaman SPMB di web publik.</p>
                     @error('spmb_school_year') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Deadline Utama</label>
+                    <input type="text" name="spmb_main_deadline"
+                           value="{{ old('spmb_main_deadline', $spmb['spmb_main_deadline'] ?? '30 Juni 2026') }}"
+                           placeholder="Contoh: 30 Juni 2026"
+                           class="w-full max-w-xs border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                    <p class="text-xs text-gray-400 mt-1">Ditampilkan pada bagian Tenggat Waktu Penting di halaman publik.</p>
+                    @error('spmb_main_deadline') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="mb-1">
@@ -130,79 +169,80 @@
                 </div>
             </div>
 
-            {{-- 3. JADWAL PPDB --}}
+            {{-- 3. NARAHUBUNG & PERSYARATAN --}}
             <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-                <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-100">
-                    <h3 class="text-sm font-bold text-gray-700 flex items-center gap-2">
-                        <i class="bi bi-calendar3-event text-primary"></i> Jadwal PPDB
-                    </h3>
-                    <button type="button"
-                            @click="rows.push({ no: '', label: '', tanggal: '', icon: 'bi-calendar3' })"
-                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
-                        <i class="bi bi-plus-lg"></i> Tambah Tahap
-                    </button>
-                </div>
+                <h3 class="text-sm font-bold text-gray-700 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2">
+                    <i class="bi bi-telephone-fill text-primary"></i> Narahubung & Persyaratan
+                </h3>
 
-                <p class="text-xs text-gray-500 mb-4">Tambahkan setiap tahap jadwal PPDB. Nomor tahap dihitung otomatis sesuai urutan.</p>
+                <p class="text-xs text-gray-500 mb-4">Data di bawah tampil pada bagian Tenggat Waktu Penting di halaman publik SPMB.</p>
 
-                <div class="grid grid-cols-12 gap-2 mb-2 px-1">
-                    <div class="col-span-5 text-xs font-semibold text-gray-500">Nama Tahap</div>
-                    <div class="col-span-4 text-xs font-semibold text-gray-500">Tanggal / Periode</div>
-                    <div class="col-span-2 text-xs font-semibold text-gray-500">Ikon</div>
-                    <div class="col-span-1"></div>
-                </div>
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-sm font-medium text-gray-700">Narahubung WhatsApp</p>
+                        <button type="button"
+                                @click="contacts.push({ name: '', phone: '' })"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
+                            <i class="bi bi-plus-lg"></i> Tambah Narahubung
+                        </button>
+                    </div>
 
-                <div class="space-y-2">
-                    <template x-for="(row, index) in rows" :key="index">
-                        <div class="grid grid-cols-12 gap-2 items-center p-2 bg-gray-50 rounded-xl border border-gray-100">
-                            <div class="col-span-5">
-                                <input type="text" :name="`schedule[${index}][label]`" x-model="row.label"
-                                       placeholder="Contoh: Pendaftaran Online"
-                                       class="w-full border border-gray-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                            </div>
-                            <div class="col-span-4">
-                                <input type="text" :name="`schedule[${index}][tanggal]`" x-model="row.tanggal"
-                                       placeholder="12–20 Mei 2025"
-                                       class="w-full border border-gray-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                            </div>
-                            <div class="col-span-2">
-                                <select :name="`schedule[${index}][icon]`" x-model="row.icon"
-                                        class="w-full border border-gray-300 rounded-lg px-2 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/40">
-                                    @foreach($jadwalIcons as $iconKey => $iconLabel)
-                                    <option value="{{ $iconKey }}">{{ $iconLabel }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-span-1 text-right">
-                                <button type="button" @click="rows.splice(index, 1)"
-                                        class="w-8 h-8 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                                    <i class="bi bi-trash3 text-sm"></i>
+                    <div class="space-y-3">
+                        <template x-for="(contact, index) in contacts" :key="index">
+                            <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-center">
+                                <input type="text" name="contact_names[]"
+                                       x-model="contact.name"
+                                       placeholder="Nama narahubung"
+                                       class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                <input type="text" name="contact_phones[]"
+                                       x-model="contact.phone"
+                                       placeholder="Nomor WA, contoh: 6281234567890"
+                                       class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                <button type="button" @click="contacts.splice(index, 1)"
+                                        class="w-10 h-10 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                    <i class="bi bi-trash3"></i>
                                 </button>
                             </div>
-                        </div>
-                    </template>
+                        </template>
+                    </div>
+
+                    <div x-show="contacts.length === 0" class="py-6 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
+                        Belum ada narahubung. Klik <strong>Tambah Narahubung</strong>.
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2">Gunakan format nomor internasional tanpa tanda + (contoh: 628xxx).</p>
+                    @error('contact_names.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    @error('contact_phones.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                <div x-show="rows.length === 0" class="py-8 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
-                    <i class="bi bi-calendar-x text-gray-300 text-2xl block mb-2"></i>
-                    Belum ada jadwal. Klik <strong>"Tambah Tahap"</strong> untuk menambahkan.
-                    <p class="text-xs mt-1 text-gray-300">Jika dikosongkan, halaman publik menampilkan jadwal bawaan.</p>
-                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-sm font-medium text-gray-700">Persyaratan Pendaftaran</label>
+                        <button type="button"
+                                @click="requirements.push('')"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
+                            <i class="bi bi-plus-lg"></i> Tambah Persyaratan
+                        </button>
+                    </div>
 
-                <div class="mt-3">
-                    <button type="button"
-                            @click="rows = [
-                                { label: 'Pengumuman PPDB',    tanggal: '',  icon: 'bi-megaphone'},
-                                { label: 'Pendaftaran Online', tanggal: '',  icon: 'bi-laptop'},
-                                { label: 'Verifikasi Berkas',  tanggal: '',  icon: 'bi-file-check'},
-                                { label: 'Pengumuman Hasil',   tanggal: '',  icon: 'bi-check-circle'},
-                                { label: 'Daftar Ulang',       tanggal: '',  icon: 'bi-pencil-square'},
-                                { label: 'Masa Orientasi',     tanggal: '',  icon: 'bi-mortarboard'},
-                                { label: 'Awal Pembelajaran',  tanggal: '',  icon: 'bi-flag'},
-                            ]"
-                            class="text-xs text-gray-400 hover:text-primary hover:underline">
-                        <i class="bi bi-magic mr-1"></i>Isi dengan 7 tahap jadwal default
-                    </button>
+                    <div class="space-y-2">
+                        <template x-for="(requirement, index) in requirements" :key="index">
+                            <div class="grid grid-cols-[1fr_auto] gap-2 items-center">
+                                <input type="text" name="spmb_requirements[]"
+                                       x-model="requirements[index]"
+                                       placeholder="Isi persyaratan pendaftaran"
+                                       class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                <button type="button" @click="requirements.splice(index, 1)"
+                                        class="w-10 h-10 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div x-show="requirements.length === 0" class="py-6 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
+                        Belum ada persyaratan. Klik <strong>Tambah Persyaratan</strong>.
+                    </div>
+                    @error('spmb_requirements.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 

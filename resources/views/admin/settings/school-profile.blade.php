@@ -99,6 +99,61 @@
                 @error('school_working_hours') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
+            {{-- Sosial Media --}}
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-gray-800 mb-3">Sosial Media</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Facebook URL</label>
+                        <input type="url" name="social_facebook"
+                               value="{{ old('social_facebook', $school['social_facebook'] ?? '') }}"
+                               placeholder="https://facebook.com/..."
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('social_facebook') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Instagram URL</label>
+                        <input type="url" name="social_instagram"
+                               value="{{ old('social_instagram', $school['social_instagram'] ?? '') }}"
+                               placeholder="https://instagram.com/..."
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('social_instagram') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">YouTube URL</label>
+                        <input type="url" name="social_youtube"
+                               value="{{ old('social_youtube', $school['social_youtube'] ?? '') }}"
+                               placeholder="https://youtube.com/..."
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('social_youtube') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">X / Twitter URL</label>
+                        <input type="url" name="social_twitter"
+                               value="{{ old('social_twitter', $school['social_twitter'] ?? '') }}"
+                               placeholder="https://x.com/..."
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('social_twitter') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">TikTok URL</label>
+                        <input type="url" name="social_tiktok"
+                               value="{{ old('social_tiktok', $school['social_tiktok'] ?? '') }}"
+                               placeholder="https://tiktok.com/@..."
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('social_tiktok') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp URL</label>
+                        <input type="url" name="social_whatsapp"
+                               value="{{ old('social_whatsapp', $school['social_whatsapp'] ?? '') }}"
+                               placeholder="https://wa.me/..."
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('social_whatsapp') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+            </div>
+
             <div class="flex items-center space-x-3">
                 <button type="submit"
                         class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition">

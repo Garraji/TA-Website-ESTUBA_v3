@@ -1,14 +1,14 @@
 <x-layouts.app-layout>
 
 <!-- Hero Section - Carousel -->
-<section class="relative w-full h-screen overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()">
+<section class="relative w-full h-[34vh] min-h-[220px] max-h-[280px] sm:h-[50vh] sm:min-h-0 sm:max-h-none md:h-screen overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()">
     @foreach($heroSlides as $index => $slide)
-        <div class="absolute inset-0 w-full h-full bg-gray-300 transition-opacity duration-1000 ease-in-out" 
+        <div class="absolute inset-0 w-full h-full bg-gray-300 transition-opacity duration-1000 ease-in-out"
              :class="currentSlide === {{ $index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'"
              :key="'slide-' + {{ $index }}">
-            <img src="{{ $slide->image_url }}" 
-                 alt="{{ $slide->title }}" 
-                 class="w-full h-full object-cover"
+              <img src="{{ $slide->image_url }}"
+                  alt="{{ $slide->title }}"
+                  class="w-full h-full object-cover object-center scale-[1.08] sm:scale-105 md:scale-100 transform-gpu"
                   decoding="async"
                   @if($index === 0)
                   loading="eager"
@@ -17,13 +17,13 @@
                   loading="lazy"
                   @endif>
             <div class="absolute inset-0 bg-black/40"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-                <div class="text-center text-white max-w-3xl mx-auto px-4 ">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
-                    <p class="text-lg md:text-2xl mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
+            <div class="absolute inset-0 flex items-center justify-center px-4">
+                <div class="text-center text-white max-w-3xl mx-auto">
+                    <h1 class="text-xl sm:text-4xl md:text-6xl font-bold mb-2 md:mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
+                    <p class="text-xs sm:text-lg md:text-2xl mb-3 md:mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
                     @if($announcement->is_active)
-                    <a href="{{ $announcement->link }}" 
-                       class="inline-flex items-center gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-5 py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-sm">
+                          <a href="{{ $announcement->link }}"
+                               class="inline-flex items-center gap-2 sm:gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-3 sm:px-5 py-2 sm:py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-sm">
                         {{-- Dot animasi --}}
                         <span class="relative flex-shrink-0 w-3 h-3">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75
@@ -36,9 +36,9 @@
                                 @else bg-blue-300 @endif"></span>
                         </span>
                         {{-- Teks notifikasi --}}
-                        <span class="text-sm font-medium italic truncate">{{ $announcement->text }}</span>
+                        <span class="text-[11px] sm:text-sm font-medium italic truncate">{{ $announcement->text }}</span>
                         {{-- Label tombol --}}
-                        <span class="flex-shrink-0 bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full group-hover:bg-yellow-400 transition-colors duration-200">
+                        <span class="flex-shrink-0 bg-accent text-primary text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full group-hover:bg-yellow-400 transition-colors duration-200">
                             {{ $announcement->label }} →
                         </span>
                     </a>
@@ -49,10 +49,10 @@
     @endforeach
 
     <!-- Dots / Indicators -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+    <div class="absolute bottom-3 sm:bottom-5 md:bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
         @foreach($heroSlides as $index => $slide)
-            <button @click="goToSlide({{ $index }})" 
-                    :class="currentSlide === {{ $index }} ? 'bg-accent w-8 scale-100' : 'bg-white/60 w-2 hover:w-4 scale-90'" 
+            <button @click="goToSlide({{ $index }})"
+                    :class="currentSlide === {{ $index }} ? 'bg-accent w-8 scale-100' : 'bg-white/60 w-2 hover:w-4 scale-90'"
                     class="h-2 rounded-full transition-all duration-300 hover:bg-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
                     :aria-label="'Slide ' + {{ $index + 1 }}"
                     :aria-current="currentSlide === {{ $index }} ? 'true' : 'false'">
@@ -85,7 +85,7 @@
                     </div>
                     <!-- Number -->
                     <div class="text-3xl font-bold mb-1 tabular-nums">
-                        <span class="counter-value">0</span>@if(strpos($stat->label, 'Tahun') === false)<span class="text-yellow-300">+</span>@endif
+                        <span class="counter-value">0</span>@if(!in_array($stat->label, ['Tahun Berdiri', 'Siswa Aktif', 'Tenaga Pendidik']))<span class="text-yellow-300">+</span>@endif
                     </div>
                     <!-- Divider -->
                     <div class="w-8 h-0.5 bg-yellow-300 mx-auto my-2 rounded-full counter-bar" style="transform: scaleX(0); transform-origin: left;"></div>
@@ -228,6 +228,7 @@
                     'title' => $item->title,
                     'category' => $item->category,
                     'excerpt' => $item->excerpt,
+                    'image' => $item->image_url,
                     'date' => $item->formatted_date,
                     'link' => route('kegiatan.berita')
                 ])
@@ -251,6 +252,7 @@
                 <div class="transition-all duration-300" data-anim="scale-up" data-delay="{{ $index * 90 }}">
                     @include('components.gallery-card', [
                         'title' => $gallery->title,
+                        'image' => $gallery->cover_url,
                         'imageCount' => $gallery->photos_count ?? $gallery->photos()->count()
                     ])
                 </div>
@@ -307,13 +309,13 @@
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
                         <i class="bi bi-telephone text-accent"></i> Telepon
                     </h3>
-                    <p class="text-gray-600 text-sm ml-6">(022) 5947-1234</p>
+                    <p class="text-gray-600 text-sm ml-6">087722947376</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
                         <i class="bi bi-envelope text-accent"></i> Email
                     </h3>
-                    <p class="text-gray-600 text-sm ml-6">info@sdn1banjaran.id</p>
+                    <p class="text-gray-600 text-sm ml-6">esde1banjaran@gmail.com</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
@@ -499,43 +501,43 @@
             currentSlide: 0,
             slides: {{ $heroSlides->count() }},
             autoPlayInterval: null,
-            
+
             init() {
                 // Set initial slide
                 this.currentSlide = 0;
-                
+
                 // Start auto-play
                 this.startAutoPlay();
             },
-            
+
             next() {
                 this.currentSlide = (this.currentSlide + 1) % this.slides;
                 this.resetAutoPlay();
             },
-            
+
             prev() {
                 this.currentSlide = (this.currentSlide - 1 + this.slides) % this.slides;
                 this.resetAutoPlay();
             },
-            
+
             goToSlide(index) {
                 this.currentSlide = index % this.slides;
                 this.resetAutoPlay();
             },
-            
+
             startAutoPlay() {
                 this.autoPlayInterval = setInterval(() => {
                     this.currentSlide = (this.currentSlide + 1) % this.slides;
                 }, 5000);
             },
-            
+
             resetAutoPlay() {
                 clearInterval(this.autoPlayInterval);
                 this.startAutoPlay();
             }
         }
     }
-    
+
     // Counter Animation - triggers EVERY time section enters viewport
     function animateCounter(el) {
         const target = parseInt(el.dataset.target);
