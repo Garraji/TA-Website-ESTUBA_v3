@@ -22,7 +22,7 @@
                     </div>
                 </div>
                 <p class="text-gray-300 text-[13px] leading-relaxed">
-                    SDN 1 Banjaran berkomitmen menyediakan pendidikan berkualitas dengan standar internasional untuk mengembangkan potensi maksimal setiap peserta didik.
+                    SDN 1 Banjaran hadir untuk membimbing setiap anak tumbuh menjadi pribadi yang cerdas, berkarakter, dan siap menghadapi masa depan.
                 </p>
                 <div class="flex space-x-2 pt-1">
                     @if($socialFacebook)

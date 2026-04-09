@@ -175,17 +175,17 @@
             <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="0">
                 <div class="mb-3"><i class="bi bi-book-half text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Kurikulum Terpadu</h3>
-                <p class="text-sm text-gray-600">Pendekatan pembelajaran yang mengintegrasikan akademik, karakter, dan keterampilan 21st century</p>
+                <p class="text-sm text-gray-600">Memadukan mata pelajaran inti dengan pendidikan agama, budi pekerti, dan kecakapan hidup dalam satu sistem pembelajaran yang seimbang</p>
             </div>
             <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="120">
                 <div class="mb-3"><i class="bi bi-person-video3 text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Guru Berkualitas</h3>
-                <p class="text-sm text-gray-600">Tim pengajar profesional, berpengalaman, dan terus mengikuti perkembangan metode pembelajaran terbaru</p>
+                <p class="text-sm text-gray-600">Setiap guru kami telah tersertifikasi, berpengalaman, dan rutin mengikuti pelatihan untuk terus meningkatkan kualitas pengajaran</p>
             </div>
             <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="240">
                 <div class="mb-3"><i class="bi bi-trophy text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Prestasi Terbukti</h3>
-                <p class="text-sm text-gray-600">Ratusan siswa berprestasi tiap tahun dalam akademik, olahraga, dan seni tingkat nasional</p>
+                <p class="text-sm text-gray-600">Siswa-siswi kami aktif meraih juara dalam lomba calistung, olimpiade sains, dan berbagai kompetisi tingkat kecamatan hingga kabupaten setiap tahunnya</p>
             </div>
             <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="360">
                 <div class="mb-3"><i class="bi bi-star-fill text-3xl text-accent"></i></div>
