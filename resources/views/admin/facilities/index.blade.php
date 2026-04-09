@@ -1,6 +1,6 @@
 <x-admin.layouts.app>
     <x-admin.components.page-header
-        title="Fasilitas Sekolah"
+        title="Fasilitas"
         :createRoute="route('admin.facilities.create')"
         createLabel="Tambah Fasilitas"
     />
@@ -10,24 +10,24 @@
             <thead class="bg-primary/5">
                 <tr>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">No</th>
-                    <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Gambar</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Cover</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Nama</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Kapasitas</th>
-                    <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Deskripsi</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Urutan</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Status</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Aksi</th>
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-100">
                 @forelse($facilities as $i => $facility)
-                    <tr class="hover:bg-gray-50 align-top">
+                    <tr class="hover:bg-gray-50">
                         <td class="px-4 py-3 text-sm text-gray-700">{{ $i + 1 }}</td>
                         <td class="px-4 py-3">
-                            <img src="{{ $facility->image_url }}" alt="{{ $facility->name }}" class="w-20 h-14 rounded-lg object-cover border border-gray-200">
+                            <img src="{{ $facility->image_url }}" alt="{{ $facility->name }}" class="w-14 h-10 rounded object-cover border border-gray-200">
                         </td>
                         <td class="px-4 py-3 text-sm text-gray-800 font-medium">{{ $facility->name }}</td>
                         <td class="px-4 py-3 text-sm text-gray-700">{{ $facility->capacity ?: '-' }}</td>
-                        <td class="px-4 py-3 text-sm text-gray-700 max-w-sm">{{ \Illuminate\Support\Str::limit($facility->description, 120) }}</td>
+                        <td class="px-4 py-3 text-sm text-gray-700">{{ $facility->sort_order }}</td>
                         <td class="px-4 py-3">
                             @if($facility->is_active)
                                 <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700">Aktif</span>
@@ -48,8 +48,8 @@
                 @empty
                     <tr>
                         <td colspan="7" class="px-4 py-12 text-center">
-                            <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                                <i class="bi bi-building text-sky-500 text-xl"></i>
+                            <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                                <i class="bi bi-building text-primary text-xl"></i>
                             </div>
                             <p class="text-sm font-medium text-gray-700 mb-1">Belum ada data fasilitas</p>
                             <p class="text-xs text-gray-400 mb-3">Tambahkan fasilitas agar tampil di halaman beranda.</p>

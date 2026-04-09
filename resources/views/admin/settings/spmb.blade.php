@@ -1,54 +1,10 @@
 ﻿<x-admin.layouts.app>
     <x-admin.components.page-header title="Pengaturan SPMB / PPDB" />
 
-    @php
-    $defaultContacts = [
-        ['name' => 'Bu Mahmudah', 'phone' => '6285165662411'],
-        ['name' => 'Pak Sahal', 'phone' => '6285263256114'],
-        ['name' => 'Pak Nuryanto', 'phone' => '6281215577100'],
-        ['name' => 'Bu Windarti', 'phone' => '6282327099084'],
-    ];
-    $savedContacts = json_decode($spmb['spmb_contacts'] ?? '[]', true) ?? [];
-    $oldNames = old('contact_names');
-    $oldPhones = old('contact_phones');
-
-    if (is_array($oldNames) || is_array($oldPhones)) {
-        $count = max(count($oldNames ?? []), count($oldPhones ?? []), 4);
-        $contacts = [];
-        for ($i = 0; $i < $count; $i++) {
-            $contacts[] = [
-                'name' => $oldNames[$i] ?? '',
-                'phone' => $oldPhones[$i] ?? '',
-            ];
-        }
-    } else {
-        $contacts = count($savedContacts) ? $savedContacts : $defaultContacts;
-    }
-
-    if (count($contacts) < 4) {
-        for ($i = count($contacts); $i < 4; $i++) {
-            $contacts[] = ['name' => '', 'phone' => ''];
-        }
-    }
-
-    $defaultRequirements = [
-        'Mengisi Formulir atau Link Pendaftaran',
-        'Fotokopi Kartu Keluarga',
-        'Fotokopi Akta Kelahiran',
-        'Fotokopi STKB TK (boleh menyusul)',
-        'Fotokopi PKH/KKS/KPS/KIP (jika punya)',
-    ];
-    $savedRequirements = json_decode($spmb['spmb_requirements'] ?? '[]', true) ?? [];
-    $oldRequirements = old('spmb_requirements');
-    $requirements = is_array($oldRequirements)
-        ? $oldRequirements
-        : (count($savedRequirements) ? $savedRequirements : $defaultRequirements);
-
-    $contactsJson = json_encode(array_values($contacts));
-    $requirementsJson = json_encode(array_values($requirements));
-    @endphp
-
-    <div class="max-w-3xl space-y-6" x-data="{ contacts: {{ $contactsJson }}, requirements: {{ $requirementsJson }} }">
+    <div class="max-w-3xl space-y-6" x-data="{
+        requirements: {{ json_encode($requirements ?? []) }},
+        contacts: {{ json_encode($contacts ?? []) }}
+    }">
 
         @if($errors->any())
         <div class="p-4 bg-red-50 border border-red-200 rounded-2xl">
@@ -64,7 +20,6 @@
             @csrf
             @method('PUT')
 
-            {{-- 1. UMUM --}}
             <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
                 <h3 class="text-sm font-bold text-gray-700 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2">
                     <i class="bi bi-sliders text-primary"></i> Pengaturan Umum
@@ -76,18 +31,8 @@
                            value="{{ old('spmb_school_year', $spmb['spmb_school_year'] ?? '2025/2026') }}"
                            placeholder="Contoh: 2025/2026"
                            class="w-full max-w-xs border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                    <p class="text-xs text-gray-400 mt-1">Digunakan pada judul halaman SPMB di web publik.</p>
+                    <p class="text-xs text-gray-400 mt-1">Digunakan pada judul dan informasi jadwal di halaman publik.</p>
                     @error('spmb_school_year') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-
-                <div class="mb-5">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Deadline Utama</label>
-                    <input type="text" name="spmb_main_deadline"
-                           value="{{ old('spmb_main_deadline', $spmb['spmb_main_deadline'] ?? '30 Juni 2026') }}"
-                           placeholder="Contoh: 30 Juni 2026"
-                           class="w-full max-w-xs border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                    <p class="text-xs text-gray-400 mt-1">Ditampilkan pada bagian Tenggat Waktu Penting di halaman publik.</p>
-                    @error('spmb_main_deadline') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="mb-1">
@@ -100,9 +45,38 @@
                     <p class="text-xs text-gray-400 mt-1">Muncul di banner kuning di bawah hero. Kosongkan untuk menggunakan teks default.</p>
                     @error('spmb_banner_text') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
+
+                <div class="mt-5 pt-5 border-t border-gray-100">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-3">Konten Penjelasan SPMB (Publik)</h4>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Judul Penjelasan</label>
+                        <input type="text" name="spmb_about_title"
+                               value="{{ old('spmb_about_title', $spmb['spmb_about_title'] ?? 'Apa itu SPMB / PPDB?') }}"
+                               class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('spmb_about_title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Paragraf 1</label>
+                            <textarea name="spmb_about_p1" rows="3" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">{{ old('spmb_about_p1', $spmb['spmb_about_p1'] ?? '') }}</textarea>
+                            @error('spmb_about_p1') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Paragraf 2</label>
+                            <textarea name="spmb_about_p2" rows="2" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">{{ old('spmb_about_p2', $spmb['spmb_about_p2'] ?? '') }}</textarea>
+                            @error('spmb_about_p2') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Paragraf 3</label>
+                            <textarea name="spmb_about_p3" rows="2" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">{{ old('spmb_about_p3', $spmb['spmb_about_p3'] ?? '') }}</textarea>
+                            @error('spmb_about_p3') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            {{-- 2. FORMULIR PENDAFTARAN --}}
             <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
                 <h3 class="text-sm font-bold text-gray-700 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2">
                     <i class="bi bi-pen-fill text-primary"></i> Formulir Pendaftaran Online
@@ -169,17 +143,68 @@
                 </div>
             </div>
 
-            {{-- 3. NARAHUBUNG & PERSYARATAN --}}
             <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-                <h3 class="text-sm font-bold text-gray-700 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2">
-                    <i class="bi bi-telephone-fill text-primary"></i> Narahubung & Persyaratan
-                </h3>
+                <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-700 flex items-center gap-2">
+                        <i class="bi bi-info-circle text-primary"></i> Informasi Pendaftaran (Publik)
+                    </h3>
+                </div>
 
-                <p class="text-xs text-gray-500 mb-4">Data di bawah tampil pada bagian Tenggat Waktu Penting di halaman publik SPMB.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Subjudul Informasi</label>
+                        <input type="text" name="spmb_info_subtitle"
+                               value="{{ old('spmb_info_subtitle', $spmb['spmb_info_subtitle'] ?? '') }}"
+                               placeholder="Contoh: Batas waktu pengiriman persyaratan..."
+                               class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('spmb_info_subtitle') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Batas Waktu</label>
+                        <input type="text" name="spmb_deadline_date"
+                               value="{{ old('spmb_deadline_date', $spmb['spmb_deadline_date'] ?? '11 Juli 2026') }}"
+                               placeholder="Contoh: 11 Juli 2026"
+                               class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                        @error('spmb_deadline_date') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
 
                 <div class="mb-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <p class="text-sm font-medium text-gray-700">Narahubung WhatsApp</p>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-sm font-semibold text-gray-700">Persyaratan Pendaftaran (CRUD)</h4>
+                        <button type="button"
+                                @click="requirements.push({ text: '' })"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
+                            <i class="bi bi-plus-lg"></i> Tambah Persyaratan
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <template x-for="(row, index) in requirements" :key="index">
+                            <div class="grid grid-cols-12 gap-2 items-center p-2 bg-gray-50 rounded-xl border border-gray-100">
+                                <div class="col-span-11">
+                                    <input type="text" :name="`requirements[${index}][text]`" x-model="row.text"
+                                           placeholder="Contoh: Fotokopi Kartu Keluarga"
+                                           class="w-full border border-gray-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                </div>
+                                <div class="col-span-1 text-right">
+                                    <button type="button" @click="requirements.splice(index, 1)"
+                                            class="w-8 h-8 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                        <i class="bi bi-trash3 text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div x-show="requirements.length === 0" class="py-4 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
+                        Belum ada persyaratan. Klik <strong>Tambah Persyaratan</strong>.
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-sm font-semibold text-gray-700">Narahubung (CRUD)</h4>
                         <button type="button"
                                 @click="contacts.push({ name: '', phone: '' })"
                                 class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
@@ -187,66 +212,35 @@
                         </button>
                     </div>
 
-                    <div class="space-y-3">
-                        <template x-for="(contact, index) in contacts" :key="index">
-                            <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-center">
-                                <input type="text" name="contact_names[]"
-                                       x-model="contact.name"
-                                       placeholder="Nama narahubung"
-                                       class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                                <input type="text" name="contact_phones[]"
-                                       x-model="contact.phone"
-                                       placeholder="Nomor WA, contoh: 6281234567890"
-                                       class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                                <button type="button" @click="contacts.splice(index, 1)"
-                                        class="w-10 h-10 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
+                    <div class="space-y-2">
+                        <template x-for="(row, index) in contacts" :key="index">
+                            <div class="grid grid-cols-12 gap-2 items-center p-2 bg-gray-50 rounded-xl border border-gray-100">
+                                <div class="col-span-5">
+                                    <input type="text" :name="`contacts[${index}][name]`" x-model="row.name"
+                                           placeholder="Nama narahubung"
+                                           class="w-full border border-gray-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                </div>
+                                <div class="col-span-6">
+                                    <input type="text" :name="`contacts[${index}][phone]`" x-model="row.phone"
+                                           placeholder="628xxxxxxxxxx"
+                                           class="w-full border border-gray-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                </div>
+                                <div class="col-span-1 text-right">
+                                    <button type="button" @click="contacts.splice(index, 1)"
+                                            class="w-8 h-8 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                        <i class="bi bi-trash3 text-sm"></i>
+                                    </button>
+                                </div>
                             </div>
                         </template>
                     </div>
 
-                    <div x-show="contacts.length === 0" class="py-6 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
+                    <div x-show="contacts.length === 0" class="py-4 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
                         Belum ada narahubung. Klik <strong>Tambah Narahubung</strong>.
                     </div>
-                    <p class="text-xs text-gray-400 mt-2">Gunakan format nomor internasional tanpa tanda + (contoh: 628xxx).</p>
-                    @error('contact_names.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                    @error('contact_phones.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <label class="block text-sm font-medium text-gray-700">Persyaratan Pendaftaran</label>
-                        <button type="button"
-                                @click="requirements.push('')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
-                            <i class="bi bi-plus-lg"></i> Tambah Persyaratan
-                        </button>
-                    </div>
-
-                    <div class="space-y-2">
-                        <template x-for="(requirement, index) in requirements" :key="index">
-                            <div class="grid grid-cols-[1fr_auto] gap-2 items-center">
-                                <input type="text" name="spmb_requirements[]"
-                                       x-model="requirements[index]"
-                                       placeholder="Isi persyaratan pendaftaran"
-                                       class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                                <button type="button" @click="requirements.splice(index, 1)"
-                                        class="w-10 h-10 inline-flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </div>
-                        </template>
-                    </div>
-
-                    <div x-show="requirements.length === 0" class="py-6 text-center text-sm text-gray-400 border-2 border-dashed border-gray-200 rounded-xl mt-2">
-                        Belum ada persyaratan. Klik <strong>Tambah Persyaratan</strong>.
-                    </div>
-                    @error('spmb_requirements.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
-            {{-- SAVE --}}
             <div class="flex items-center gap-3">
                 <button type="submit"
                         class="bg-primary hover:bg-primary/90 active:scale-95 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition-all shadow-sm">

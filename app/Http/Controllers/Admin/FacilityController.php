@@ -25,18 +25,18 @@ class FacilityController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:120',
-            'image' => 'nullable|image|max:3072',
+            'image' => 'nullable|image|max:5120',
+            'description' => 'nullable|string|max:500',
             'capacity' => 'nullable|string|max:100',
-            'description' => 'nullable|string|max:700',
             'sort_order' => 'required|integer|min:0',
             'is_active' => 'boolean',
         ]);
 
+        $data['is_active'] = $request->boolean('is_active');
+
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('facilities', 'public');
         }
-
-        $data['is_active'] = $request->boolean('is_active');
 
         Facility::create($data);
 
@@ -52,23 +52,23 @@ class FacilityController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:120',
-            'image' => 'nullable|image|max:3072',
+            'image' => 'nullable|image|max:5120',
+            'description' => 'nullable|string|max:500',
             'capacity' => 'nullable|string|max:100',
-            'description' => 'nullable|string|max:700',
             'sort_order' => 'required|integer|min:0',
             'is_active' => 'boolean',
         ]);
 
+        $data['is_active'] = $request->boolean('is_active');
+
         if ($request->hasFile('image')) {
-            if ($facility->image && !str_starts_with($facility->image, 'http')) {
+            if ($facility->image) {
                 Storage::disk('public')->delete($facility->image);
             }
             $data['image'] = $request->file('image')->store('facilities', 'public');
         } else {
             unset($data['image']);
         }
-
-        $data['is_active'] = $request->boolean('is_active');
 
         $facility->update($data);
 
@@ -77,7 +77,7 @@ class FacilityController extends Controller
 
     public function destroy(Facility $facility)
     {
-        if ($facility->image && !str_starts_with($facility->image, 'http')) {
+        if ($facility->image) {
             Storage::disk('public')->delete($facility->image);
         }
 

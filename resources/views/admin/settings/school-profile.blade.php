@@ -16,7 +16,6 @@
             @csrf
             @method('PUT')
 
-            {{-- Nama Sekolah --}}
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Nama Sekolah <span class="text-red-500">*</span></label>
                 <input type="text" name="school_name"
@@ -26,7 +25,6 @@
                 @error('school_name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- NPSN --}}
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">NPSN</label>
                 <input type="text" name="school_npsn"
@@ -35,7 +33,6 @@
                 @error('school_npsn') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Alamat --}}
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Alamat Lengkap</label>
                 <textarea name="school_address" rows="3"
@@ -43,7 +40,6 @@
                 @error('school_address') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Telepon & Email --}}
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Nomor Telepon</label>
@@ -61,7 +57,6 @@
                 </div>
             </div>
 
-            {{-- Fax --}}
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Fax</label>
                 <input type="text" name="school_fax"
@@ -70,7 +65,6 @@
                 @error('school_fax') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Akreditasi & Tahun Berdiri --}}
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Akreditasi</label>
@@ -89,7 +83,6 @@
                 </div>
             </div>
 
-            {{-- Jam Operasional --}}
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Jam Operasional</label>
                 <input type="text" name="school_working_hours"

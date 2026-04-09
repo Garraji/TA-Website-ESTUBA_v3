@@ -1,5 +1,5 @@
 <!-- Achievement Card Component -->
-<div class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-1 hover:scale-105 group cursor-pointer">
+<div class="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group cursor-pointer card-interactive">
     <div class="relative overflow-hidden h-40">
         @if(!empty($photo))
         <img src="{{ $photo }}" alt="{{ $title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" decoding="async" width="400" height="250">

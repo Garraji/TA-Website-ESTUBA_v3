@@ -3,7 +3,7 @@
 <!-- Hero Section -->
 <section class="bg-primary text-white py-16">
     <div class="max-w-6xl mx-auto px-4 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">Visi Kami</h1>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Visi Misi</h1>
         <p class="text-2xl text-accent italic font-semibold">
             "{{ $visi }}"
         </p>
@@ -22,19 +22,9 @@
         'from-[#163460] to-[#2D68C4]',
         'from-[#3a7bd5] to-[#5fa8e8]',
     ];
-    $misiIcons = [
-        'bi bi-journal-richtext',
-        'bi bi-person-check-fill',
-        'bi bi-calendar-check-fill',
-        'bi bi-moon-stars-fill',
-        'bi bi-shield-check',
-        'bi bi-tree-fill',
-        'bi bi-globe-asia-australia',
-        'bi bi-flag-fill',
-        'bi bi-people-fill',
-    ];
+    $misiIcons = ['bi bi-book-half', 'bi bi-star-fill', 'bi bi-heart', 'bi bi-building', 'bi bi-people', 'bi bi-rocket'];
     @endphp
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
         @foreach($misi as $i => $item)
         @php
             $g    = $misiGradients[$i % count($misiGradients)];
@@ -51,33 +41,53 @@
 <!-- Values Section -->
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-primary text-center mb-12">Nilai-Nilai Inti Kami</h2>
-        <p class="text-center text-gray-700 max-w-4xl mx-auto leading-relaxed mb-4">{{ $valuesIntro }}</p>
-        <p class="text-center font-semibold text-primary mb-12">Semboyan: #banggamelayanibangsa</p>
-        @php
-            $featuredValue = $values[0] ?? null;
-            $otherValues = array_slice($values, 1);
-        @endphp
-
-        @if($featuredValue)
-        <article class="bg-primary text-white rounded-2xl shadow-md p-8 md:p-10 mb-8 text-center">
-            <div class="mx-auto mb-4 h-16 w-16 rounded-full bg-white/15 text-accent flex items-center justify-center">
-                <i class="{{ $featuredValue['icon'] ?? 'bi bi-star-fill' }} text-3xl"></i>
+        <h2 class="text-4xl font-bold text-primary text-center mb-2">Nilai-Nilai Inti BerAKHLAK</h2>
+        <p class="text-center text-gray-600 mb-8">Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            @php
+                $berakhlakValues = [
+                    [
+                        'icon' => 'bi bi-chat-heart',
+                        'name' => 'Berorientasi Pelayanan',
+                        'description' => 'Ramah, cekatan, solutif, dan dapat diandalkan dalam melayani masyarakat.',
+                    ],
+                    [
+                        'icon' => 'bi bi-shield-check',
+                        'name' => 'Akuntabel',
+                        'description' => 'Jujur, disiplin, dan bertanggung jawab atas setiap amanah yang diberikan.',
+                    ],
+                    [
+                        'icon' => 'bi bi-mortarboard',
+                        'name' => 'Kompeten',
+                        'description' => 'Terus belajar dan meningkatkan kemampuan untuk hasil kerja terbaik.',
+                    ],
+                    [
+                        'icon' => 'bi bi-people',
+                        'name' => 'Harmonis',
+                        'description' => 'Saling peduli dan menghargai perbedaan demi lingkungan kerja yang kondusif.',
+                    ],
+                    [
+                        'icon' => 'bi bi-flag',
+                        'name' => 'Loyal',
+                        'description' => 'Berdedikasi tinggi dan mengutamakan kepentingan bangsa dan negara.',
+                    ],
+                    [
+                        'icon' => 'bi bi-arrow-repeat',
+                        'name' => 'Adaptif',
+                        'description' => 'Terbuka pada perubahan, inovatif, dan sigap menghadapi tantangan baru.',
+                    ],
+                    [
+                        'icon' => 'bi bi-diagram-3',
+                        'name' => 'Kolaboratif',
+                        'description' => 'Membangun kerja sama sinergis lintas pihak untuk tujuan bersama.',
+                    ],
+                ];
+            @endphp
+            @foreach($berakhlakValues as $val)
+            <div class="bg-white border-l-4 border-accent p-4 rounded">
+                <h3 class="font-bold text-primary mb-2"><i class="{{ $val['icon'] }} mr-2 text-accent text-base"></i>{{ $val['name'] }}</h3>
+                <p class="text-sm text-gray-600">{{ $val['description'] }}</p>
             </div>
-            <h3 class="text-2xl font-bold mb-3">{{ $featuredValue['name'] ?? '-' }}</h3>
-            <p class="leading-relaxed max-w-3xl mx-auto text-white/90">{{ $featuredValue['description'] ?? '' }}</p>
-        </article>
-        @endif
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            @foreach($otherValues as $val)
-            <article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 p-6 text-center h-full flex flex-col">
-                <div class="mx-auto mb-4 h-14 w-14 rounded-full bg-accent/15 text-accent flex items-center justify-center">
-                    <i class="{{ $val['icon'] ?? 'bi bi-star-fill' }} text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-primary mb-2">{{ $val['name'] ?? '-' }}</h3>
-                <p class="text-gray-600 leading-relaxed mt-1">{{ $val['description'] ?? '' }}</p>
-            </article>
             @endforeach
         </div>
     </div>

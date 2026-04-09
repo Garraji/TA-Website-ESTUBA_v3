@@ -4,6 +4,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Registration
+    |--------------------------------------------------------------------------
+    |
+    | Public self-registration should be disabled in production for this site.
+    | Use AUTH_ALLOW_REGISTRATION=true only when explicitly needed.
+    |
+    */
+
+    'allow_registration' => env('AUTH_ALLOW_REGISTRATION', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Authentication Defaults
     |--------------------------------------------------------------------------
     |

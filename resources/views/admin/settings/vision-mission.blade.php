@@ -16,7 +16,6 @@
             @csrf
             @method('PUT')
 
-            {{-- Visi --}}
             <div class="mb-6">
                 <h4 class="text-sm font-semibold text-gray-700 mb-2">Visi Sekolah</h4>
                 <textarea name="vision_text" rows="4"
@@ -24,7 +23,6 @@
                 @error('vision_text') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Misi --}}
             <div class="mb-6">
                 <div class="flex items-center justify-between mb-2">
                     <h4 class="text-sm font-semibold text-gray-700">Poin-Poin Misi</h4>
@@ -61,18 +59,13 @@
                 @error('mission_points') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Nilai Sekolah --}}
             <div class="mb-6">
-                <div class="flex items-center justify-between mb-2">
-                    <h4 class="text-sm font-semibold text-gray-700">Nilai / Core Values</h4>
-                    <button type="button" id="addValue"
-                            class="text-xs text-primary hover:text-primary/70 font-semibold border border-primary/20 rounded-lg px-2.5 py-1 hover:bg-primary/5 transition-colors">
-                        + Tambah Nilai
-                    </button>
+                <div class="mb-2">
+                    <h4 class="text-sm font-semibold text-gray-700">Nilai BerAKHLAK (7 Poin)</h4>
                 </div>
                 <div id="valuesContainer" class="space-y-3">
                     @php $coreValues = $values ?? []; @endphp
-                    @forelse($coreValues as $vi => $val)
+                    @foreach($coreValues as $vi => $val)
                         <div class="value-row border border-gray-200 rounded-lg p-3">
                             <div class="grid grid-cols-3 gap-2 mb-2">
                                 <div>
@@ -80,20 +73,19 @@
                                     <input type="text" name="core_values[{{ $vi }}][name]"
                                            value="{{ old("core_values.{$vi}.name", $val['name'] ?? '') }}"
                                            placeholder="Contoh: Integritas"
-                                           class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                           readonly
+                                           class="w-full border border-gray-300 bg-gray-50 rounded px-2 py-1.5 text-sm focus:outline-none">
                                 </div>
                                 <div>
                                     <label class="text-xs text-gray-500 mb-1 block">Ikon</label>
                                     <input type="text" name="core_values[{{ $vi }}][icon]"
                                            value="{{ old("core_values.{$vi}.icon", $val['icon'] ?? '') }}"
                                            placeholder="bi bi-star"
-                                           class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
+                                           readonly
+                                           class="w-full border border-gray-300 bg-gray-50 rounded px-2 py-1.5 text-sm focus:outline-none">
                                 </div>
                                 <div class="flex items-end">
-                                    <button type="button" onclick="this.closest('.value-row').remove()"
-                                            class="w-full text-red-500 hover:text-red-700 text-xs px-2 py-1.5 rounded border border-red-200 hover:bg-red-50">
-                                        Hapus
-                                    </button>
+                                    <p class="w-full text-xs text-gray-500 border border-gray-200 rounded px-2 py-1.5 bg-gray-50 text-center">Nilai tetap</p>
                                 </div>
                             </div>
                             <div>
@@ -104,9 +96,7 @@
                                        class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
                             </div>
                         </div>
-                    @empty
-                        <p class="text-xs text-gray-400">Belum ada nilai inti. Klik "Tambah Nilai" untuk menambahkan.</p>
-                    @endforelse
+                    @endforeach
                 </div>
             </div>
 
@@ -120,7 +110,6 @@
     </div>
 
     <script>
-        // Tambah Poin Misi
         document.getElementById('addMission').addEventListener('click', function () {
             const container = document.getElementById('missionContainer');
             const count = container.querySelectorAll('.mission-row').length + 1;
@@ -134,44 +123,6 @@
                         class="text-red-500 hover:text-red-700 text-sm px-2 py-1 rounded border border-red-200 hover:bg-red-50">
                     Hapus
                 </button>`;
-            container.appendChild(row);
-        });
-
-        // Tambah Nilai / Core Value
-        let valueIndex = {{ count($values ?? []) }};
-        document.getElementById('addValue').addEventListener('click', function () {
-            const container = document.getElementById('valuesContainer');
-            // Remove empty message if present
-            const emptyMsg = container.querySelector('p');
-            if (emptyMsg) emptyMsg.remove();
-
-            const i = valueIndex++;
-            const row = document.createElement('div');
-            row.className = 'value-row border border-gray-200 rounded-lg p-3';
-            row.innerHTML = `
-                <div class="grid grid-cols-3 gap-2 mb-2">
-                    <div>
-                        <label class="text-xs text-gray-500 mb-1 block">Nama Nilai</label>
-                        <input type="text" name="core_values[${i}][name]" placeholder="Contoh: Integritas"
-                               class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                    </div>
-                    <div>
-                        <label class="text-xs text-gray-500 mb-1 block">Ikon</label>
-                        <input type="text" name="core_values[${i}][icon]" placeholder="bi bi-star"
-                               class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                    </div>
-                    <div class="flex items-end">
-                        <button type="button" onclick="this.closest('.value-row').remove()"
-                                class="w-full text-red-500 hover:text-red-700 text-xs px-2 py-1.5 rounded border border-red-200 hover:bg-red-50">
-                            Hapus
-                        </button>
-                    </div>
-                </div>
-                <div>
-                    <label class="text-xs text-gray-500 mb-1 block">Deskripsi</label>
-                    <input type="text" name="core_values[${i}][description]" placeholder="Deskripsi singkat nilai ini"
-                           class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
-                </div>`;
             container.appendChild(row);
         });
     </script>

@@ -1,10 +1,4 @@
 <!-- Header Component -->
-@php
-    $socialFacebook = \App\Models\SiteSetting::get('social_facebook', '');
-    $socialInstagram = \App\Models\SiteSetting::get('social_instagram', '');
-    $socialYoutube = \App\Models\SiteSetting::get('social_youtube', '');
-@endphp
-
 <header x-data="{
     isSticky: false,
     mobileMenuOpen: false,
@@ -19,35 +13,31 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
         <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
             <div class="flex items-center space-x-6">
                 <span><i class="bi bi-geo-alt mr-1"></i>Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kab. Jepara 59453</span>
-                <span><i class="bi bi-telephone mr-1"></i>087722947376</span>
+                <span><i class="bi bi-telephone mr-1"></i>6287722947376</span>
                 <span><i class="bi bi-envelope mr-1"></i>esde1banjaran@gmail.com</span>
             </div>
             <div class="flex items-center space-x-3">
-                @if($socialFacebook)
-                <a href="{{ $socialFacebook }}" target="_blank" rel="noopener noreferrer" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
+                <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
                     <i class="bi bi-facebook text-sm"></i>
                 </a>
-                @endif
-                @if($socialInstagram)
-                <a href="{{ $socialInstagram }}" target="_blank" rel="noopener noreferrer" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
+                <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
                     <i class="bi bi-instagram text-sm"></i>
                 </a>
-                @endif
-                @if($socialYoutube)
-                <a href="{{ $socialYoutube }}" target="_blank" rel="noopener noreferrer" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
+                <a href="#" class="h-6 w-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition">
                     <i class="bi bi-youtube text-sm"></i>
                 </a>
-                @endif
             </div>
         </div>
     </div>
 
     <!-- Main Navigation Bar -->
     <nav class="bg-primary text-white">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <!-- Logo & Branding -->
-            <a href="/" class="flex min-w-0 items-center space-x-3 hover:opacity-90 transition mr-3 sm:mr-8">
-                <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="h-10 w-auto object-contain flex-shrink-0" height="40" loading="eager" decoding="async" fetchpriority="high">
+            <a href="/" class="min-w-0 flex items-center space-x-3 hover:opacity-90 transition mr-1 sm:mr-3 lg:mr-8">
+                <div class="w-10 h-10 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain" width="40" height="40" loading="eager" decoding="async" fetchpriority="high">
+                </div>
                 <div class="min-w-0">
                     <p class="font-bold text-base sm:text-lg leading-tight truncate">SDN 1 Banjaran</p>
                     <p class="text-xs text-secondary font-medium truncate">Sekolah Dasar Negeri</p>
@@ -141,18 +131,18 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                     </div>
                 </div>
 
-                <a href="{{ route('spmb') }}" class="ml-2 bg-secondary hover:bg-secondary/90 text-primary font-bold px-4 py-2 rounded-lg transition shadow-md hover:shadow-lg">
+                <a href="{{ route('spmb') }}" class="ml-2 bg-secondary hover:bg-secondary/90 text-primary font-bold px-4 py-2 rounded-lg transition-all duration-150 ease-out transform-gpu hover:-translate-y-0.5 active:translate-y-px active:scale-[0.97] shadow-md hover:shadow-lg active:shadow-sm">
                     <i class="bi bi-mortarboard mr-2"></i>SPMB
                 </a>
 
                 <!-- CTA Button -->
-                <a href="{{ route('kontak') }}" class="ml-2 bg-accent hover:bg-yellow-600 text-primary font-bold px-4 py-2 rounded-lg transition shadow-md hover:shadow-lg">
+                <a href="{{ route('kontak') }}" class="ml-2 bg-accent hover:bg-yellow-600 text-primary font-bold px-4 py-2 rounded-lg transition-all duration-150 ease-out transform-gpu hover:-translate-y-0.5 active:translate-y-px active:scale-[0.97] shadow-md hover:shadow-lg active:shadow-sm">
                     <i class="bi bi-envelope mr-2"></i>Hubungi
                 </a>
             </div>
 
             <!-- Mobile Menu Toggle -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen" data-menu-toggle class="lg:hidden flex-shrink-0 text-2xl hover:text-primary transition duration-200" :class="mobileMenuOpen ? 'text-primary' : ''">
+            <button @click="mobileMenuOpen = !mobileMenuOpen" data-menu-toggle class="lg:hidden text-2xl hover:text-primary transition duration-200" :class="mobileMenuOpen ? 'text-primary' : ''">
                 <i :class="mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
             </button>
         </div>
@@ -209,11 +199,11 @@ class="sticky top-0 z-40 bg-white transition-all duration-300"
                     </div>
                 </details>
 
-                <a href="{{ route('spmb') }}" @click="mobileMenuOpen = false" class="block bg-secondary hover:bg-secondary/90 text-primary font-bold px-4 py-3 rounded-lg transition mt-2 text-center shadow-md hover:shadow-lg">
+                <a href="{{ route('spmb') }}" @click="mobileMenuOpen = false" class="block bg-secondary hover:bg-secondary/90 text-primary font-bold px-4 py-3 rounded-lg transition-all duration-150 ease-out transform-gpu active:translate-y-px active:scale-[0.98] mt-2 text-center shadow-md hover:shadow-lg active:shadow-sm">
                     <i class="bi bi-mortarboard mr-2"></i>SPMB
                 </a>
 
-                <a href="{{ route('kontak') }}" @click="mobileMenuOpen = false" class="block bg-accent hover:bg-yellow-600 text-primary font-bold px-4 py-3 rounded-lg transition mt-4 text-center">
+                <a href="{{ route('kontak') }}" @click="mobileMenuOpen = false" class="block bg-accent hover:bg-yellow-600 text-primary font-bold px-4 py-3 rounded-lg transition-all duration-150 ease-out transform-gpu active:translate-y-px active:scale-[0.98] mt-4 text-center shadow-sm active:shadow-none">
                     <i class="bi bi-envelope mr-2"></i>Hubungi Kami
                 </a>
             </div>

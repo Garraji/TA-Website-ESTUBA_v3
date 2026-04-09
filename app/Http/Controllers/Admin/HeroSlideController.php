@@ -25,7 +25,7 @@ class HeroSlideController extends Controller
         $data = $request->validate([
             'title'      => 'required|string|max:200',
             'subtitle'   => 'nullable|string|max:300',
-            'image'      => 'nullable|image|max:5120',
+            'image'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:min_width=1200,min_height=675,ratio=16/9',
             'sort_order' => 'required|integer|min:0',
             'is_active'  => 'boolean',
         ]);
@@ -50,7 +50,7 @@ class HeroSlideController extends Controller
         $data = $request->validate([
             'title'      => 'required|string|max:200',
             'subtitle'   => 'nullable|string|max:300',
-            'image'      => 'nullable|image|max:5120',
+            'image'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:min_width=1200,min_height=675,ratio=16/9',
             'sort_order' => 'required|integer|min:0',
             'is_active'  => 'boolean',
         ]);

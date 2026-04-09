@@ -47,7 +47,7 @@
             <div class="mb-4" x-data="{ preview: {{ json_encode($initImg) }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Slide</label>
                 <div x-show="preview" class="mb-3" x-cloak>
-                    <img :src="preview" class="w-full h-48 rounded-xl object-cover border border-gray-100 shadow-sm" alt="Preview gambar">
+                    <img :src="preview" class="w-full aspect-video rounded-xl object-cover border border-gray-100 shadow-sm" alt="Preview gambar">
                     @if($slide->exists && $slide->image_url)
                     <p class="text-xs text-gray-400 mt-1.5">Gambar saat ini. Pilih file baru untuk menggantinya.</p>
                     @endif
@@ -55,7 +55,7 @@
                 <label class="inline-flex items-center gap-2 cursor-pointer bg-gray-50 hover:bg-primary/5 border border-dashed border-gray-300 hover:border-primary/50 rounded-xl px-4 py-2.5 transition-colors group">
                     <i class="bi bi-cloud-upload text-primary text-sm"></i>
                     <span class="text-sm text-gray-600 font-medium">Pilih Gambar</span>
-                    <span class="text-xs text-gray-400">(JPG, PNG, maks. 5 MB)</span>
+                    <span class="text-xs text-gray-400">(JPG/PNG/WEBP, rasio 16:9, min. 1200x675, maks. 5 MB)</span>
                     <input type="file" name="image" accept="image/*" class="hidden"
                            @change="preview = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : preview">
                 </label>

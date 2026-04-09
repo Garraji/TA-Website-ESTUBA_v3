@@ -14,18 +14,12 @@ class SiteSettingSeeder extends Seeder
             'school_name'          => 'SDN 1 Banjaran',
             'school_npsn'          => '20204567',
             'school_address'       => 'Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kabupaten Jepara, Jawa Tengah 59453',
-            'school_phone'         => '087722947376',
+            'school_phone'         => '6287722947376',
             'school_email'         => 'esde1banjaran@gmail.com',
             'school_fax'           => '(022) 5947-1235',
             'school_accreditation' => 'A',
             'school_established'   => '1985',
             'school_working_hours' => 'Senin – Jumat, 07:00 – 16:00 WIB',
-            'social_facebook'      => 'https://www.facebook.com/share/18aavzdako/',
-            'social_instagram'     => 'https://www.instagram.com/banjaran1.sdn?igsh=M2tuaTh1MGY4OGgy',
-            'social_youtube'       => 'https://youtube.com/@sdn1banjaran?si=w_nfTN7uBIgZD-iQ',
-            'social_twitter'       => '',
-            'social_tiktok'        => '',
-            'social_whatsapp'      => '',
         ];
 
         foreach ($schoolSettings as $key => $value) {
@@ -34,20 +28,17 @@ class SiteSettingSeeder extends Seeder
 
         // Vision & Mission
         SiteSetting::set('vision_text',
-            'Terwujudnya generasi yang berprestasi, berwawasan lingkungan, beretika dan berwawasan global baik menuju sekolah yang bersih dan sehat.',
+            'Terwujudnya peserta didik yang beriman, berakhlak mulia, cerdas, terampil, dan berwawasan global.',
             'visi-misi'
         );
 
         $misi = [
-            'Menanamkan keimanan dan ketaqwaan melalui ajaran agama.',
-            'Melaksanakan keteladanan dan pembiasaan akhlak mulia.',
-            'Meningkatkan kemampuan bernalar kritis peserta didik.',
-            'Mengembangkan ilmu pengetahuan dan teknologi.',
-            'Menciptakan suasana pembelajaran yang kreatif dan inovatif.',
-            'Membina kemandirian murid melalui kegiatan pembiasaan, kewirausahaan dan pengembangan diri yang terencana dan berkelanjutan.',
-            'Menanamkan rasa cinta dan peduli lingkungan, hidup bersih dan sehat sepanjang hayat.',
-            'Mengembangkan semangat kebangsaan yang berakar pada nilai-nilai budaya bangsa.',
-            'Menjalin kerjasama yang harmonis antar warga sekolah dan lembaga lain yang terkait melalui kegiatan paguyuban sekolah.',
+            'Menyelenggarakan pembelajaran yang aktif, inovatif, kreatif, efektif, dan menyenangkan.',
+            'Membentuk karakter siswa yang beriman, bertaqwa, dan berakhlak mulia.',
+            'Mengembangkan potensi akademik dan non-akademik setiap peserta didik.',
+            'Menciptakan lingkungan sekolah yang kondusif, bersih, aman, dan nyaman.',
+            'Menjalin kerjasama yang harmonis antara sekolah, orang tua, dan masyarakat.',
+            'Meningkatkan kompetensi profesional tenaga pendidik secara berkelanjutan.',
         ];
         SiteSetting::set('mission_points', json_encode($misi), 'visi-misi');
 
@@ -60,14 +51,11 @@ class SiteSettingSeeder extends Seeder
         SiteSetting::set('core_values', json_encode($values), 'visi-misi');
 
         // Principal
-        SiteSetting::set('principal_name', 'Edy Suhariyanto, S.Pd. SD', 'principal');
-        SiteSetting::set('principal_nip', '196710051993011003', 'principal');
-        SiteSetting::set('principal_position', 'Kepala SD Negeri 1 Banjaran', 'principal');
-        SiteSetting::set('principal_phone', '082223006833', 'principal');
-        SiteSetting::set('principal_email', 'edysuhariyanto50@admin.sd.belajar.id', 'principal');
+        SiteSetting::set('principal_name', 'Dr. Ahmad Suryanto, S.Pd., M.Pd.', 'principal');
+        SiteSetting::set('principal_title', 'S.Pd., M.Pd., Ph.D.', 'principal');
         SiteSetting::set('principal_since', '2018', 'principal');
         SiteSetting::set('principal_bio',
-            'Edy Suhariyanto, S.Pd merupakan kepala sekolah SD Negeri 1 Banjaran yang berkomitmen menjaga mutu pembelajaran, penguatan karakter siswa, dan budaya sekolah yang positif.',
+            'Dr. Ahmad Suryanto adalah pemimpin berdedikasi dengan pengalaman lebih dari 20 tahun di dunia pendidikan. Beliau memiliki komitmen kuat dalam membangun ekosistem belajar yang menyenangkan dan bermutu tinggi.',
             'principal'
         );
         SiteSetting::set('principal_greeting',
@@ -76,14 +64,16 @@ class SiteSettingSeeder extends Seeder
         );
 
         $education = [
-            ['degree' => 'S1 Pendidikan Guru Sekolah Dasar', 'institution' => '', 'year' => ''],
+            ['degree' => 'S1 Pendidikan Dasar', 'institution' => 'Universitas Pendidikan Indonesia', 'year' => '1998'],
+            ['degree' => 'S2 Manajemen Pendidikan', 'institution' => 'Universitas Gadjah Mada', 'year' => '2005'],
+            ['degree' => 'S3 Ilmu Pendidikan', 'institution' => 'Universitas Negeri Jakarta', 'year' => '2015'],
         ];
         SiteSetting::set('principal_education', json_encode($education), 'principal');
 
         $career = [
-            ['position' => 'Guru', 'institution' => 'SD Negeri 3 Srikandang', 'year' => ''],
-            ['position' => 'Kepala Sekolah', 'institution' => 'SDN 4 Banjaran', 'year' => ''],
-            ['position' => 'Kepala Sekolah', 'institution' => 'SD Negeri Papasan', 'year' => ''],
+            ['position' => 'Guru Kelas', 'institution' => 'SDN 2 Banjaran', 'year' => '1999–2008'],
+            ['position' => 'Wakil Kepala Sekolah', 'institution' => 'SDN 3 Soreang', 'year' => '2008–2018'],
+            ['position' => 'Kepala Sekolah', 'institution' => 'SDN 1 Banjaran', 'year' => '2018–Sekarang'],
         ];
         SiteSetting::set('principal_career', json_encode($career), 'principal');
 

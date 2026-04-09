@@ -10,8 +10,8 @@ class Facility extends Model
     protected $fillable = [
         'name',
         'image',
-        'capacity',
         'description',
+        'capacity',
         'sort_order',
         'is_active',
     ];
@@ -31,6 +31,8 @@ class Facility extends Model
             return 'https://picsum.photos/640/420?random=' . $this->id;
         }
 
-        return str_starts_with($this->image, 'http') ? $this->image : asset('storage/' . $this->image);
+        return str_starts_with($this->image, 'http')
+            ? $this->image
+            : asset('storage/' . $this->image);
     }
 }

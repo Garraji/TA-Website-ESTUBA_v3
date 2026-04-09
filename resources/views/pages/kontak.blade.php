@@ -25,13 +25,6 @@
                     </div>
                 @endif
 
-                @if(session('error'))
-                    <div class="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg flex items-center gap-2">
-                        <i class="bi bi-exclamation-triangle-fill text-lg"></i>
-                        <span>{{ session('error') }}</span>
-                    </div>
-                @endif
-
                 <form action="{{ route('kontak.send') }}" method="POST" class="space-y-4">
                     @csrf
                     <div>
@@ -160,7 +153,9 @@
                     <span>Telepon</span>
                 </h3>
                 <p class="text-sm">
-                    087722947376
+                    <strong>Umum:</strong> 6287722947376<br>
+                    <strong>Kepala:</strong> 6287722947376<br>
+                    <strong>Tata Usaha:</strong> 6287722947376
                 </p>
             </div>
 
@@ -171,7 +166,9 @@
                     <span>Email</span>
                 </h3>
                 <p class="text-sm">
-                    <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a>
+                    <strong>Umum:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a><br>
+                    <strong>Kepala:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a><br>
+                    <strong>TU:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a>
                 </p>
             </div>
 
@@ -182,9 +179,8 @@
                     <span>Jam Operasional</span>
                 </h3>
                 <p class="text-sm text-gray-700 space-y-2">
-                    <span class="block"><strong>Senin - Kamis:</strong><br class="sm:hidden">07:00 - 14:00 WIB</span>
-                    <span class="block"><strong>Jumat:</strong><br class="sm:hidden">07:00 - 11:00 WIB</span>
-                    <span class="block"><strong>Sabtu:</strong><br class="sm:hidden">07:00 - 12:30 WIB</span>
+                    <span class="block"><strong>Senin - Jumat:</strong><br class="sm:hidden">07:00 - 16:00 WIB</span>
+                    <span class="block"><strong>Sabtu:</strong><br class="sm:hidden">07:00 - 12:00 WIB</span>
                     <span class="block"><strong>Minggu:</strong> Tutup</span>
                 </p>
             </div>

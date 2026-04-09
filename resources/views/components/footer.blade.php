@@ -1,13 +1,4 @@
 <!-- Footer Component -->
-@php
-    $socialFacebook = \App\Models\SiteSetting::get('social_facebook', '');
-    $socialInstagram = \App\Models\SiteSetting::get('social_instagram', '');
-    $socialYoutube = \App\Models\SiteSetting::get('social_youtube', '');
-    $socialTwitter = \App\Models\SiteSetting::get('social_twitter', '');
-    $socialTiktok = \App\Models\SiteSetting::get('social_tiktok', '');
-    $socialWhatsapp = \App\Models\SiteSetting::get('social_whatsapp', '');
-@endphp
-
 <footer class="bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f] text-white mt-0">
     <!-- Main Footer Content -->
     <div class="max-w-6xl mx-auto px-4 py-7">
@@ -15,46 +6,30 @@
             <!-- About School -->
             <div class="space-y-2.5 group">
                 <div class="flex items-center space-x-2.5 mb-2">
-                    <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="h-10 w-auto object-contain flex-shrink-0" height="40" loading="lazy" decoding="async">
+                     <div class="w-10 h-10 flex items-center justify-center overflow-hidden flex-shrink-0">
+                                <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain" width="40" height="40" loading="lazy" decoding="async">
+                    </div>
                     <div>
                         <h4 class="font-bold text-base leading-tight">SDN 1 Banjaran</h4>
                         <p class="text-xs text-secondary">Sekolah Dasar Negeri</p>
                     </div>
                 </div>
                 <p class="text-gray-300 text-[13px] leading-relaxed">
-                    SDN 1 Banjaran hadir untuk membimbing setiap anak tumbuh menjadi pribadi yang cerdas, berkarakter, dan siap menghadapi masa depan.
+                    SDN 1 Banjaran berkomitmen menyediakan pendidikan berkualitas dengan standar internasional untuk mengembangkan potensi maksimal setiap peserta didik.
                 </p>
                 <div class="flex space-x-2 pt-1">
-                    @if($socialFacebook)
-                    <a href="{{ $socialFacebook }}" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                    <a href="#" title="Facebook" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
                         <i class="bi bi-facebook text-secondary text-xs"></i>
                     </a>
-                    @endif
-                    @if($socialInstagram)
-                    <a href="{{ $socialInstagram }}" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                    <a href="#" title="Instagram" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
                         <i class="bi bi-instagram text-secondary text-xs"></i>
                     </a>
-                    @endif
-                    @if($socialYoutube)
-                    <a href="{{ $socialYoutube }}" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                    <a href="#" title="YouTube" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
                         <i class="bi bi-youtube text-secondary text-xs"></i>
                     </a>
-                    @endif
-                    @if($socialTwitter)
-                    <a href="{{ $socialTwitter }}" target="_blank" rel="noopener noreferrer" title="X / Twitter" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                    <a href="#" title="Twitter" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
                         <i class="bi bi-twitter-x text-secondary text-xs"></i>
                     </a>
-                    @endif
-                    @if($socialTiktok)
-                    <a href="{{ $socialTiktok }}" target="_blank" rel="noopener noreferrer" title="TikTok" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
-                        <i class="bi bi-tiktok text-secondary text-xs"></i>
-                    </a>
-                    @endif
-                    @if($socialWhatsapp)
-                    <a href="{{ $socialWhatsapp }}" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-8 h-8 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
-                        <i class="bi bi-whatsapp text-secondary text-xs"></i>
-                    </a>
-                    @endif
                 </div>
             </div>
 
@@ -109,7 +84,7 @@
                         </div>
                         <div>
                             <p class="font-semibold text-xs mb-0.5">Telepon</p>
-                            <p class="text-gray-300 text-xs">087722947376</p>
+                            <p class="text-gray-300 text-xs">6287722947376</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-2.5">
@@ -127,7 +102,7 @@
                         </div>
                         <div>
                             <p class="font-semibold text-xs mb-0.5">Jam Kerja</p>
-                            <p class="text-gray-300 text-xs">Senin - Jumat: 07:00 - 14:00</p>
+                            <p class="text-gray-300 text-xs">Senin - Jumat: 07:00 - 15:00</p>
                         </div>
                     </div>
                 </div>

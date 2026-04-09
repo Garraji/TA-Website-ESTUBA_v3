@@ -21,7 +21,6 @@
         @csrf
         @method('PUT')
 
-        {{-- ── Global SEO Settings ─────────────────────────────────────────── --}}
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
             <h2 class="text-base font-bold text-gray-800 mb-1 flex items-center gap-2">
                 <i class="bi bi-globe2 text-primary"></i> Pengaturan SEO Global
@@ -29,7 +28,6 @@
             <p class="text-xs text-gray-500 mb-5">Nilai ini digunakan sebagai fallback untuk semua halaman yang belum dikonfigurasi.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {{-- Site Name --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         Nama Situs <span class="text-red-500">*</span>
@@ -42,7 +40,6 @@
                     @error('seo_site_name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Title Separator --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         Pemisah Judul <span class="text-red-500">*</span>
@@ -56,7 +53,6 @@
                 </div>
             </div>
 
-            {{-- Default Description --}}
             <div class="mt-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Default</label>
                 <textarea name="seo_default_description" rows="3"
@@ -67,7 +63,6 @@
                 @error('seo_default_description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Default OG Image --}}
             <div class="mt-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">URL Gambar OG Default</label>
                 <input type="url" name="seo_default_og_image"
@@ -79,7 +74,6 @@
             </div>
         </div>
 
-        {{-- ── Per-Page SEO Settings ────────────────────────────────────────── --}}
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
             <h2 class="text-base font-bold text-gray-800 mb-1 flex items-center gap-2">
                 <i class="bi bi-file-earmark-text text-primary"></i> SEO Per Halaman
@@ -97,7 +91,6 @@
                         $hasData  = !empty($pd['title']) || !empty($pd['description']) || !empty($pd['og_image']);
                     @endphp
                     <div class="border border-gray-200 rounded-xl overflow-hidden">
-                        {{-- Accordion Header --}}
                         <button type="button"
                                 @click="openPage = openPage === '{{ $key }}' ? null : '{{ $key }}'"
                                 class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition-colors">
@@ -115,13 +108,11 @@
                             </span>
                         </button>
 
-                        {{-- Accordion Body --}}
                         <div x-show="openPage === '{{ $key }}'"
                              x-collapse
                              class="border-t border-gray-100 bg-gray-50/50 px-4 py-4 space-y-3">
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                {{-- Page Title --}}
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">
                                         Judul Halaman
@@ -136,7 +127,6 @@
                                     <p class="text-[10px] text-gray-400 mt-0.5">Akan digabung menjadi: <em>Judul{{ $globals['seo_title_separator'] ?? ' - ' }}{{ $globals['seo_site_name'] ?? 'SDN 1 Banjaran' }}</em></p>
                                 </div>
 
-                                {{-- OG Image URL --}}
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">
                                         URL Gambar OG
@@ -152,7 +142,6 @@
                                 </div>
                             </div>
 
-                            {{-- Description --}}
                             <div>
                                 <label class="block text-xs font-medium text-gray-600 mb-1">
                                     Meta Description
@@ -170,7 +159,6 @@
             </div>
         </div>
 
-        {{-- ── Dynamic Pages Info ───────────────────────────────────────────── --}}
         <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-6">
             <h3 class="text-sm font-semibold text-blue-800 flex items-center gap-2 mb-2">
                 <i class="bi bi-info-circle-fill"></i> Halaman Dinamis (Berita & Galeri Detail)
@@ -183,7 +171,6 @@
             </p>
         </div>
 
-        {{-- ── Sitemap Info ─────────────────────────────────────────────────── --}}
         <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-6">
             <h3 class="text-sm font-semibold text-gray-700 flex items-center gap-2 mb-2">
                 <i class="bi bi-diagram-3-fill text-gray-500"></i> Sitemap & Robots
@@ -205,7 +192,6 @@
             <p class="text-xs text-gray-500 mt-2">Sitemap di-generate otomatis dan mencakup semua halaman publik, artikel, dan galeri yang dipublikasikan.</p>
         </div>
 
-        {{-- Save Button --}}
         <div class="flex items-center gap-3">
             <button type="submit"
                     class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow-sm transition">

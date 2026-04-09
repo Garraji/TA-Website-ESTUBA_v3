@@ -1,14 +1,14 @@
 <x-layouts.app-layout>
 
 <!-- Hero Section - Carousel -->
-<section class="relative w-full h-[34vh] min-h-[220px] max-h-[280px] sm:h-[50vh] sm:min-h-0 sm:max-h-none md:h-screen overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()">
+<section class="relative w-full h-[34svh] min-h-[220px] sm:min-h-[280px] md:h-screen overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()">
     @foreach($heroSlides as $index => $slide)
         <div class="absolute inset-0 w-full h-full bg-gray-300 transition-opacity duration-1000 ease-in-out"
              :class="currentSlide === {{ $index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'"
              :key="'slide-' + {{ $index }}">
               <img src="{{ $slide->image_url }}"
                   alt="{{ $slide->title }}"
-                  class="w-full h-full object-cover object-center scale-[1.08] sm:scale-105 md:scale-100 transform-gpu"
+                  class="w-full h-full object-cover object-[center_35%] md:object-center"
                   decoding="async"
                   @if($index === 0)
                   loading="eager"
@@ -16,14 +16,15 @@
                   @else
                   loading="lazy"
                   @endif>
-            <div class="absolute inset-0 bg-black/40"></div>
-            <div class="absolute inset-0 flex items-center justify-center px-4">
-                <div class="text-center text-white max-w-3xl mx-auto">
-                    <h1 class="text-xl sm:text-4xl md:text-6xl font-bold mb-2 md:mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
-                    <p class="text-xs sm:text-lg md:text-2xl mb-3 md:mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
+
+              <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 z-20 flex items-center justify-center px-2">
+                <div class="text-center text-white max-w-3xl mx-auto px-4">
+                    <h1 class="text-xl sm:text-2xl md:text-6xl font-bold mb-2 sm:mb-3 md:mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
+                    <p class="text-xs sm:text-sm md:text-2xl mb-3 sm:mb-5 md:mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
                     @if($announcement->is_active)
-                          <a href="{{ $announcement->link }}"
-                               class="inline-flex items-center gap-2 sm:gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-3 sm:px-5 py-2 sm:py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-sm">
+                    <a href="{{ $announcement->link }}"
+                       class="inline-flex items-center gap-2 sm:gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-3 sm:px-5 py-2 sm:py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-[92vw] sm:max-w-sm">
                         {{-- Dot animasi --}}
                         <span class="relative flex-shrink-0 w-3 h-3">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75
@@ -36,7 +37,7 @@
                                 @else bg-blue-300 @endif"></span>
                         </span>
                         {{-- Teks notifikasi --}}
-                        <span class="text-[11px] sm:text-sm font-medium italic truncate">{{ $announcement->text }}</span>
+                        <span class="text-xs sm:text-sm font-medium italic truncate">{{ $announcement->text }}</span>
                         {{-- Label tombol --}}
                         <span class="flex-shrink-0 bg-accent text-primary text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full group-hover:bg-yellow-400 transition-colors duration-200">
                             {{ $announcement->label }} →
@@ -49,7 +50,7 @@
     @endforeach
 
     <!-- Dots / Indicators -->
-    <div class="absolute bottom-3 sm:bottom-5 md:bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+    <div class="absolute bottom-3 md:bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
         @foreach($heroSlides as $index => $slide)
             <button @click="goToSlide({{ $index }})"
                     :class="currentSlide === {{ $index }} ? 'bg-accent w-8 scale-100' : 'bg-white/60 w-2 hover:w-4 scale-90'"
@@ -62,9 +63,9 @@
 </section>
 
 <!-- Counter Statistics -->
-<section class="bg-primary py-10" id="counter-section">
+<section class="bg-primary py-7 md:py-10" id="counter-section">
     <div class="max-w-5xl mx-auto px-4">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             @foreach($stats as $index => $stat)
                 <div class="text-center text-white group"
                      data-counter="true"
@@ -72,25 +73,25 @@
                      data-label="{{ $stat->label }}"
                      data-index="{{ $index }}">
                     <!-- Icon -->
-                    <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
+                    <div class="w-9 h-9 md:w-11 md:h-11 mx-auto mb-2 md:mb-3 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
                         @if($index === 0)
-                            <i class="bi bi-person-lines-fill text-base text-accent"></i>
+                            <i class="bi bi-person-lines-fill text-sm md:text-base text-accent"></i>
                         @elseif($index === 1)
-                            <i class="bi bi-person-video3 text-base text-accent"></i>
+                            <i class="bi bi-person-video3 text-sm md:text-base text-accent"></i>
                         @elseif($index === 2)
-                            <i class="bi bi-trophy text-base text-accent"></i>
+                            <i class="bi bi-trophy text-sm md:text-base text-accent"></i>
                         @else
-                            <i class="bi bi-building text-base text-accent"></i>
+                            <i class="bi bi-building text-sm md:text-base text-accent"></i>
                         @endif
                     </div>
                     <!-- Number -->
-                    <div class="text-3xl font-bold mb-1 tabular-nums">
-                        <span class="counter-value">0</span>@if(!in_array($stat->label, ['Tahun Berdiri', 'Siswa Aktif', 'Tenaga Pendidik']))<span class="text-yellow-300">+</span>@endif
+                    <div class="text-2xl md:text-3xl font-bold mb-1 tabular-nums">
+                        <span class="counter-value">0</span>@if(strpos($stat->label, 'Tahun') === false && stripos($stat->label, 'Siswa') === false && stripos($stat->label, 'Pendidik') === false)<span class="text-yellow-300">+</span>@endif
                     </div>
                     <!-- Divider -->
-                    <div class="w-8 h-0.5 bg-yellow-300 mx-auto my-2 rounded-full counter-bar" style="transform: scaleX(0); transform-origin: left;"></div>
+                    <div class="w-7 md:w-8 h-0.5 bg-yellow-300 mx-auto my-1.5 md:my-2 rounded-full counter-bar" style="transform: scaleX(0); transform-origin: left;"></div>
                     <!-- Label -->
-                    <p class="text-sm font-semibold text-blue-100">{{ $stat->label }}</p>
+                    <p class="text-xs md:text-sm font-semibold text-blue-100">{{ $stat->label }}</p>
                 </div>
             @endforeach
         </div>
@@ -170,27 +171,27 @@
 <!-- Tentang Singkat -->
 <section class="bg-background py-16" data-section="tentang">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Mengapa Memilih SDN 1 Banjaran?</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Mengapa Memilih SDN 1 Banjaran?</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="0">
+            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300 card-interactive" data-anim="fade-up" data-delay="0">
                 <div class="mb-3"><i class="bi bi-book-half text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Kurikulum Terpadu</h3>
-                <p class="text-sm text-gray-600">Memadukan mata pelajaran inti dengan pendidikan agama, budi pekerti, dan kecakapan hidup dalam satu sistem pembelajaran yang seimbang</p>
+                <p class="text-sm text-gray-600">Pembelajaran mengikuti kurikulum nasional yang dipadukan dengan penguatan literasi, numerasi, dan karakter siswa.</p>
             </div>
-            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="120">
+            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300 card-interactive" data-anim="fade-up" data-delay="120">
                 <div class="mb-3"><i class="bi bi-person-video3 text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Guru Berkualitas</h3>
-                <p class="text-sm text-gray-600">Setiap guru kami telah tersertifikasi, berpengalaman, dan rutin mengikuti pelatihan untuk terus meningkatkan kualitas pengajaran</p>
+                <p class="text-sm text-gray-600">Guru mendampingi siswa dengan sabar, komunikatif, dan aktif membangun kerja sama dengan orang tua.</p>
             </div>
-            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="240">
+            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300 card-interactive" data-anim="fade-up" data-delay="240">
                 <div class="mb-3"><i class="bi bi-trophy text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Prestasi Terbukti</h3>
-                <p class="text-sm text-gray-600">Siswa-siswi kami aktif meraih juara dalam lomba calistung, olimpiade sains, dan berbagai kompetisi tingkat kecamatan hingga kabupaten setiap tahunnya</p>
+                <p class="text-sm text-gray-600">Siswa rutin mengikuti lomba akademik dan nonakademik di tingkat kecamatan hingga kabupaten.</p>
             </div>
-            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300" data-anim="fade-up" data-delay="360">
+            <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300 card-interactive" data-anim="fade-up" data-delay="360">
                 <div class="mb-3"><i class="bi bi-star-fill text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2">Lingkungan Mendukung</h3>
-                <p class="text-sm text-gray-600">Budaya sekolah yang positif, aman, dan mendorong each child's potential to its fullest</p>
+                <p class="text-sm text-gray-600">Lingkungan sekolah bersih, aman, dan ramah sehingga anak nyaman belajar serta berinteraksi setiap hari.</p>
             </div>
         </div>
     </div>
@@ -198,7 +199,7 @@
 <!-- Prestasi Unggulan -->
 <section class="bg-background py-16" data-section="prestasi">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Prestasi Unggulan</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Prestasi Unggulan</h2>
         <p class="text-center text-gray-600 mb-12">Pencapaian gemilang yang membanggakan sepanjang tahun</p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($achievements as $index => $achievement)
@@ -219,7 +220,7 @@
 
 <!-- Berita Terbaru -->
 <section class="max-w-6xl mx-auto px-4 py-16" data-section="berita">
-    <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Berita Terbaru</h2>
+    <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Berita Terbaru</h2>
     <p class="text-center text-gray-600 mb-12">Update terkini dan informasi seputar kegiatan SDN 1 Banjaran</p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($news->take(6) as $index => $item)
@@ -228,8 +229,8 @@
                     'title' => $item->title,
                     'category' => $item->category,
                     'excerpt' => $item->excerpt,
-                    'image' => $item->image_url,
                     'date' => $item->formatted_date,
+                    'image' => $item->image_url,
                     'link' => route('kegiatan.berita')
                 ])
             </div>
@@ -245,7 +246,7 @@
 <!-- Galeri Preview -->
 <section class="bg-background py-16" data-section="galeri">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Galeri Kegiatan</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Galeri Kegiatan</h2>
         <p class="text-center text-gray-600 mb-12">Momen-momen berharga dari berbagai kegiatan sekolah</p>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             @foreach($galleries->take(8) as $index => $gallery)
@@ -270,11 +271,11 @@
 
 <!-- Ekstrakurikuler -->
 <section class="max-w-6xl mx-auto px-4 py-16" data-section="ekskul">
-    <h2 class="text-4xl font-bold text-primary text-center mb-4 ">Program Ekstrakurikuler</h2>
+    <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Program Ekstrakurikuler</h2>
     <p class="text-center text-gray-600 mb-12">Berbagai pilihan kegiatan untuk mengembangkan bakat dan minat siswa</p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($extracurriculars as $index => $ekskul)
-            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group cursor-pointer" data-anim="fade-up" data-delay="{{ $index * 110 }}">
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-2xl transition-all duration-300 group cursor-pointer card-interactive" data-anim="fade-up" data-delay="{{ $index * 110 }}">
                 <div class="mb-3 group-hover:scale-125 transition-transform duration-300"><i class="{{ $ekskul->icon }} text-3xl text-accent"></i></div>
                 <h3 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors duration-200">{{ $ekskul->name }}</h3>
                 <p class="text-sm text-gray-600 mb-2 flex items-center gap-2">
@@ -291,7 +292,7 @@
 <!-- Location & Maps -->
 <section class="bg-background pt-16 pb-8" data-section="lokasi">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-primary text-center mb-12">Lokasi Kami</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-12">Lokasi Kami</h2>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div class="lg:col-span-2" data-anim="slide-right">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d989.181!2d110.7821434!3d-6.5286726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7123bdc190d7cb%3A0xf6d250b62565582c!2sSD%20Negeri%201%20BANJARAN!5e0!3m2!1sid!2sid!4v1741600000000!5m2!1sid!2sid"
@@ -299,19 +300,19 @@
                         class="rounded-xl shadow-lg w-full"></iframe>
             </div>
             <div class="space-y-4" data-anim="slide-left">
-                <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
+                <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 group card-interactive">
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
                         <i class="bi bi-geo-alt text-accent"></i> Alamat
                     </h3>
                     <p class="text-gray-600 text-sm ml-6">Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kabupaten Jepara, Jawa Tengah 59453</p>
                 </div>
-                <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
+                <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 group card-interactive">
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
                         <i class="bi bi-telephone text-accent"></i> Telepon
                     </h3>
-                    <p class="text-gray-600 text-sm ml-6">087722947376</p>
+                    <p class="text-gray-600 text-sm ml-6">6287722947376</p>
                 </div>
-                <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
+                <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 group card-interactive">
                     <h3 class="font-bold text-primary text-base mb-2 flex items-center gap-2 group-hover:text-secondary transition-colors">
                         <i class="bi bi-envelope text-accent"></i> Email
                     </h3>

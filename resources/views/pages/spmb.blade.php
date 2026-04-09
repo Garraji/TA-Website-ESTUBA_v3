@@ -5,26 +5,33 @@ $spmbFormActive = \App\Models\SiteSetting::get('spmb_form_active', '1');
 $spmbNote       = \App\Models\SiteSetting::get('spmb_note', '');
 $spmbSchoolYear = \App\Models\SiteSetting::get('spmb_school_year', '2025/2026');
 $spmbBannerText = \App\Models\SiteSetting::get('spmb_banner_text', '');
-$spmbMainDeadline = \App\Models\SiteSetting::get('spmb_main_deadline', '30 Juni 2026');
+$spmbAboutTitle = \App\Models\SiteSetting::get('spmb_about_title', 'Apa itu SPMB / PPDB?');
+$spmbAboutP1    = \App\Models\SiteSetting::get('spmb_about_p1', 'SPMB (Sistem Penerimaan Murid Baru) atau yang sebelumnya dikenal sebagai PPDB (Penerimaan Peserta Didik Baru) adalah proses resmi penerimaan calon siswa baru di SDN 1 Banjaran pada awal tahun ajaran.');
+$spmbAboutP2    = \App\Models\SiteSetting::get('spmb_about_p2', 'Pendaftaran dilaksanakan secara transparan dan mengacu pada ketentuan dari Dinas Pendidikan Kabupaten Jepara.');
+$spmbAboutP3    = \App\Models\SiteSetting::get('spmb_about_p3', 'Silakan lengkapi data pendaftaran melalui formulir online yang tersedia pada halaman ini.');
+$spmbInfoSubtitle = \App\Models\SiteSetting::get('spmb_info_subtitle', 'Batas waktu pengiriman persyaratan dan narahubung SPMB Tahun Ajaran ' . $spmbSchoolYear);
+$spmbDeadlineDate = \App\Models\SiteSetting::get('spmb_deadline_date', '11 Juli 2026');
 
-$spmbContactsDefault = [
-    ['name' => 'Bu Mahmudah', 'phone' => '6285165662411'],
-    ['name' => 'Pak Sahal', 'phone' => '6285263256114'],
-    ['name' => 'Pak Nuryanto', 'phone' => '6281215577100'],
-    ['name' => 'Bu Windarti', 'phone' => '6282327099084'],
-];
-$spmbContactsDb = json_decode(\App\Models\SiteSetting::get('spmb_contacts', '[]'), true) ?? [];
-$spmbContacts = count($spmbContactsDb) ? $spmbContactsDb : $spmbContactsDefault;
+$spmbRequirements = json_decode(\App\Models\SiteSetting::get('spmb_requirements', '[]'), true) ?? [];
+if (empty($spmbRequirements)) {
+    $spmbRequirements = [
+        ['text' => 'Mengisi formulir atau link pendaftaran.'],
+        ['text' => 'Fotokopi Kartu Keluarga.'],
+        ['text' => 'Fotokopi Akta Kelahiran.'],
+        ['text' => 'Fotokopi STKB TK (boleh menyusul).'],
+        ['text' => 'Fotokopi PKH/KKS/KPS/KIP (jika punya).'],
+    ];
+}
 
-$spmbRequirementsDefault = [
-    'Mengisi Formulir atau Link Pendaftaran',
-    'Fotokopi Kartu Keluarga',
-    'Fotokopi Akta Kelahiran',
-    'Fotokopi STKB TK (boleh menyusul)',
-    'Fotokopi PKH/KKS/KPS/KIP (jika punya)',
-];
-$spmbRequirementsDb = json_decode(\App\Models\SiteSetting::get('spmb_requirements', '[]'), true) ?? [];
-$spmbRequirements = count($spmbRequirementsDb) ? $spmbRequirementsDb : $spmbRequirementsDefault;
+$spmbContacts = json_decode(\App\Models\SiteSetting::get('spmb_contacts', '[]'), true) ?? [];
+if (empty($spmbContacts)) {
+    $spmbContacts = [
+        ['name' => 'Bu Mahmudah', 'phone' => '6285165662411'],
+        ['name' => 'Pak Sahal', 'phone' => '6285263256114'],
+        ['name' => 'Pak Nuryanto', 'phone' => '6281215577100'],
+        ['name' => 'Bu Windarti', 'phone' => '6282327099084'],
+    ];
+}
 @endphp
 
 <!-- Hero -->
@@ -47,23 +54,18 @@ $spmbRequirements = count($spmbRequirementsDb) ? $spmbRequirementsDb : $spmbRequ
 
 <!-- Penjelasan SPMB -->
 <section class="max-w-6xl mx-auto px-4 py-14">
-    <div>
-        <!-- Teks -->
-        <div>
-            <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase">Tentang SPMB / PPDB</span>
-            <h2 class="text-3xl font-bold text-gray-800 mb-4 leading-snug">
-                Apa itu SPMB / PPDB?
-            </h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                <strong>SPMB (Sistem Penerimaan Murid Baru)</strong> atau yang sebelumnya dikenal sebagai <strong>PPDB (Penerimaan Peserta Didik Baru)</strong> adalah proses resmi penerimaan calon siswa baru ke jenjang Sekolah Dasar yang diselenggarakan setiap awal tahun ajaran.
-            </p>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                SDN 1 Banjaran membuka pendaftaran siswa baru melalui mekanisme yang transparan, sederhana, dan mengacu pada ketentuan dari <strong>Dinas Pendidikan Kabupaten Jepara</strong>. Pada jenjang SD, proses ini berfokus pada kelengkapan administrasi tanpa penyeleksian jalur.
-            </p>
-            <p class="text-gray-600 leading-relaxed">
-                Orang tua/wali cukup mengisi formulir pendaftaran dan melengkapi berkas sesuai persyaratan yang tercantum pada halaman ini.
-            </p>
-        </div>
+    <div class="bg-white border border-gray-200 rounded-2xl p-8 lg:p-10">
+        <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase">Tentang SPMB / PPDB</span>
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 leading-snug">{{ $spmbAboutTitle }}</h2>
+        <p class="text-gray-600 leading-relaxed mb-4">
+            {!! nl2br(e($spmbAboutP1)) !!}
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-4">
+            {!! nl2br(e($spmbAboutP2)) !!}
+        </p>
+        <p class="text-gray-600 leading-relaxed">
+            {!! nl2br(e($spmbAboutP3)) !!}
+        </p>
     </div>
 </section>
 
@@ -100,44 +102,52 @@ $spmbRequirements = count($spmbRequirementsDb) ? $spmbRequirementsDb : $spmbRequ
     </div>
 </section>
 
-<!-- Tenggat Waktu dan Berkas -->
+<!-- Batas Waktu, Persyaratan, dan Narahubung -->
 <section class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-primary mb-2 text-center">Tenggat Waktu Penting</h2>
-    <p class="text-gray-500 text-center mb-10">Informasi batas waktu pendaftaran SDN 1 Banjaran Tahun Ajaran {{ $spmbSchoolYear }}</p>
-    <p class="text-center text-base sm:text-lg font-semibold text-primary mb-8">Deadline Utama: {{ $spmbMainDeadline }} (23.59 WIB)</p>
+    <h2 class="text-3xl font-bold text-primary mb-2 text-center">Informasi Pendaftaran</h2>
+    <p class="text-gray-500 text-center mb-10">{{ $spmbInfoSubtitle }}</p>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-            <h4 class="text-lg font-bold text-gray-800 mb-2">Narahubung SPMB</h4>
-            <p class="text-sm text-gray-500 mb-4">Klik tombol berikut untuk menghubungi panitia melalui WhatsApp.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                @foreach($spmbContacts as $contact)
-                    @php
-                        $name = trim((string) ($contact['name'] ?? ''));
-                        $phoneDisplay = trim((string) ($contact['phone'] ?? ''));
-                        $waNumber = preg_replace('/\D+/', '', $phoneDisplay);
-                        if ($waNumber && str_starts_with($waNumber, '0')) {
-                            $waNumber = '62' . substr($waNumber, 1);
-                        }
-                    @endphp
-                    @if($name !== '' && $waNumber !== '')
-                    <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-green-200 bg-green-50 hover:bg-green-100 text-green-800 transition">
-                        <span class="font-semibold text-sm">{{ $name }}</span>
-                        <span class="text-xs">{{ $phoneDisplay }}</span>
-                    </a>
-                    @endif
-                @endforeach
-            </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-red-50 border border-red-200 rounded-xl p-6 lg:col-span-1">
+            <h3 class="text-lg font-bold text-red-700 mb-2 flex items-center gap-2">
+                <i class="bi bi-alarm-fill"></i>
+                Batas Waktu
+            </h3>
+            <p class="text-sm text-gray-700">Pengiriman persyaratan pendaftaran paling lambat:</p>
+            <p class="text-2xl font-extrabold text-red-700 mt-2">{{ $spmbDeadlineDate }}</p>
         </div>
 
-        <div class="bg-white border border-gray-200 rounded-2xl p-6">
-            <h4 class="text-lg font-bold text-gray-800 mb-4">Persyaratan Pendaftaran</h4>
-            <ul class="space-y-3 text-sm text-gray-600">
-                @foreach($spmbRequirements as $requirement)
-                <li class="flex items-start gap-2"><i class="bi bi-check-circle-fill text-green-500 mt-0.5"></i><span>{{ $requirement }}</span></li>
+        <div class="bg-white border border-gray-200 rounded-xl p-6 lg:col-span-2">
+            <h3 class="text-lg font-bold text-primary mb-4 flex items-center gap-2">
+                <i class="bi bi-file-earmark-check-fill text-accent"></i>
+                Persyaratan Pendaftaran
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-700">
+                @foreach($spmbRequirements as $row)
+                    <li class="flex gap-2"><i class="bi bi-check-circle-fill text-primary mt-0.5"></i><span>{{ $row['text'] ?? '' }}</span></li>
                 @endforeach
             </ul>
+        </div>
+    </div>
+
+    <div class="bg-primary/5 border border-primary/20 rounded-xl p-6 mt-6">
+        <h3 class="text-lg font-bold text-primary mb-4 flex items-center gap-2">
+            <i class="bi bi-telephone-fill text-accent"></i>
+            Narahubung
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+            @foreach($spmbContacts as $contact)
+                @php
+                    $phoneRaw = preg_replace('/\D+/', '', $contact['phone'] ?? '');
+                    $waPhone = str_starts_with($phoneRaw, '0') ? '62' . substr($phoneRaw, 1) : $phoneRaw;
+                @endphp
+                <a href="{{ $waPhone ? 'https://wa.me/' . $waPhone : '#' }}" target="_blank" rel="noopener noreferrer" class="bg-green-50 border border-green-200 rounded-lg p-4 hover:bg-green-100 transition">
+                    <p class="font-bold text-gray-800">{{ $contact['name'] ?? '-' }}</p>
+                    <p class="text-green-700 font-semibold inline-flex items-center gap-1.5 mt-1">
+                        <i class="bi bi-whatsapp"></i>{{ $contact['phone'] ?? '-' }}
+                    </p>
+                </a>
+            @endforeach
         </div>
     </div>
 </section>
