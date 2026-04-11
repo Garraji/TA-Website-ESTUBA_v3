@@ -1,12 +1,11 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Jadwal Pelajaran</h1>
-        <p class="text-lg text-secondary">Struktur pembelajaran Tahun Ajaran 2025/2026</p>
-    </div>
-</section>
+<x-page-hero
+    title="Jadwal Pelajaran"
+    subtitle="Struktur pembelajaran yang teratur untuk mendukung proses belajar yang efektif."
+    eyebrow="Program Akademik"
+    icon="bi bi-calendar3"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-12" x-data="{ selectedClass: '1' }">

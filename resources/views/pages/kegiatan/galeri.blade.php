@@ -1,12 +1,11 @@
 <x-layouts.app-layout>
 
-<!-- Hero -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Galeri Kegiatan</h1>
-        <p class="text-lg text-secondary">Momen-momen berharga dari berbagai kegiatan sekolah</p>
-    </div>
-</section>
+<x-page-hero
+    title="Galeri Kegiatan"
+    subtitle="Momen berharga dari berbagai aktivitas dan karya siswa di sekolah."
+    eyebrow="Kegiatan Sekolah"
+    icon="bi bi-images"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-12"

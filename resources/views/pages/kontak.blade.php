@@ -1,12 +1,11 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Hubungi Kami</h1>
-        <p class="text-lg text-secondary">Kami siap menjawab pertanyaan Anda</p>
-    </div>
-</section>
+<x-page-hero
+    title="Hubungi Kami"
+    subtitle="Kami siap membantu dan menjawab pertanyaan Anda dengan cepat."
+    eyebrow="Layanan Informasi"
+    icon="bi bi-envelope-paper-fill"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-16">
@@ -153,9 +152,7 @@
                     <span>Telepon</span>
                 </h3>
                 <p class="text-sm">
-                    <strong>Umum:</strong> 6287722947376<br>
-                    <strong>Kepala:</strong> 6287722947376<br>
-                    <strong>Tata Usaha:</strong> 6287722947376
+                    <strong>Kontak:</strong> 6287722947376
                 </p>
             </div>
 
@@ -166,9 +163,7 @@
                     <span>Email</span>
                 </h3>
                 <p class="text-sm">
-                    <strong>Umum:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a><br>
-                    <strong>Kepala:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a><br>
-                    <strong>TU:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a>
+                    <strong>Email:</strong> <a href="mailto:esde1banjaran@gmail.com" class="hover:underline">esde1banjaran@gmail.com</a>
                 </p>
             </div>
 

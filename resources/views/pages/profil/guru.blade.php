@@ -1,12 +1,11 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Tim Tenaga Pendidik</h1>
-        <p class="text-lg text-secondary">Profesional berpengalaman dan berdedikasi untuk pendidikan berkualitas</p>
-    </div>
-</section>
+<x-page-hero
+    title="Tim Tenaga Pendidik"
+    subtitle="Profesional berpengalaman dan berdedikasi untuk pendidikan yang berkualitas."
+    eyebrow="Sumber Daya Manusia"
+    icon="bi bi-people-fill"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-16">

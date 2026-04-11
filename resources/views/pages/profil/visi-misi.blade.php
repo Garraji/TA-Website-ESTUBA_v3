@@ -1,38 +1,43 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-16">
-    <div class="max-w-6xl mx-auto px-4 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">Visi Misi</h1>
-        <p class="text-2xl text-accent italic font-semibold">
-            "{{ $visi }}"
+<x-page-hero
+    title="Visi Misi"
+    subtitle="Arah dan tujuan pendidikan SDN 1 Banjaran."
+    eyebrow="Arah Pendidikan"
+    icon="bi bi-bullseye"
+/>
+
+<!-- Visi Section -->
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+        <p class="text-3xl font-bold text-primary mb-3">Visi Kami</p>
+        <p class="text-base font-normal text-gray-700 leading-relaxed">
+            {{ $visi }}
         </p>
     </div>
 </section>
 
 <!-- Misi Section -->
-<section class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-4xl font-bold text-primary text-center mb-4">Misi Kami</h2>
+<section class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold text-primary text-center mb-2">Misi Kami</h2>
+    <p class="text-center text-gray-600 mb-8">Langkah nyata untuk mewujudkan visi sekolah.</p>
     @php
-    $misiGradients = [
-        'from-[#1a3a6b] to-[#2D68C4]',
-        'from-[#2D68C4] to-[#4a90d9]',
-        'from-[#4a90d9] to-[#6aaee8]',
-        'from-[#2D68C4] to-[#1a3a6b]',
-        'from-[#163460] to-[#2D68C4]',
-        'from-[#3a7bd5] to-[#5fa8e8]',
-    ];
     $misiIcons = ['bi bi-book-half', 'bi bi-star-fill', 'bi bi-heart', 'bi bi-building', 'bi bi-people', 'bi bi-rocket'];
     @endphp
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         @foreach($misi as $i => $item)
         @php
-            $g    = $misiGradients[$i % count($misiGradients)];
             $icon = $misiIcons[$i % count($misiIcons)];
         @endphp
-        <div class="bg-gradient-to-br {{ $g }} text-white rounded-lg p-8 hover:shadow-lg transition">
-            <div class="mb-3"><i class="{{ $icon }} text-2xl text-accent"></i></div>
-            <p class="leading-relaxed">{{ $item }}</p>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 text-accent border border-slate-200 inline-flex items-center justify-center shrink-0">
+                    <i class="{{ $icon }}"></i>
+                </div>
+                <div>
+                    <p class="text-slate-700 leading-relaxed">{{ $item }}</p>
+                </div>
+            </div>
         </div>
         @endforeach
     </div>

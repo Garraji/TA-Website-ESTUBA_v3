@@ -1,12 +1,11 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Program Ekstrakurikuler</h1>
-        <p class="text-lg text-secondary">Berbagai pilihan kegiatan untuk mengembangkan bakat dan minat</p>
-    </div>
-</section>
+<x-page-hero
+    title="Program Ekstrakurikuler"
+    subtitle="Berbagai pilihan kegiatan untuk mengembangkan bakat, minat, dan karakter siswa."
+    eyebrow="Kegiatan Sekolah"
+    icon="bi bi-controller"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-16"

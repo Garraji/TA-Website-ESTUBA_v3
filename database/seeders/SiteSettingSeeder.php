@@ -12,7 +12,7 @@ class SiteSettingSeeder extends Seeder
         // School Profile
         $schoolSettings = [
             'school_name'          => 'SDN 1 Banjaran',
-            'school_npsn'          => '20204567',
+            'school_npsn'          => '20318935',
             'school_address'       => 'Jl. Ngreco, Karangsari, Banjaran, Kec. Bangsri, Kabupaten Jepara, Jawa Tengah 59453',
             'school_phone'         => '6287722947376',
             'school_email'         => 'esde1banjaran@gmail.com',

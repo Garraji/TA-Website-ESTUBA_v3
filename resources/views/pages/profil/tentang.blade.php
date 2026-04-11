@@ -1,12 +1,11 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Tentang SDN 1 Banjaran</h1>
-        <p class="text-lg text-secondary">Mengenal lebih dekat sejarah dan profil sekolah kami</p>
-    </div>
-</section>
+<x-page-hero
+    title="Tentang SDN 1 Banjaran"
+    subtitle="Mengenal lebih dekat sejarah, identitas, dan arah pengembangan sekolah kami."
+    eyebrow="Profil Sekolah"
+    icon="bi bi-building"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-16">
@@ -33,7 +32,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <p class="text-sm text-gray-500 font-semibold">NPSN</p>
-                        <p class="text-lg font-bold text-primary">{{ $school['school_npsn'] ?? '20209150' }}</p>
+                        <p class="text-lg font-bold text-primary">{{ $school['school_npsn'] ?? '20318935' }}</p>
                     </div>
                     <div>
                         <p class="text-sm text-gray-500 font-semibold">Status Sekolah</p>
@@ -120,11 +119,11 @@
                     </li>
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>
-                        <span>450 Siswa Aktif</span>
+                        <span>136 Siswa Aktif</span>
                     </li>
                     <li class="flex items-center space-x-2">
                         <i class="bi bi-check text-accent"></i>
-                        <span>35 Tenaga Pendidik</span>
+                        <span>13 Tenaga Pendidik</span>
                     </li>
                 </ul>
             </div>

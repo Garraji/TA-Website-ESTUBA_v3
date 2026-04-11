@@ -34,13 +34,12 @@ if (empty($spmbContacts)) {
 }
 @endphp
 
-<!-- Hero -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">SPMB / PPDB SDN 1 Banjaran</h1>
-        <p class="text-lg text-secondary">Penerimaan Peserta Didik Baru &mdash; Tahun Ajaran {{ $spmbSchoolYear }}</p>
-    </div>
-</section>
+<x-page-hero
+    title="SPMB / PPDB SDN 1 Banjaran"
+    :subtitle="'Penerimaan Peserta Didik Baru - Tahun Ajaran ' . $spmbSchoolYear"
+    eyebrow="Informasi Pendaftaran"
+    icon="bi bi-mortarboard-fill"
+/>
 
 <!-- Banner Info -->
 <section class="bg-yellow-50 border-b border-yellow-200 py-4">

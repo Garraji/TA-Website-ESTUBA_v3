@@ -1,58 +1,23 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section -->
-<section class="bg-primary text-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-        <h1 class="text-4xl font-bold mb-2">Prestasi SDN 1 Banjaran</h1>
-        <p class="text-lg text-secondary">Pencapaian gemilang yang membanggakan siswa, orang tua, dan masyarakat</p>
-    </div>
-</section>
+<x-page-hero
+    title="Prestasi SDN 1 Banjaran"
+    subtitle="Pencapaian gemilang yang membanggakan siswa, orang tua, dan masyarakat."
+    eyebrow="Program Akademik"
+    icon="bi bi-trophy-fill"
+/>
 
 <!-- Main Content -->
 <section class="max-w-6xl mx-auto px-4 py-16">
     <div x-data="{
-        selectedCategory: 'Semua',
-        selectedYear: 'Semua',
         achievements: {{ json_encode($achievementsArray) }},
         get filteredAchievements() {
-            return this.achievements.filter(a => {
-                const categoryMatch = this.selectedCategory === 'Semua' || a.category === this.selectedCategory;
-                const yearMatch = this.selectedYear === 'Semua' || a.year == this.selectedYear;
-                return categoryMatch && yearMatch;
-            }).sort((a, b) => {
+            return this.achievements.sort((a, b) => {
                 if (a.year !== b.year) return b.year - a.year;
                 return b.month - a.month;
             });
         }
     }">
-        <!-- Filters -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <div>
-                <label class="font-bold text-primary mb-2 block">Filter Kategori:</label>
-                <div class="flex flex-wrap gap-2">
-                    <template x-for="category in {{ json_encode($categories) }}" :key="category">
-                        <button @click="selectedCategory = category"
-                                :class="selectedCategory === category ? 'bg-primary text-white' : 'bg-white text-primary border-2 border-primary'"
-                                class="px-3 py-1 rounded-lg font-semibold transition text-sm">
-                            <span x-text="category"></span>
-                        </button>
-                    </template>
-                </div>
-            </div>
-            <div>
-                <label class="font-bold text-primary mb-2 block">Filter Tahun:</label>
-                <div class="flex flex-wrap gap-2">
-                    <template x-for="year in {{ json_encode($years) }}" :key="year">
-                        <button @click="selectedYear = year"
-                                :class="selectedYear === year ? 'bg-primary text-white' : 'bg-white text-primary border-2 border-primary'"
-                                class="px-3 py-1 rounded-lg font-semibold transition text-sm">
-                            <span x-text="year === 'Semua' ? 'Semua' : year"></span>
-                        </button>
-                    </template>
-                </div>
-            </div>
-        </div>
-
         <!-- Achievements Timeline -->
         <div class="space-y-6">
             <template x-for="(achievement, index) in filteredAchievements" :key="index">
@@ -82,61 +47,39 @@
             <!-- Empty State -->
             <template x-if="filteredAchievements.length === 0">
                 <div class="text-center py-12">
-                    <p class="text-gray-500 text-lg">Tidak ada prestasi yang sesuai dengan filter</p>
+                    <p class="text-gray-500 text-lg">Tidak ada data prestasi.</p>
                 </div>
             </template>
         </div>
     </div>
 </section>
 
-<!-- Achievement Summary -->
+<!-- Pembinaan Prestasi -->
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-primary text-center mb-12">Ringkasan Prestasi</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white rounded-lg shadow-md p-6 text-center">
-                <div class="text-4xl font-bold text-primary mb-2">120+</div>
-                <p class="text-gray-600 font-semibold">Total Prestasi Diraih</p>
-            </div>
-            <div class="bg-white rounded-lg shadow-md p-6 text-center">
-                <div class="text-4xl font-bold text-accent mb-2">25+</div>
-                <p class="text-gray-600 font-semibold">Tingkat Nasional</p>
-            </div>
-            <div class="bg-white rounded-lg shadow-md p-6 text-center">
-                <div class="text-4xl font-bold text-secondary mb-2">45+</div>
-                <p class="text-gray-600 font-semibold">Tingkat Provinsi</p>
-            </div>
-            <div class="bg-white rounded-lg shadow-md p-6 text-center">
-                <div class="text-4xl font-bold text-primary mb-2">50+</div>
-                <p class="text-gray-600 font-semibold">Tingkat Kota</p>
-            </div>
-        </div>
-    </div>
-</section>
+        <h2 class="text-3xl font-bold text-primary text-center mb-2">Pembinaan Prestasi</h2>
+        <p class="text-center text-gray-600 mb-10">Kami mendampingi siswa agar berani mencoba, belajar, dan berkembang melalui berbagai kegiatan.</p>
 
-<!-- Areas of Excellence -->
-<section class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-primary text-center mb-12">Area Keunggulan Kami</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-blue-50 rounded-lg p-6 text-center">
-            <div class="mb-3"><i class="bi bi-book-half text-2xl text-accent"></i></div>
-            <h3 class="font-bold text-primary mb-2">Akademik</h3>
-            <p class="text-sm text-gray-600">Lomba cerdas cermat, olimpiade sains, dan kompetisi akademik lainnya</p>
-        </div>
-        <div class="bg-orange-50 rounded-lg p-6 text-center">
-            <div class="mb-3"><i class="bi bi-lightning-charge text-2xl text-accent"></i></div>
-            <h3 class="font-bold text-primary mb-2">Olahraga</h3>
-            <p class="text-sm text-gray-600">Futsal, bola voli, atletik, dan berbagai cabang olahraga lainnya</p>
-        </div>
-        <div class="bg-pink-50 rounded-lg p-6 text-center">
-            <div class="mb-3"><i class="bi bi-palette text-2xl text-accent"></i></div>
-            <h3 class="font-bold text-primary mb-2">Seni & Budaya</h3>
-            <p class="text-sm text-gray-600">Seni rupa, tari tradisional, musik, dan karnaval seni</p>
-        </div>
-        <div class="bg-teal-50 rounded-lg p-6 text-center">
-            <div class="mb-3"><i class="bi bi-cpu text-2xl text-accent"></i></div>
-            <h3 class="font-bold text-primary mb-2">Teknologi</h3>
-            <p class="text-sm text-gray-600">Robotika, coding, dan inovasi teknologi pendidikan</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="text-xl font-bold text-primary mb-4"><i class="bi bi-diagram-3-fill text-accent mr-2"></i>Yang Kami Lakukan</h3>
+                <ul class="space-y-3 text-sm text-gray-700">
+                    <li class="flex items-start gap-2"><i class="bi bi-check-circle-fill text-accent mt-0.5"></i><span>Mengajak siswa ikut kegiatan sesuai minat dan bakat.</span></li>
+                    <li class="flex items-start gap-2"><i class="bi bi-check-circle-fill text-accent mt-0.5"></i><span>Latihan rutin bersama guru pembimbing.</span></li>
+                    <li class="flex items-start gap-2"><i class="bi bi-check-circle-fill text-accent mt-0.5"></i><span>Memberi motivasi agar siswa percaya diri dan semangat belajar.</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="text-xl font-bold text-primary mb-4"><i class="bi bi-people-fill text-accent mr-2"></i>Dukungan Bersama</h3>
+                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    Prestasi anak akan lebih baik jika sekolah dan orang tua saling bekerja sama. Kami terus berkomunikasi agar perkembangan siswa bisa dipantau bersama.
+                </p>
+                <div class="rounded-xl bg-primary/5 border border-primary/10 p-4">
+                    <p class="text-sm text-primary font-semibold mb-2">Komitmen Kami</p>
+                    <p class="text-sm text-gray-700 leading-relaxed">Memberikan kesempatan yang sama bagi setiap siswa untuk berkembang dan meraih prestasi terbaiknya.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>

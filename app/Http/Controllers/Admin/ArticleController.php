@@ -24,7 +24,6 @@ class ArticleController extends Controller
     {
         $data = $request->validate([
             'title'        => 'required|string|max:255',
-            'category'     => 'required|string|max:100',
             'content'      => 'required|string',
             'excerpt'      => 'nullable|string|max:400',
             'image'        => 'nullable|image|max:5120',
@@ -34,6 +33,7 @@ class ArticleController extends Controller
         ]);
 
         $data['slug']         = Article::generateSlug($data['title']);
+    $data['category']     = 'Berita';
         $data['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('image')) {
@@ -57,7 +57,6 @@ class ArticleController extends Controller
     {
         $data = $request->validate([
             'title'        => 'required|string|max:255',
-            'category'     => 'required|string|max:100',
             'content'      => 'required|string',
             'excerpt'      => 'nullable|string|max:400',
             'image'        => 'nullable|image|max:5120',
@@ -67,6 +66,7 @@ class ArticleController extends Controller
         ]);
 
         $data['slug']         = Article::generateSlug($data['title'], $article->id);
+        $data['category']     = $article->category ?: 'Berita';
         $data['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('image')) {

@@ -11,7 +11,6 @@
                 <tr>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">No</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Judul</th>
-                    <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Kategori</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Penulis</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Tanggal Terbit</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-primary/70 uppercase tracking-widest">Status</th>
@@ -23,11 +22,6 @@
                     <tr class="hover:bg-gray-50">
                         <td class="px-4 py-3 text-sm text-gray-700">{{ $i + 1 }}</td>
                         <td class="px-4 py-3 text-sm text-gray-800 font-medium max-w-xs truncate">{{ $article->title }}</td>
-                        <td class="px-4 py-3">
-                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-primary/10 text-primary">
-                                {{ $article->category }}
-                            </span>
-                        </td>
                         <td class="px-4 py-3 text-sm text-gray-700">{{ $article->author }}</td>
                         <td class="px-4 py-3 text-sm text-gray-700">
                             {{ $article->published_at ? $article->published_at->format('d/m/Y H:i') : '—' }}
@@ -55,7 +49,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-4 py-12 text-center">
+                        <td colspan="6" class="px-4 py-12 text-center">
                             <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
                                 <i class="bi bi-newspaper text-blue-500 text-xl"></i>
                             </div>

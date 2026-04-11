@@ -13,16 +13,6 @@ class KegiatanController extends Controller
     public function berita(Request $request)
     {
         $articles = Article::published()->orderByDesc('published_at')->get();
-        $categories = ['Semua'] + $articles->pluck('category')->unique()->values()->toArray();
-
-        $categoryColors = [
-            'Akademik'    => 'bg-blue-100 text-blue-700',
-            'Event'       => 'bg-purple-100 text-purple-700',
-            'Kesehatan'   => 'bg-green-100 text-green-700',
-            'Kegiatan'    => 'bg-yellow-100 text-yellow-700',
-            'Olahraga'    => 'bg-orange-100 text-orange-700',
-            'Organisasi'  => 'bg-indigo-100 text-indigo-700',
-        ];
 
         // Transform to arrays for Alpine.js json_encode compatibility
         $articlesArray = $articles->map(fn($a) => [
@@ -39,7 +29,7 @@ class KegiatanController extends Controller
         $seo = SeoService::forPage('kegiatan_berita', route('kegiatan.berita'));
 
         return view('pages.kegiatan.berita', compact(
-            'articlesArray', 'categories', 'categoryColors', 'recentArticles', 'seo'
+            'articlesArray', 'recentArticles', 'seo'
         ));
     }
 
