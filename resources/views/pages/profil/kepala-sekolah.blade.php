@@ -8,7 +8,7 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-16">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <!-- Profile Card -->
         <div class="lg:col-span-1">
@@ -42,7 +42,7 @@
             </div>
 
             <!-- Quick Info -->
-            <div class="bg-primary text-white rounded-lg p-6 mt-6">
+            <div class="card-blue-gradient rounded-lg p-6 mt-6">
                 <h3 class="font-bold text-lg mb-4">Kontak</h3>
                 <ul class="space-y-3 text-sm">
                     <li class="flex items-center space-x-2">

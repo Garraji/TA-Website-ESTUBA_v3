@@ -44,20 +44,19 @@ class AkademikController extends Controller
     {
         $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
 
-        $timeSlots = [
+        $defaultTimeSlots = [
             '07.00 – 07.35', '07.35 – 08.10', '08.10 – 08.45',
             '08.45 – 09.20', '09.20 – 09.35', '09.35 – 10.10',
             '10.10 – 10.45', '10.45 – 11.00', '11.00 – 11.35',
             '11.35 – 12.10',
         ];
 
-        $istirahat = ['09.20 – 09.35', '10.45 – 11.00'];
+        $breakIndexes = [4, 7];
 
         $subjectColors = [
             'B. Indonesia'  => 'bg-blue-50 text-blue-800 border-blue-300',
             'Matematika'    => 'bg-red-50 text-red-800 border-red-300',
-            'IPA'           => 'bg-green-50 text-green-800 border-green-300',
-            'IPS'           => 'bg-yellow-50 text-yellow-800 border-yellow-300',
+            'IPAS'          => 'bg-green-50 text-green-800 border-green-300',
             'PKn'           => 'bg-purple-50 text-purple-800 border-purple-300',
             'PAI'           => 'bg-emerald-50 text-emerald-800 border-emerald-300',
             'PJOK'          => 'bg-orange-50 text-orange-800 border-orange-300',
@@ -71,18 +70,34 @@ class AkademikController extends Controller
 
         $classes = ['1', '2', '3', '4', '5', '6'];
 
-        // Load all schedules indexed by class_grade
-        $scheduleRecords = Schedule::all()->keyBy('class_grade');
+        // Load latest schedule per class_grade
+        $scheduleRecords = Schedule::orderByDesc('updated_at')
+            ->orderByDesc('id')
+            ->get()
+            ->unique('class_grade')
+            ->keyBy('class_grade');
+
+        $timeSlots = $defaultTimeSlots;
+        foreach ($classes as $class) {
+            $record = $scheduleRecords->get((int) $class);
+            if ($record && is_array($record->data) && !empty($record->data)) {
+                $timeSlots = array_keys($record->data);
+                break;
+            }
+        }
+
         $schedules = [];
+        $academicYears = [];
         foreach ($classes as $class) {
             $record = $scheduleRecords->get((int) $class);
             $schedules[$class] = $record ? $record->data : [];
+            $academicYears[$class] = $record?->academic_year ?? '-';
         }
 
         $seo = SeoService::forPage('akademik_jadwal', route('akademik.jadwal'));
 
         return view('pages.akademik.jadwal', compact(
-            'days', 'timeSlots', 'istirahat', 'subjectColors', 'classes', 'schedules', 'seo'
+            'days', 'timeSlots', 'breakIndexes', 'subjectColors', 'classes', 'schedules', 'academicYears', 'seo'
         ));
     }
 
@@ -101,6 +116,7 @@ class AkademikController extends Controller
             'level'       => $a->level,
             'description' => $a->description,
             'date'        => $a->date_label,
+            'photo'       => $a->photo_url,
         ])->toArray();
 
         $seo = SeoService::forPage('akademik_prestasi', route('akademik.prestasi'));

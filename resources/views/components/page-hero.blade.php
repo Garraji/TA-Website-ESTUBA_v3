@@ -5,33 +5,31 @@
     'icon' => 'bi bi-stars',
 ])
 
-<section class="bg-white border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 py-7 md:py-9">
-        <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-r from-white to-slate-50 px-5 py-5 md:px-8 md:py-7 shadow-sm">
-            <div class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-secondary" aria-hidden="true"></div>
+<section class="relative overflow-hidden border-b border-primary/25 bg-gradient-to-br from-[#e8f1ff] via-[#f5f9ff] to-[#ecf9ff]">
+    <div class="pointer-events-none absolute -left-14 top-0 h-full w-28 -skew-x-[20deg] bg-primary/25" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute right-8 top-3 hidden md:block text-6xl text-primary/20" aria-hidden="true">
+        <i class="{{ $icon }}"></i>
+    </div>
+    <div class="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-secondary/35 blur-3xl" aria-hidden="true"></div>
 
-            <div class="flex items-start gap-4">
-                <div class="hidden sm:inline-flex w-11 h-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
-                    <i class="{{ $icon }} text-lg"></i>
-                </div>
+    <div class="relative max-w-6xl mx-auto px-4 py-6 md:py-8">
+        <div class="relative pl-4 md:pl-6 pr-2">
+            <div class="absolute left-0 top-1 h-16 w-1.5 rounded-full bg-gradient-to-b from-primary to-secondary" aria-hidden="true"></div>
 
-                <div class="max-w-4xl">
-                    <p class="inline-flex items-center gap-2 text-[11px] md:text-xs font-semibold uppercase tracking-[0.16em] text-primary/75">
-                        <i class="sm:hidden {{ $icon }}"></i>
-                        <span>{{ $eyebrow }}</span>
-                    </p>
+            <p class="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-white/75 px-2.5 py-1 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600">
+                <i class="{{ $icon }} text-primary"></i>
+                <span>{{ $eyebrow }}</span>
+            </p>
 
-                    <h1 class="mt-1.5 text-2xl md:text-3xl font-bold text-primary leading-tight">
-                        {{ $title }}
-                    </h1>
+            <h1 class="mt-2 max-w-4xl text-[1.75rem] md:text-[2.35rem] font-extrabold leading-tight text-[#102d5c] tracking-[-0.02em]">
+                {{ $title }}
+            </h1>
 
-                    @if($subtitle)
-                        <p class="mt-2 text-sm md:text-base text-slate-600 leading-relaxed">
-                            {{ $subtitle }}
-                        </p>
-                    @endif
-                </div>
-            </div>
+            @if($subtitle)
+                <p class="mt-2.5 max-w-3xl text-sm md:text-base text-slate-700/95 leading-relaxed">
+                    {{ $subtitle }}
+                </p>
+            @endif
         </div>
     </div>
 </section>

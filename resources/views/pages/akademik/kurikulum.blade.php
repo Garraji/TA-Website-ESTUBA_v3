@@ -8,58 +8,62 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-16">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <!-- Kurikulum Overview -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
         <div class="lg:col-span-2">
             <h2 class="text-3xl font-bold text-primary mb-4">Pendekatan Kurikulum</h2>
             <p class="text-gray-700 leading-relaxed mb-4">
-                SDN 1 Banjaran menerapkan Kurikulum Merdeka yang fleksibel dan berorientasi pada pengembangan profil pelajar Pancasila. Kurikulum kami dirancang untuk mengembangkan tidak hanya aspek akademik, tetapi juga karakter, kreativitas, dan keterampilan abad ke-21.
+                Kurikulum Merdeka menekankan pembelajaran yang berpusat pada peserta didik (student-centered learning), dengan fokus pada pengembangan kompetensi, karakter, dan minat bakat siswa. Pendekatan ini memberi fleksibilitas bagi guru untuk menyesuaikan metode dan materi pembelajaran sesuai kebutuhan siswa, serta mendorong pembelajaran berbasis proyek (project-based learning) dan penguatan Profil Pelajar Pancasila.
             </p>
             <p class="text-gray-700 leading-relaxed mb-4">
-                Pembelajaran di sekolah kami mengintegrasikan:
+                Keunggulan / ciri khas kurikulum:
             </p>
             <ul class="space-y-2 text-gray-700 mb-4">
                 <li class="flex items-start space-x-3">
                     <i class="bi bi-check text-accent mt-1"></i>
-                    <span><strong>Pembelajaran Aktif:</strong> Student-centered learning yang mendorong siswa aktif berpartisipasi</span>
+                    <span>Lebih fleksibel dan adaptif terhadap kebutuhan siswa</span>
                 </li>
                 <li class="flex items-start space-x-3">
                     <i class="bi bi-check text-accent mt-1"></i>
-                    <span><strong>Project-Based Learning:</strong> Pembelajaran berbasis proyek nyata yang relevan dengan kehidupan</span>
+                    <span>Fokus pada materi esensial (tidak terlalu padat)</span>
                 </li>
                 <li class="flex items-start space-x-3">
                     <i class="bi bi-check text-accent mt-1"></i>
-                    <span><strong>Literasi Sains & Teknologi:</strong> Integrasi teknologi dalam pembelajaran modern</span>
+                    <span>Mendorong pembelajaran berbasis proyek (Projek Penguatan Profil Pelajar Pancasila / P5)</span>
                 </li>
                 <li class="flex items-start space-x-3">
                     <i class="bi bi-check text-accent mt-1"></i>
-                    <span><strong>Pengembangan Karakter:</strong> Pembentukan nilai-nilai positif dan moral</span>
+                    <span>Menekankan pengembangan karakter dan soft skills</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <i class="bi bi-check text-accent mt-1"></i>
+                    <span>Memberikan kebebasan bagi guru dalam merancang pembelajaran</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <i class="bi bi-check text-accent mt-1"></i>
+                    <span>Mendukung pembelajaran diferensiasi sesuai kemampuan siswa</span>
                 </li>
             </ul>
         </div>
 
-        <!-- Quick Stats -->
-        <div class="bg-gradient-to-br from-primary to-secondary text-white rounded-lg p-8">
-            <h3 class="font-bold text-lg mb-4">Ringkas Kurikulum</h3>
-            <div class="space-y-4">
-                <div>
-                    <p class="text-sm text-gray-200">Framework</p>
-                    <p class="font-bold text-xl">Kurikulum Merdeka</p>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-200">Total Jam Belajar</p>
-                    <p class="font-bold text-xl">36 Jam/Minggu</p>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-200">Mata Pelajaran Inti</p>
-                    <p class="font-bold text-xl">8 Subjek</p>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-200">Ekstrakurikuler</p>
-                    <p class="font-bold text-xl">12+ Program</p>
-                </div>
-            </div>
+        <!-- Curriculum Summary Card -->
+        <div class="card-blue-gradient rounded-lg p-6 self-start">
+            <h3 class="font-bold text-lg">Dokumen struktur kurikulum resmi</h3>
+            <ul class="mt-4 space-y-3 text-sm text-gray-100 leading-relaxed">
+                <li class="flex items-start space-x-3">
+                    <i class="bi bi-file-earmark-text text-accent mt-0.5"></i>
+                    <span>Panduan Pembelajaran dan Asesmen Kurikulum Merdeka dari Kemendikbudristek</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <i class="bi bi-file-earmark-text text-accent mt-0.5"></i>
+                    <span>Keputusan Kepala BSKAP Kemendikbudristek No. 046/H/KR/2022 (tentang Capaian Pembelajaran)</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <i class="bi bi-file-earmark-text text-accent mt-0.5"></i>
+                    <span>Struktur kurikulum pada platform Merdeka Mengajar (PMM) atau situs resmi Kemendikbud</span>
+                </li>
+            </ul>
         </div>
     </div>
 

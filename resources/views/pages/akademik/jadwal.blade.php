@@ -8,7 +8,7 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-12" x-data="{ selectedClass: '1' }">
+<section class="max-w-6xl mx-auto px-4 page-surface py-12" x-data="{ selectedClass: '1' }">
 
     <!-- Class Selector -->
     <div class="mb-8">
@@ -30,12 +30,11 @@
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 translate-y-2"
          x-transition:enter-end="opacity-100 translate-y-0">
-
         <!-- Info Bar -->
         <div class="bg-primary/5 border border-primary/20 rounded-xl px-5 py-3 mb-4 flex items-center gap-3">
             <i class="bi bi-easel text-accent"></i>
             <span class="font-semibold text-primary">Kelas {{ $cls }}</span>
-            <span class="text-gray-500 text-sm">— Tahun Pelajaran 2025/2026 | Semester Genap</span>
+            <span class="text-gray-500 text-sm">— Tahun Pelajaran {{ $academicYears[$cls] ?? '-' }}</span>
         </div>
 
         <!-- Table -->
@@ -52,7 +51,7 @@
                 <tbody>
                     @foreach($timeSlots as $time)
                         @php
-                            $isBreak = in_array($time, $istirahat);
+                            $isBreak = in_array($loop->index, $breakIndexes, true);
                         @endphp
                         <tr class="{{ $isBreak ? 'bg-gray-50' : 'hover:bg-blue-50/30' }} transition-colors border-b border-gray-100">
                             <!-- Kolom Waktu -->
@@ -67,8 +66,9 @@
                             <!-- Kolom per Hari -->
                             @foreach($days as $day)
                                 @php
-                                    $subject = $slots[$time][$day] ?? '-';
-                                    $colorClass = $subjectColors[$subject] ?? 'bg-white text-gray-400 border-gray-100';
+                                    $subject = $slots[$time][$day] ?? ($slots[str_replace('.', '_', $time)][$day] ?? '-');
+                                    $displaySubject = in_array(strtoupper($subject), ['IPA', 'IPS'], true) ? 'IPAS' : $subject;
+                                    $colorClass = $subjectColors[$displaySubject] ?? 'bg-white text-gray-400 border-gray-100';
                                 @endphp
                                 <td class="px-2 py-2 text-center">
                                     @if($isBreak)
@@ -77,7 +77,7 @@
                                         <span class="text-gray-300">—</span>
                                     @else
                                         <span class="inline-block w-full px-2 py-1.5 rounded-lg border text-xs font-semibold {{ $colorClass }}">
-                                            {{ $subject }}
+                                            {{ $displaySubject }}
                                         </span>
                                     @endif
                                 </td>

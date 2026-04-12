@@ -4,6 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="theme-color" content="#2D68C4">
+        <meta name="msapplication-navbutton-color" content="#2D68C4">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
         <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logo_sd.png') }}">
         <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/logo_sd.png') }}">
         <link rel="apple-touch-icon" href="{{ asset('images/logo_sd.png') }}">

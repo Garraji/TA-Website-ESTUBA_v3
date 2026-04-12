@@ -1,12 +1,16 @@
 <!-- Fasilitas Sekolah -->
 <section class="bg-background py-16" data-section="fasilitas">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-primary text-center mb-4">Fasilitas Sekolah</h2>
-        <p class="text-center text-gray-600 mb-12">Sarana pendukung belajar yang lengkap untuk menciptakan pengalaman pendidikan terbaik</p>
+        <div class="text-center mb-8">
+            <p class="section-kicker mx-auto">Fasilitas</p>
+            <h2 class="section-display text-center mt-3 mb-3">Fasilitas Sekolah</h2>
+            <p class="section-description text-center mb-12">Sarana pendukung belajar yang lengkap untuk menciptakan pengalaman pendidikan terbaik</p>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($facilities as $index => $facility)
-                <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300 border border-transparent hover:border-primary/20 group card-interactive"
+                <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300 border border-slate-100 hover:border-primary/20 group card-interactive"
+                         data-reveal
                          data-anim="fade-up"
                          data-delay="{{ $index * 100 }}">
                     <div class="relative aspect-[16/10] overflow-hidden">
@@ -22,7 +26,7 @@
 
                     <div class="p-6">
                         <h3 class="font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors duration-200">{{ $facility->name }}</h3>
-                        <p class="text-sm text-gray-600 leading-relaxed mb-4">{{ $facility->description }}</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">{{ $facility->description }}</p>
                         <p class="inline-flex items-center gap-2 text-xs font-semibold text-secondary bg-secondary/10 px-3 py-1 rounded-full {{ empty($facility->capacity) ? 'hidden' : '' }}">
                             <i class="bi bi-people-fill text-accent"></i>
                             {{ $facility->capacity }}

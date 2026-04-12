@@ -1,14 +1,23 @@
 <x-layouts.app-layout>
 
 <!-- Hero Section - Carousel -->
-<section class="relative w-full h-[34svh] min-h-[220px] sm:min-h-[280px] md:h-screen overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()">
+<section class="relative w-full h-[46svh] min-h-[320px] sm:min-h-[380px] md:h-[88svh] overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()" @touchstart.passive="onTouchStart($event)" @touchend.passive="onTouchEnd($event)">
+    @php
+        $heroFallbackImage = $heroSlides->first()?->image_url;
+    @endphp
     @foreach($heroSlides as $index => $slide)
+        @php
+            $heroImage = $slide->image_url ?: $heroFallbackImage;
+        @endphp
         <div class="absolute inset-0 w-full h-full bg-gray-300 transition-opacity duration-1000 ease-in-out"
              :class="currentSlide === {{ $index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'"
              :key="'slide-' + {{ $index }}">
-              <img src="{{ $slide->image_url }}"
+              <img src="{{ $heroImage }}"
                   alt="{{ $slide->title }}"
-                  class="w-full h-full object-cover object-[center_35%] md:object-center"
+                  class="w-full h-full object-cover object-[center_35%] md:object-center scale-105"
+                  @if($heroFallbackImage)
+                  onerror="this.onerror=null;this.src='{{ $heroFallbackImage }}';"
+                  @endif
                   decoding="async"
                   @if($index === 0)
                   loading="eager"
@@ -17,11 +26,11 @@
                   loading="lazy"
                   @endif>
 
-              <div class="absolute inset-0 bg-black/40"></div>
+                            <div class="absolute inset-0 bg-gradient-to-b from-[#0d2f67]/55 via-[#17458d]/40 to-[#0d2f67]/68"></div>
             <div class="absolute inset-0 z-20 flex items-center justify-center px-2">
-                <div class="text-center text-white max-w-3xl mx-auto px-4">
-                    <h1 class="text-xl sm:text-2xl md:text-6xl font-bold mb-2 sm:mb-3 md:mb-4 drop-shadow-lg">{{ $slide->title }}</h1>
-                    <p class="text-xs sm:text-sm md:text-2xl mb-3 sm:mb-5 md:mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
+                                <div class="text-center text-white max-w-4xl mx-auto px-5 md:px-8">
+                                        <h1 class="text-2xl sm:text-3xl md:text-6xl font-extrabold mb-2 sm:mb-3 md:mb-4 leading-tight drop-shadow-lg">{{ $slide->title }}</h1>
+                                        <p class="text-sm sm:text-base md:text-2xl text-blue-50 mb-3 sm:mb-5 md:mb-8 drop-shadow-lg">{{ $slide->subtitle }}</p>
                     @if($announcement->is_active)
                     <a href="{{ $announcement->link }}"
                        class="inline-flex items-center gap-2 sm:gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-3 sm:px-5 py-2 sm:py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-[92vw] sm:max-w-sm">
@@ -63,35 +72,47 @@
 </section>
 
 <!-- Counter Statistics -->
-<section class="bg-primary py-7 md:py-10" id="counter-section">
-    <div class="max-w-5xl mx-auto px-4">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+<section class="relative overflow-hidden -mt-8 md:-mt-16 py-7 md:py-14 z-30" id="counter-section">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary via-[#2f74d8] to-secondary"></div>
+    <div class="absolute -left-20 top-0 h-44 w-44 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="absolute right-0 top-10 h-52 w-52 rounded-full bg-accent/20 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4">
+        <div class="text-center text-white mb-5 md:mb-10">
+            <p class="section-kicker !text-white !bg-white/15 !border-white/30 !px-3 !py-1 !text-[10px] md:!text-xs">Potret Singkat Sekolah</p>
+            <h2 class="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight text-white">Statistik SDN 1 Banjaran</h2>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-6">
             @foreach($stats as $index => $stat)
-                <div class="text-center text-white group"
+                <div class="group rounded-xl md:rounded-2xl border border-white/25 bg-white/10 p-3 md:p-5 text-white shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)] backdrop-blur-sm hover:-translate-y-1 hover:bg-white/15 transition-all duration-300"
                      data-counter="true"
                      data-target="{{ $stat->number }}"
                      data-label="{{ $stat->label }}"
                      data-index="{{ $index }}">
-                    <!-- Icon -->
-                    <div class="w-9 h-9 md:w-11 md:h-11 mx-auto mb-2 md:mb-3 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
-                        @if($index === 0)
-                            <i class="bi bi-person-lines-fill text-sm md:text-base text-accent"></i>
-                        @elseif($index === 1)
-                            <i class="bi bi-person-video3 text-sm md:text-base text-accent"></i>
-                        @elseif($index === 2)
-                            <i class="bi bi-trophy text-sm md:text-base text-accent"></i>
-                        @else
-                            <i class="bi bi-building text-sm md:text-base text-accent"></i>
-                        @endif
+                    <div class="flex items-center justify-between gap-2 mb-2 md:mb-4">
+                        <span class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/15 border border-white/20 group-hover:bg-white/20 transition-all duration-300">
+                            @if($index === 0)
+                                <i class="bi bi-person-lines-fill text-sm md:text-base text-accent"></i>
+                            @elseif($index === 1)
+                                <i class="bi bi-person-video3 text-sm md:text-base text-accent"></i>
+                            @elseif($index === 2)
+                                <i class="bi bi-trophy text-sm md:text-base text-accent"></i>
+                            @else
+                                <i class="bi bi-building text-sm md:text-base text-accent"></i>
+                            @endif
+                        </span>
                     </div>
-                    <!-- Number -->
-                    <div class="text-2xl md:text-3xl font-bold mb-1 tabular-nums">
+
+                    <div class="text-[1.6rem] md:text-4xl font-extrabold leading-none tabular-nums">
                         <span class="counter-value">0</span>@if(strpos($stat->label, 'Tahun') === false && stripos($stat->label, 'Siswa') === false && stripos($stat->label, 'Pendidik') === false)<span class="text-yellow-300">+</span>@endif
                     </div>
-                    <!-- Divider -->
-                    <div class="w-7 md:w-8 h-0.5 bg-yellow-300 mx-auto my-1.5 md:my-2 rounded-full counter-bar" style="transform: scaleX(0); transform-origin: left;"></div>
-                    <!-- Label -->
-                    <p class="text-xs md:text-sm font-semibold text-blue-100">{{ $stat->label }}</p>
+
+                    <div class="w-10 md:w-14 h-1 bg-white/30 my-2 md:my-3 rounded-full overflow-hidden">
+                        <div class="counter-bar h-full w-full bg-accent rounded-full" style="transform: scaleX(0); transform-origin: left;"></div>
+                    </div>
+
+                    <p class="text-[11px] md:text-sm font-semibold text-blue-50 leading-tight">{{ $stat->label }}</p>
                 </div>
             @endforeach
         </div>
@@ -99,7 +120,7 @@
 </section>
 
 <!-- Sambutan Kepala Sekolah -->
-<section class="max-w-6xl mx-auto px-4 py-16" data-section="sambutan">
+<section class="max-w-6xl mx-auto px-4 page-surface py-20" data-section="sambutan">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
         <!-- Kolom Foto -->
@@ -169,9 +190,12 @@
 </section>
 
 <!-- Tentang Singkat -->
-<section class="bg-background py-16" data-section="tentang">
+<section class="bg-background py-20" data-section="tentang">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Mengapa Memilih SDN 1 Banjaran?</h2>
+        <div class="text-center mb-8">
+            <p class="section-kicker mx-auto">Profil Sekolah</p>
+            <h2 class="section-display text-center mt-3 mb-3">Mengapa Memilih SDN 1 Banjaran?</h2>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
             <div class="bg-white p-6 rounded-lg text-center shadow-md hover:shadow-lg transition-all duration-300 card-interactive" data-anim="fade-up" data-delay="0">
                 <div class="mb-3"><i class="bi bi-book-half text-3xl text-accent"></i></div>
@@ -197,11 +221,14 @@
     </div>
 </section>
 <!-- Prestasi Unggulan -->
-<section class="bg-background py-16" data-section="prestasi">
+<section class="bg-background py-20" data-section="prestasi">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Prestasi Unggulan</h2>
-        <p class="text-center text-gray-600 mb-12">Pencapaian gemilang yang membanggakan sepanjang tahun</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center mb-8">
+            <p class="section-kicker mx-auto">Prestasi</p>
+            <h2 class="section-display text-center mt-3 mb-3">Prestasi Unggulan</h2>
+            <p class="section-description text-center mb-12">Pencapaian gemilang yang membanggakan sepanjang tahun</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($achievements as $index => $achievement)
                 <div class="transition-all duration-500 hover:-translate-y-2" data-anim="fade-up" data-delay="{{ $index * 130 }}">
                     @include('components.achievement-card', [
@@ -219,11 +246,14 @@
 </section>
 
 <!-- Berita Terbaru -->
-<section class="max-w-6xl mx-auto px-4 py-16" data-section="berita">
-    <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Berita Terbaru</h2>
-    <p class="text-center text-gray-600 mb-12">Update terkini dan informasi seputar kegiatan SDN 1 Banjaran</p>
+<section class="max-w-6xl mx-auto px-4 page-surface py-20" data-section="berita">
+    <div class="text-center mb-8">
+        <p class="section-kicker mx-auto">Informasi</p>
+        <h2 class="section-display text-center mt-3 mb-3">Berita Terbaru</h2>
+        <p class="section-description text-center mb-12">Update terkini dan informasi seputar kegiatan SDN 1 Banjaran</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @foreach($news->take(6) as $index => $item)
+        @foreach($news as $index => $item)
             <div class="transition-all duration-500" data-anim="fade-up" data-delay="{{ $index * 120 }}">
                 @include('components.news-card', [
                     'title' => $item->title,
@@ -231,7 +261,7 @@
                     'excerpt' => $item->excerpt,
                     'date' => $item->formatted_date,
                     'image' => $item->image_url,
-                    'link' => route('kegiatan.berita')
+                    'link' => route('kegiatan.berita.detail', $item->slug)
                 ])
             </div>
         @endforeach
@@ -244,12 +274,15 @@
 </section>
 
 <!-- Galeri Preview -->
-<section class="bg-background py-16" data-section="galeri">
+<section class="bg-background py-20" data-section="galeri">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Galeri Kegiatan</h2>
-        <p class="text-center text-gray-600 mb-12">Momen-momen berharga dari berbagai kegiatan sekolah</p>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            @foreach($galleries->take(8) as $index => $gallery)
+        <div class="text-center mb-8">
+            <p class="section-kicker mx-auto">Dokumentasi</p>
+            <h2 class="section-display text-center mt-3 mb-3">Galeri Kegiatan</h2>
+            <p class="section-description text-center mb-12">Momen-momen berharga dari berbagai kegiatan sekolah</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach($galleries as $index => $gallery)
                 <div class="transition-all duration-300" data-anim="scale-up" data-delay="{{ $index * 90 }}">
                     @include('components.gallery-card', [
                         'title' => $gallery->title,
@@ -270,9 +303,12 @@
 @include('components.facilities-section')
 
 <!-- Ekstrakurikuler -->
-<section class="max-w-6xl mx-auto px-4 py-16" data-section="ekskul">
-    <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-4 ">Program Ekstrakurikuler</h2>
-    <p class="text-center text-gray-600 mb-12">Berbagai pilihan kegiatan untuk mengembangkan bakat dan minat siswa</p>
+<section class="max-w-6xl mx-auto px-4 page-surface py-20" data-section="ekskul">
+    <div class="text-center mb-8">
+        <p class="section-kicker mx-auto">Kegiatan Siswa</p>
+        <h2 class="section-display text-center mt-3 mb-3">Program Ekstrakurikuler</h2>
+        <p class="section-description text-center mb-12">Berbagai pilihan kegiatan untuk mengembangkan bakat dan minat siswa</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($extracurriculars as $index => $ekskul)
             <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-2xl transition-all duration-300 group cursor-pointer card-interactive" data-anim="fade-up" data-delay="{{ $index * 110 }}">
@@ -290,9 +326,12 @@
 </section>
 
 <!-- Location & Maps -->
-<section class="bg-background pt-16 pb-8" data-section="lokasi">
+<section class="bg-background pt-20 pb-10" data-section="lokasi">
     <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-12">Lokasi Kami</h2>
+        <div class="text-center mb-8">
+            <p class="section-kicker mx-auto">Akses Sekolah</p>
+            <h2 class="section-display text-center mt-3 mb-3">Lokasi Kami</h2>
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div class="lg:col-span-2" data-anim="slide-right">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d989.181!2d110.7821434!3d-6.5286726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7123bdc190d7cb%3A0xf6d250b62565582c!2sSD%20Negeri%201%20BANJARAN!5e0!3m2!1sid!2sid!4v1741600000000!5m2!1sid!2sid"
@@ -502,6 +541,9 @@
             currentSlide: 0,
             slides: {{ $heroSlides->count() }},
             autoPlayInterval: null,
+            touchStartX: 0,
+            touchEndX: 0,
+            visibilityHandler: null,
 
             init() {
                 // Set initial slide
@@ -509,6 +551,16 @@
 
                 // Start auto-play
                 this.startAutoPlay();
+
+                this.visibilityHandler = () => {
+                    if (document.hidden) {
+                        clearInterval(this.autoPlayInterval);
+                    } else {
+                        this.startAutoPlay();
+                    }
+                };
+
+                document.addEventListener('visibilitychange', this.visibilityHandler);
             },
 
             next() {
@@ -527,6 +579,7 @@
             },
 
             startAutoPlay() {
+                clearInterval(this.autoPlayInterval);
                 this.autoPlayInterval = setInterval(() => {
                     this.currentSlide = (this.currentSlide + 1) % this.slides;
                 }, 5000);
@@ -535,6 +588,23 @@
             resetAutoPlay() {
                 clearInterval(this.autoPlayInterval);
                 this.startAutoPlay();
+            },
+
+            onTouchStart(event) {
+                this.touchStartX = event.changedTouches[0].screenX;
+            },
+
+            onTouchEnd(event) {
+                this.touchEndX = event.changedTouches[0].screenX;
+                const swipeDistance = this.touchStartX - this.touchEndX;
+
+                if (Math.abs(swipeDistance) < 40) return;
+
+                if (swipeDistance > 0) {
+                    this.next();
+                } else {
+                    this.prev();
+                }
             }
         }
     }
@@ -545,7 +615,7 @@
         const valueEl = el.querySelector('.counter-value');
         const barEl = el.querySelector('.counter-bar');
         const index = parseInt(el.dataset.index);
-        const duration = 2500;
+        const duration = 3800;
         const delay = index * 200;
 
         // Reset dulu sebelum animasi
@@ -562,14 +632,14 @@
                 barEl.style.transform = 'scaleX(1)';
             }
 
-            // Easing easeOutExpo - sangat smooth
-            const easeOutExpo = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            // Easing lebih lembut agar kenaikan angka tidak terlalu cepat di awal.
+            const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
             const startTime = performance.now();
 
             const update = (currentTime) => {
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                const easedProgress = easeOutExpo(progress);
+                const easedProgress = easeOutCubic(progress);
                 const current = Math.round(easedProgress * target);
                 valueEl.textContent = current.toLocaleString('id-ID');
 

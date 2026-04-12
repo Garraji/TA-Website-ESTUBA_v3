@@ -70,12 +70,16 @@ class SiteSettingController extends Controller
             'school_accreditation' => 'nullable|string|max:10',
             'school_established'   => 'nullable|string|max:10',
             'school_working_hours' => 'nullable|string|max:100',
+            'social_facebook'      => 'nullable|url|max:500',
+            'social_instagram'     => 'nullable|url|max:500',
+            'social_youtube'       => 'nullable|url|max:500',
         ]);
 
         $keys = [
             'school_name', 'school_npsn', 'school_address', 'school_phone',
             'school_email', 'school_fax', 'school_accreditation',
             'school_established', 'school_working_hours',
+            'social_facebook', 'social_instagram', 'social_youtube',
         ];
 
         foreach ($keys as $key) {

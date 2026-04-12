@@ -3,6 +3,7 @@ import './bootstrap';
 import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
+document.documentElement.classList.add('js-ready');
 
 // ====================================
 // Global Application State
@@ -16,11 +17,19 @@ window.appState = () => {
         searchOpen: false,
 
         init() {
-            const hideLoader = () => { this.loading = false; };
+            const loaderStart = performance.now();
+            const minLoaderDuration = 700;
+            const hideLoader = () => {
+                const elapsed = performance.now() - loaderStart;
+                const waitTime = Math.max(0, minLoaderDuration - elapsed);
+                window.setTimeout(() => {
+                    this.loading = false;
+                }, waitTime);
+            };
             if (document.readyState === 'complete') {
-                setTimeout(hideLoader, 120);
+                hideLoader();
             } else {
-                window.addEventListener('load', () => setTimeout(hideLoader, 120));
+                window.addEventListener('load', hideLoader, { once: true });
             }
             this.onScroll();
             this.initNavLoading();
@@ -59,7 +68,7 @@ window.appState = () => {
 
                 setTimeout(() => {
                     window.location.href = href;
-                }, 120);
+                }, 380);
             });
 
             window.addEventListener('pageshow', function(e) {
@@ -125,7 +134,7 @@ window.carousel = () => {
 window.counterUp = (element, target, duration = 2000) => {
     let current = 0;
     const increment = target / (duration / 16);
-    
+
     const timer = setInterval(() => {
         current += increment;
         if (current >= target) {
@@ -192,7 +201,7 @@ window.formValidator = () => {
             this.loading = true;
             // Simulated submission
             await new Promise(resolve => setTimeout(resolve, 1500));
-            
+
             this.success = true;
             this.resetForm();
             this.loading = false;
@@ -282,13 +291,55 @@ window.initScrollAnimations = () => {
 };
 
 // ====================================
+// Generic reveal animation for UI blocks
+// ====================================
+window.initModernReveals = () => {
+    const revealEls = document.querySelectorAll('[data-reveal]:not([data-reveal-init])');
+    if (!revealEls.length) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+        revealEls.forEach((el) => {
+            el.classList.add('is-visible');
+            el.setAttribute('data-reveal-init', 'true');
+        });
+        return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const delay = Number(entry.target.dataset.revealDelay || 0);
+            window.setTimeout(() => {
+                entry.target.classList.add('is-visible');
+            }, delay);
+
+            observer.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach((el) => {
+        el.setAttribute('data-reveal-init', 'true');
+        revealObserver.observe(el);
+    });
+};
+
+// ====================================
 // Initialize Alpine
 // ====================================
 Alpine.start();
 
 // Initialize scroll animations after DOM ready
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', window.initScrollAnimations);
+    document.addEventListener('DOMContentLoaded', () => {
+        window.initScrollAnimations();
+        window.initModernReveals();
+    });
 } else {
     window.initScrollAnimations();
+    window.initModernReveals();
 }

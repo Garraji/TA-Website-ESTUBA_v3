@@ -37,7 +37,21 @@ class SeoService
 
     private static function defaultOgImage(): string
     {
-        return self::globals()['seo_default_og_image'] ?? '';
+        return self::toAbsoluteUrl(self::globals()['seo_default_og_image'] ?? '');
+    }
+
+    private static function toAbsoluteUrl(?string $value): string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+
+        if (str_starts_with($value, 'http://') || str_starts_with($value, 'https://')) {
+            return $value;
+        }
+
+        return url($value);
     }
 
     /**
@@ -57,8 +71,8 @@ class SeoService
         $page    = json_decode($raw, true) ?? [];
 
         $title       = !empty($page['title'])       ? $page['title']       : self::siteName();
-        $description = !empty($page['description']) ? $page['description'] : self::defaultDescription();
-        $ogImage     = !empty($page['og_image'])     ? $page['og_image']    : self::defaultOgImage();
+        $description = !empty($page['description']) ? Str::limit(trim($page['description']), 160) : self::defaultDescription();
+        $ogImage     = !empty($page['og_image']) ? self::toAbsoluteUrl($page['og_image']) : self::defaultOgImage();
 
         return [
             'title'       => $title,
@@ -82,6 +96,8 @@ class SeoService
             ? $article->excerpt
             : Str::limit(strip_tags($article->content ?? ''), 160);
 
+        $description = Str::limit(trim($description), 160);
+
         if (empty($description)) {
             $description = self::defaultDescription();
         }
@@ -89,6 +105,34 @@ class SeoService
         $ogImage = $article->image
             ? (str_starts_with($article->image, 'http') ? $article->image : asset('storage/' . $article->image))
             : self::defaultOgImage();
+
+        $publishedAt = $article->published_at ?? $article->updated_at;
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $title,
+            'description' => $description,
+            'mainEntityOfPage' => $canonicalUrl,
+            'url' => $canonicalUrl,
+            'datePublished' => optional($publishedAt)?->toAtomString(),
+            'dateModified' => optional($article->updated_at)?->toAtomString(),
+            'author' => [
+                '@type' => 'Person',
+                'name' => $article->author ?: self::siteName(),
+            ],
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => self::siteName(),
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => asset('images/logo_sd.png'),
+                ],
+            ],
+        ];
+
+        if (!empty($ogImage)) {
+            $schema['image'] = [$ogImage];
+        }
 
         return [
             'title'       => $title,
@@ -98,6 +142,7 @@ class SeoService
             'og_type'     => 'article',
             'canonical'   => $canonicalUrl,
             'site_name'   => self::siteName(),
+            'schema'      => $schema,
         ];
     }
 
@@ -116,6 +161,18 @@ class SeoService
             ? (str_starts_with($gallery->cover_image, 'http') ? $gallery->cover_image : asset('storage/' . $gallery->cover_image))
             : self::defaultOgImage();
 
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $title,
+            'description' => $description,
+            'url' => $canonicalUrl,
+        ];
+
+        if (!empty($ogImage)) {
+            $schema['image'] = [$ogImage];
+        }
+
         return [
             'title'       => $title,
             'full_title'  => self::fullTitle($title),
@@ -124,6 +181,7 @@ class SeoService
             'og_type'     => 'website',
             'canonical'   => $canonicalUrl,
             'site_name'   => self::siteName(),
+            'schema'      => $schema,
         ];
     }
 }

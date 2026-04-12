@@ -20,9 +20,9 @@ class HomeController extends Controller
         $heroSlides   = HeroSlide::active()->get();
         $announcement = Announcement::getActive();
         $stats        = Stat::ordered()->get();
-        $achievements = Achievement::orderByDesc('year')->orderByDesc('month')->take(4)->get();
-        $news         = Article::published()->orderByDesc('published_at')->take(6)->get();
-        $galleries    = Gallery::published()->orderByDesc('date')->take(8)->get();
+        $achievements = Achievement::orderByDesc('year')->orderByDesc('month')->take(3)->get();
+        $news         = Article::published()->orderByDesc('published_at')->take(3)->get();
+        $galleries    = Gallery::published()->orderByDesc('date')->take(4)->get();
         $extracurriculars = Extracurricular::active()->take(6)->get();
         $facilities   = Facility::active()->take(6)->get();
         $principal    = SiteSetting::group('principal');

@@ -8,7 +8,7 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-16"
+<section class="max-w-6xl mx-auto px-4 page-surface py-16"
     x-data="{
         modalOpen: false,
         active: null,

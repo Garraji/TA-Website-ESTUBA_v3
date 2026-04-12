@@ -17,7 +17,7 @@ class ScheduleController extends Controller
         '11.35 – 12.10',
     ];
 
-    private array $istirahat = ['09.20 – 09.35', '10.45 – 11.00'];
+    private array $breakIndexes = [4, 7];
 
     public function index()
     {
@@ -27,36 +27,82 @@ class ScheduleController extends Controller
 
     public function edit(int $classGrade)
     {
-        $schedule = Schedule::firstOrNew(
-            ['class_grade' => $classGrade, 'academic_year' => '2024/2025'],
-            ['data' => []]
-        );
+        $schedule = Schedule::where('class_grade', $classGrade)
+            ->orderByDesc('updated_at')
+            ->orderByDesc('id')
+            ->first();
+
+        if (! $schedule) {
+            $schedule = new Schedule([
+                'class_grade'   => $classGrade,
+                'academic_year' => '2024/2025',
+                'data'          => [],
+            ]);
+        }
 
         $days      = $this->days;
-        $timeSlots = $this->timeSlots;
-        $istirahat = $this->istirahat;
+        $timeSlots = !empty($schedule->data) ? array_keys($schedule->data) : $this->timeSlots;
+        $breakIndexes = $this->breakIndexes;
 
-        return view('admin.schedules.edit', compact('schedule', 'classGrade', 'days', 'timeSlots', 'istirahat'));
+        return view('admin.schedules.edit', compact('schedule', 'classGrade', 'days', 'timeSlots', 'breakIndexes'));
     }
 
     public function update(Request $request, int $classGrade)
     {
         $request->validate([
             'academic_year' => 'required|string|max:20',
+            'original_academic_year' => 'nullable|string|max:20',
+            'times' => 'required|array|min:1',
+            'times.*' => 'required|string|max:30',
+            'original_times' => 'required|array|min:1',
+            'original_times.*' => 'required|string|max:30',
         ]);
 
+        $slotsInput = $request->input('slots', []);
+        $originalTimes = array_values($request->input('original_times', []));
+        $editedTimes = array_values($request->input('times', []));
+
         $data = [];
-        foreach ($this->timeSlots as $time) {
-            $data[$time] = [];
+        foreach ($originalTimes as $index => $originalTime) {
+            $editedTime = trim((string) ($editedTimes[$index] ?? $originalTime));
+            $timeKey = $editedTime !== '' ? $editedTime : $originalTime;
+
+            $data[$timeKey] = [];
             foreach ($this->days as $day) {
-                $data[$time][$day] = $request->input("slots.{$time}.{$day}", '-');
+                // PHP request parsing may normalize dots in array keys to underscores.
+                $normalizedTime = str_replace('.', '_', $originalTime);
+                $value = $slotsInput[$originalTime][$day]
+                    ?? $slotsInput[$normalizedTime][$day]
+                    ?? '-';
+
+                $subject = is_string($value) ? trim($value) : '-';
+                if (preg_match('/^(IPA|IPS)$/i', $subject) === 1) {
+                    $subject = 'IPAS';
+                }
+
+                $data[$timeKey][$day] = $subject !== '' ? $subject : '-';
             }
         }
 
-        Schedule::updateOrCreate(
-            ['class_grade' => $classGrade, 'academic_year' => $request->academic_year],
-            ['data' => $data]
-        );
+        $originalAcademicYear = $request->input('original_academic_year');
+
+        $schedule = null;
+        if ($originalAcademicYear) {
+            $schedule = Schedule::where('class_grade', $classGrade)
+                ->where('academic_year', $originalAcademicYear)
+                ->first();
+        }
+
+        if (! $schedule) {
+            $schedule = Schedule::firstOrNew([
+                'class_grade' => $classGrade,
+                'academic_year' => $request->academic_year,
+            ]);
+        }
+
+        $schedule->academic_year = $request->academic_year;
+        $schedule->data = $data;
+        $schedule->save();
 
         return redirect()->route('admin.schedules.index')->with('success', "Jadwal kelas {$classGrade} berhasil disimpan.");
     }

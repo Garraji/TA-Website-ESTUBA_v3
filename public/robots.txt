@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://sdn1banjaran.id/sitemap.xml
+Sitemap: /sitemap.xml

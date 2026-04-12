@@ -52,7 +52,7 @@ if (empty($spmbContacts)) {
 </section>
 
 <!-- Penjelasan SPMB -->
-<section class="max-w-6xl mx-auto px-4 py-14">
+<section class="max-w-6xl mx-auto px-4 page-surface py-14">
     <div class="bg-white border border-gray-200 rounded-2xl p-8 lg:p-10">
         <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase">Tentang SPMB / PPDB</span>
         <h2 class="text-3xl font-bold text-gray-800 mb-4 leading-snug">{{ $spmbAboutTitle }}</h2>
@@ -102,7 +102,7 @@ if (empty($spmbContacts)) {
 </section>
 
 <!-- Batas Waktu, Persyaratan, dan Narahubung -->
-<section class="max-w-6xl mx-auto px-4 py-16">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <h2 class="text-3xl font-bold text-primary mb-2 text-center">Informasi Pendaftaran</h2>
     <p class="text-gray-500 text-center mb-10">{{ $spmbInfoSubtitle }}</p>
 
@@ -152,8 +152,8 @@ if (empty($spmbContacts)) {
 </section>
 
 <!-- CTA -->
-<section class="max-w-6xl mx-auto px-4 py-16">
-    <div class="bg-gradient-to-r from-primary to-blue-700 rounded-2xl p-10 text-white text-center">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
+    <div class="card-blue-gradient rounded-2xl p-10 text-white text-center">
         <i class="bi bi-backpack2 text-6xl mb-4 opacity-80 block"></i>
         <h2 class="text-3xl font-bold mb-3">Bergabunglah Bersama Kami</h2>
         <p class="text-white/80 max-w-xl mx-auto mb-8 leading-relaxed">

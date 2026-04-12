@@ -9,7 +9,7 @@
     </div>
 </section>
 
-<section class="max-w-6xl mx-auto px-4 py-12"
+<section class="max-w-6xl mx-auto px-4 page-surface py-12"
     x-data="{
         lightboxOpen: false,
         currentIndex: 0,
@@ -31,8 +31,13 @@
     @keydown.arrow-left.window="lightboxOpen && prev()">
 
     <!-- Header -->
-    <div class="mb-8">
-        <h1 class="text-4xl font-bold text-primary mb-3">{{ $gallery->title }}</h1>
+    <div class="relative mb-8 overflow-hidden rounded-xl border border-primary/25 bg-gradient-to-r from-primary/20 via-secondary/15 to-slate-50 px-4 py-4 md:px-5">
+        <div class="pointer-events-none absolute -left-5 top-0 h-full w-10 -skew-x-[20deg] bg-primary/30" aria-hidden="true"></div>
+        <p class="relative inline-flex items-center gap-2 rounded-md border border-primary/25 bg-white/75 px-2.5 py-1 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 mb-2">
+            <i class="bi bi-images text-primary/90"></i>
+            <span>Galeri Kegiatan</span>
+        </p>
+        <h1 class="relative text-2xl md:text-3xl font-bold text-slate-800">{{ $gallery->title }}</h1>
         <div class="flex items-center gap-4 flex-wrap">
             <span class="bg-accent text-primary px-4 py-1.5 rounded-full text-sm font-bold">{{ $gallery->category }}</span>
             <span class="text-gray-600 text-sm"><i class="bi bi-images mr-1"></i>{{ $gallery->photos->count() }} Foto</span>

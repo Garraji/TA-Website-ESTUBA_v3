@@ -8,7 +8,7 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-12"
+<section class="max-w-6xl mx-auto px-4 page-surface py-12"
     x-data="{
         search: '',
         articles: {{ json_encode($articlesArray) }},

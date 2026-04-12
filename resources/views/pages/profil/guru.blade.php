@@ -8,7 +8,7 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-16">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div x-data="{
         teachers: {{ json_encode($teachers->map(fn($t) => ['name' => $t->name, 'subject' => $t->subject, 'education' => $t->education, 'photo' => $t->photo_url])->values()) }}
     }">
@@ -50,7 +50,7 @@
 </section>
 
 <!-- Teacher Quality Highlights -->
-<section class="max-w-6xl mx-auto px-4 py-16">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <h2 class="text-3xl font-bold text-primary text-center mb-12">Komitmen Kami Terhadap Kualitas Pendidik</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <div class="bg-white rounded-lg shadow-md p-6">

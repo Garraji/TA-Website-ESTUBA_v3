@@ -8,7 +8,7 @@
 />
 
 <!-- Main Content -->
-<section class="max-w-6xl mx-auto px-4 py-16">
+<section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Main Content -->
         <div class="lg:col-span-2">
@@ -16,13 +16,10 @@
             <div class="mb-10">
                 <h2 class="text-3xl font-bold text-primary mb-4">Sejarah Singkat</h2>
                 <p class="text-gray-700 mb-4 leading-relaxed">
-                    SDN 1 Banjaran berdiri pada tahun 1985 dengan visi untuk memberikan pendidikan berkualitas bagi anak-anak di wilayah Banjaran, Bandung. Dimulai dari sebuah bangunan sederhana dengan fasilitas terbatas, kini SDN 1 Banjaran telah berkembang menjadi sekolah dasar modern dengan fasilitas lengkap dan prestasi yang gemilang.
+                    SD Negeri 1 Banjaran adalah institusi pendidikan dasar negeri yang berlokasi strategis di wilayah Kecamatan Bangsri, Kabupaten Jepara. Berdiri sejak 1 April 1985 berdasarkan SK Pendirian No. 421.2/0020/VI/95, sekolah ini terus berkomitmen meningkatkan mutu pendidikan di Desa Banjaran dan sekitarnya.
                 </p>
                 <p class="text-gray-700 mb-4 leading-relaxed">
-                    Selama kurang lebih 40 tahun, sekolah ini terus berinovasi dalam meningkatkan kualitas pendidikan. Kami telah menghasilkan ribuan alumni yang tersebar di berbagai bidang, dari akademisi, profesional, hingga tokoh masyarakat yang berkontribusi nyata bagi pembangunan bangsa.
-                </p>
-                <p class="text-gray-700 leading-relaxed">
-                    Komitmen kami adalah tetap menjadi pilihan utama orang tua dalam mendidik anak-anak mereka, dengan mempertahankan nilai-nilai moral, meningkatkan prestasi akademik, dan mengembangkan potensi lokal maupun global.
+                    Terletak tepat di jalan utama Banjaran-Srikandang, Dukuh Nglembah (RT 02/RW 08), sekolah ini memiliki aksesibilitas yang sangat mudah dijangkau oleh masyarakat. Dedikasi terhadap kualitas pendidikan dibuktikan dengan raihan Akreditasi A pada 8 Desember 2021 melalui SK Akreditasi Nomor 1347/BAN-SM/SK/2021.
                 </p>
             </div>
 
@@ -106,7 +103,7 @@
         <!-- Sidebar -->
         <div class="space-y-6">
             <!-- Quick Info Card -->
-            <div class="bg-primary text-white rounded-lg p-6">
+            <div class="card-blue-gradient rounded-lg p-6">
                 <h3 class="font-bold text-lg mb-4">Informasi Cepat</h3>
                 <ul class="space-y-3 text-sm">
                     <li class="flex items-center space-x-2">

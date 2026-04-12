@@ -17,6 +17,16 @@
         </div>
     @endif
 
+    @if(!app()->environment('production'))
+        <div class="mb-5 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800 flex items-start gap-2">
+            <i class="bi bi-exclamation-triangle-fill mt-0.5"></i>
+            <div>
+                <p class="font-semibold">Mode non-production terdeteksi</p>
+                <p class="text-xs mt-1">Meta robots otomatis diset ke <strong>noindex, nofollow</strong> agar staging tidak terindeks mesin pencari. Di production akan kembali ke <strong>index, follow</strong>.</p>
+            </div>
+        </div>
+    @endif
+
     <form action="{{ route('admin.settings.seo.update') }}" method="POST" x-data="{ openPage: null }">
         @csrf
         @method('PUT')
