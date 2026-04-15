@@ -7,7 +7,7 @@
     icon="bi bi-newspaper"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-12"
     x-data="{
         search: '',
@@ -24,27 +24,27 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
 
-        <!-- ===================== ARTIKEL ===================== -->
+        
         <div class="lg:col-span-3">
 
-            <!-- Hasil pencarian info -->
+            
             <p class="text-sm text-gray-500 mb-4" x-show="search !== ''">
                 Menampilkan <span class="font-bold text-primary" x-text="filtered.length"></span> artikel
                 <span x-show="search !== ''"> untuk "<span class="font-bold text-primary" x-text="search"></span>"</span>
             </p>
 
-            <!-- Articles List -->
+            
             <div class="space-y-6">
                 <template x-for="article in filtered" :key="article.slug">
                     <article class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 flex flex-col md:flex-row">
-                        <!-- Gambar -->
+                        
                         <div class="md:w-56 flex-shrink-0">
                             <img :src="article.image" :alt="article.title"
                                  class="w-full h-48 md:h-full object-cover"
                                  loading="lazy"
                                  decoding="async">
                         </div>
-                        <!-- Konten -->
+                        
                         <div class="p-5 flex flex-col flex-1">
                             <div class="flex items-center gap-3 mb-2">
                                 <span class="text-xs text-gray-400" x-text="article.date"></span>
@@ -65,7 +65,7 @@
                     </article>
                 </template>
 
-                <!-- Empty State -->
+                
                 <div x-show="filtered.length === 0" class="text-center py-16 bg-white rounded-2xl">
                     <div class="mb-4"><i class="bi bi-inbox text-4xl text-accent opacity-50"></i></div>
                     <p class="text-gray-500 font-semibold">Tidak ada artikel ditemukan.</p>
@@ -77,10 +77,10 @@
             </div>
         </div>
 
-        <!-- ===================== SIDEBAR ===================== -->
+        
         <div class="space-y-6">
 
-            <!-- Search -->
+            
             <div class="bg-white rounded-2xl shadow-sm p-5">
                 <h3 class="font-bold text-primary mb-3"><i class="bi bi-search mr-2 text-accent"></i>Cari Artikel</h3>
                 <div class="relative">
@@ -95,7 +95,7 @@
                 </div>
             </div>
 
-            <!-- Artikel Terbaru -->
+            
             <div class="bg-white rounded-2xl shadow-sm p-5">
                 <h3 class="font-bold text-primary mb-3"><i class="bi bi-clock mr-2 text-accent"></i>Artikel Terbaru</h3>
                 <ul class="space-y-3">

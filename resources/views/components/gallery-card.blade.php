@@ -1,4 +1,4 @@
-<!-- Gallery Card Component -->
+
 <div class="relative rounded-2xl border border-slate-100 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group cursor-pointer h-64 card-interactive" data-reveal>
     <img src="{{ $image ?? 'https://picsum.photos/400/400?random=' . rand(1, 1000) }}" alt="{{ $title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" decoding="async" width="400" height="400">
     <div class="absolute inset-0 bg-gradient-to-b from-black/0 to-black/0 group-hover:from-black/20 group-hover:to-black/60 transition-all duration-300 flex flex-col items-end justify-end p-4">

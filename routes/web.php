@@ -24,13 +24,13 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SpmbController;
 use Illuminate\Support\Facades\Route;
 
-// ================================================================
-// PUBLIC ROUTES
-// ================================================================
+
+
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Profil
+
 Route::prefix('profil')->group(function () {
     Route::get('/tentang', [ProfilController::class, 'tentang'])->name('profil.tentang');
     Route::get('/visi-misi', [ProfilController::class, 'visiMisi'])->name('profil.visi-misi');
@@ -38,14 +38,14 @@ Route::prefix('profil')->group(function () {
     Route::get('/guru', [ProfilController::class, 'guru'])->name('profil.guru');
 });
 
-// Akademik
+
 Route::prefix('akademik')->group(function () {
     Route::get('/kurikulum', [AkademikController::class, 'kurikulum'])->name('akademik.kurikulum');
     Route::get('/jadwal', [AkademikController::class, 'jadwal'])->name('akademik.jadwal');
     Route::get('/prestasi', [AkademikController::class, 'prestasi'])->name('akademik.prestasi');
 });
 
-// Kegiatan
+
 Route::prefix('kegiatan')->group(function () {
     Route::get('/berita', [KegiatanController::class, 'berita'])->name('kegiatan.berita');
     Route::get('/berita/{slug}', [KegiatanController::class, 'beritaDetail'])->name('kegiatan.berita.detail');
@@ -54,22 +54,23 @@ Route::prefix('kegiatan')->group(function () {
     Route::get('/ekstrakurikuler', [KegiatanController::class, 'ekstrakurikuler'])->name('kegiatan.ekstrakurikuler');
 });
 
-// Kontak
+
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 Route::post('/kontak', [KontakController::class, 'send'])->name('kontak.send')->middleware('throttle:5,1');
 
-// SPMB
+
 Route::get('/spmb', [SpmbController::class, 'index'])->name('spmb');
 
-// Sitemap
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
-// ================================================================
-// AUTHENTICATED USER ROUTES (Breeze)
-// ================================================================
 
-Route::get('/dashboard', function () {
-    if (auth()->user()->is_admin) {
+
+
+
+Route::get('/dashboard', function (\Illuminate\Http\Request $request) {
+    if ($request->user()?->is_admin) {
         return redirect()->route('admin.dashboard');
     }
     return view('dashboard');
@@ -81,9 +82,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// ================================================================
-// ADMIN ROUTES
-// ================================================================
+
+
+
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
 

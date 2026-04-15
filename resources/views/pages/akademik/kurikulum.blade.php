@@ -7,9 +7,9 @@
     icon="bi bi-journal-richtext"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
-    <!-- Kurikulum Overview -->
+    
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
         <div class="lg:col-span-2">
             <h2 class="text-3xl font-bold text-primary mb-4">Pendekatan Kurikulum</h2>
@@ -47,7 +47,7 @@
             </ul>
         </div>
 
-        <!-- Curriculum Summary Card -->
+        
         <div class="card-blue-gradient rounded-lg p-6 self-start">
             <h3 class="font-bold text-lg">Dokumen struktur kurikulum resmi</h3>
             <ul class="mt-4 space-y-3 text-sm text-gray-100 leading-relaxed">
@@ -67,7 +67,7 @@
         </div>
     </div>
 
-    <!-- Subject List -->
+    
     <h2 class="text-3xl font-bold text-primary mb-8">Mata Pelajaran Inti</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         @foreach($subjects as $subject)
@@ -87,7 +87,7 @@
         @endforeach
     </div>
 
-    <!-- Learning Standards -->
+    
     <div class="mt-16">
         <h2 class="text-3xl font-bold text-primary mb-8">Standar Pembelajaran</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -107,7 +107,7 @@
     </div>
 </section>
 
-<!-- How We Teach -->
+
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-3xl font-bold text-primary text-center mb-12">Bagaimana Kami Mengajar</h2>

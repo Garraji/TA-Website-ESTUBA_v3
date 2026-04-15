@@ -7,10 +7,10 @@
     icon="bi bi-envelope-paper-fill"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Contact Form -->
+        
         <div class="lg:col-span-2">
             <div class="bg-white rounded-lg shadow-lg p-8">
                 <h2 class="text-3xl font-bold text-primary mb-6 flex items-center gap-2">
@@ -130,9 +130,9 @@
             </div>
         </div>
 
-        <!-- Contact Info -->
+        
         <div class="space-y-6">
-            <!-- Address -->
+            
             <div class="card-blue-gradient rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 group-hover:text-secondary transition-colors duration-200">
                     <i class="bi bi-geo-alt-fill text-accent"></i>
@@ -145,7 +145,7 @@
                 </p>
             </div>
 
-            <!-- Phone -->
+            
             <div class="card-blue-gradient rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 group-hover:text-accent transition-colors duration-200">
                     <i class="bi bi-telephone-fill text-accent"></i>
@@ -156,7 +156,7 @@
                 </p>
             </div>
 
-            <!-- Email -->
+            
             <div class="bg-accent text-primary rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-lg mb-3 flex items-center gap-2 group-hover:text-text transition-colors duration-200">
                     <i class="bi bi-envelope-fill text-primary"></i>
@@ -167,7 +167,7 @@
                 </p>
             </div>
 
-            <!-- Hours -->
+            
             <div class="bg-background border-2 border-primary rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
                 <h3 class="font-bold text-primary text-lg mb-3 flex items-center gap-2 group-hover:text-secondary transition-colors duration-200">
                     <i class="bi bi-clock-fill text-accent"></i>

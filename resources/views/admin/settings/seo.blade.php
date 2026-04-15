@@ -17,15 +17,21 @@
         </div>
     @endif
 
-    @if(!app()->environment('production'))
-        <div class="mb-5 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800 flex items-start gap-2">
-            <i class="bi bi-exclamation-triangle-fill mt-0.5"></i>
-            <div>
-                <p class="font-semibold">Mode non-production terdeteksi</p>
-                <p class="text-xs mt-1">Meta robots otomatis diset ke <strong>noindex, nofollow</strong> agar staging tidak terindeks mesin pencari. Di production akan kembali ke <strong>index, follow</strong>.</p>
-            </div>
+    @php
+        $indexingEnabled = old('seo_allow_indexing', $globals['seo_allow_indexing'] ?? '0') == '1';
+    @endphp
+
+    <div class="mb-5 p-4 rounded-xl text-sm flex items-start gap-2 {{ $indexingEnabled ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-amber-50 border border-amber-200 text-amber-800' }}">
+        <i class="bi {{ $indexingEnabled ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill' }} mt-0.5"></i>
+        <div>
+            <p class="font-semibold">Status indexing: {{ $indexingEnabled ? 'Aktif' : 'Nonaktif' }}</p>
+            <p class="text-xs mt-1">
+                {{ $indexingEnabled
+                    ? 'Mesin pencari diizinkan mengindeks halaman publik situs.'
+                    : 'Mesin pencari tidak diizinkan mengindeks halaman publik (noindex, nofollow + robots disallow).' }}
+            </p>
         </div>
-    @endif
+    </div>
 
     <form action="{{ route('admin.settings.seo.update') }}" method="POST" x-data="{ openPage: null }">
         @csrf
@@ -81,6 +87,21 @@
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40">
                 <p class="text-xs text-gray-400 mt-1">Gambar yang muncul saat link halaman dibagikan di media sosial (jika halaman tidak punya gambar sendiri). Ukuran ideal: 1200×630 piksel.</p>
                 @error('seo_default_og_image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
+                <label class="inline-flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox"
+                           name="seo_allow_indexing"
+                           value="1"
+                           @checked($indexingEnabled)
+                           class="mt-1 rounded border-gray-300 text-primary focus:ring-primary/40">
+                    <span>
+                        <span class="block text-sm font-semibold text-gray-800">Izinkan mesin pencari mengindeks website</span>
+                        <span class="block text-xs text-gray-500 mt-1">Nonaktifkan hanya untuk staging/dev. Jika aktif, halaman publik memakai <strong>index, follow</strong>.</span>
+                    </span>
+                </label>
+                @error('seo_allow_indexing') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
             </div>
         </div>
 

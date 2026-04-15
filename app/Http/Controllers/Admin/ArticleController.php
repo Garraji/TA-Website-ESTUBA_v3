@@ -33,11 +33,11 @@ class ArticleController extends Controller
         ]);
 
         $data['slug']         = Article::generateSlug($data['title']);
-    $data['category']     = 'Berita';
+        $data['category']     = 'Berita';
         $data['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('articles', 'public');
+            $data['image'] = $this->storeCompressedImage($request->file('image'), 'articles');
         }
 
         if (!$data['excerpt'] && $data['content']) {
@@ -71,7 +71,7 @@ class ArticleController extends Controller
 
         if ($request->hasFile('image')) {
             if ($article->image) Storage::disk('public')->delete($article->image);
-            $data['image'] = $request->file('image')->store('articles', 'public');
+            $data['image'] = $this->storeCompressedImage($request->file('image'), 'articles');
         } else {
             unset($data['image']);
         }

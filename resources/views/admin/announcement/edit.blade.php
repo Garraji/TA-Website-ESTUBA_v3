@@ -16,7 +16,7 @@
             @csrf
             @method('PUT')
 
-            {{-- Status Aktif --}}
+            
             <div class="mb-4" x-data="{ on: {{ old('is_active', $announcement->is_active ?? false) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Status Pengumuman</label>
                 <input type="hidden" name="is_active" :value="on ? '1' : '0'">
@@ -33,7 +33,7 @@
                 </div>
             </div>
 
-            {{-- Teks --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Teks Pengumuman <span class="text-red-500">*</span></label>
                 <textarea name="text" rows="3" required
@@ -41,7 +41,7 @@
                 @error('text') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Link --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">URL Tautan (opsional)</label>
                 <input type="url" name="link" value="{{ old('link', $announcement->link ?? '') }}"
@@ -50,7 +50,7 @@
                 @error('link') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Label Tombol --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Label Tombol (maks. 50 karakter)</label>
                 <input type="text" name="label" value="{{ old('label', $announcement->label ?? '') }}"
@@ -59,7 +59,7 @@
                 @error('label') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Tipe --}}
+            
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Tipe</label>
                 <select name="type"

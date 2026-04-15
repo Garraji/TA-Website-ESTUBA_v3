@@ -92,7 +92,7 @@
                 @error('school_working_hours') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Sosial Media --}}
+            
             <div class="mb-6">
                 <h3 class="text-sm font-semibold text-gray-800 mb-3">Sosial Media</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

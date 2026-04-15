@@ -7,10 +7,10 @@
     icon="bi bi-person-badge-fill"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <!-- Profile Card -->
+        
         <div class="lg:col-span-1">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
                 @php
@@ -41,7 +41,7 @@
                 </div>
             </div>
 
-            <!-- Quick Info -->
+            
             <div class="card-blue-gradient rounded-lg p-6 mt-6">
                 <h3 class="font-bold text-lg mb-4">Kontak</h3>
                 <ul class="space-y-3 text-sm">
@@ -57,9 +57,9 @@
             </div>
         </div>
 
-        <!-- Biography -->
+        
         <div class="lg:col-span-2 space-y-8">
-            <!-- Profil Singkat -->
+            
             <div>
                 <h2 class="text-3xl font-bold text-primary mb-4">Profil Singkat</h2>
                 <p class="text-gray-700 leading-relaxed">
@@ -67,7 +67,7 @@
                 </p>
             </div>
 
-            <!-- Sambutan Kepala Sekolah -->
+            
             @if(!empty($principal['principal_greeting']))
             <div>
                 <h2 class="text-2xl font-bold text-primary mb-4">Sambutan Kepala Sekolah</h2>
@@ -77,7 +77,7 @@
             </div>
             @endif
 
-            <!-- Riwayat Pendidikan -->
+            
             <div>
                 <h2 class="text-2xl font-bold text-primary mb-4">Riwayat Pendidikan</h2>
                 <div class="space-y-4">
@@ -92,7 +92,7 @@
                 </div>
             </div>
 
-            <!-- Pengalaman Kerja -->
+            
             <div>
                 <h2 class="text-2xl font-bold text-primary mb-4">Pengalaman Kerja</h2>
                 <div class="space-y-4">

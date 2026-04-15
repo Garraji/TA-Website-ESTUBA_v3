@@ -7,7 +7,7 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email Address -->
+        
         <div class="mb-4">
             <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <div class="relative">
@@ -23,7 +23,7 @@
             @enderror
         </div>
 
-        <!-- Password -->
+        
         <div class="mb-5">
             <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <div class="relative">
@@ -39,7 +39,7 @@
             @enderror
         </div>
 
-        <!-- Remember Me -->
+        
         <div class="flex items-center justify-between mb-6">
             <label for="remember_me" class="inline-flex items-center gap-2 cursor-pointer">
                 <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary/40" name="remember">

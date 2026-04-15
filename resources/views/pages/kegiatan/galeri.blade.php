@@ -7,13 +7,11 @@
     icon="bi bi-images"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-12"
     x-data="{
         selectedCategory: 'Semua',
         galleries: {{ json_encode($galleriesArray) }},
-
-        // Lightbox state
         lightboxOpen: false,
         activeAlbum: null,
         currentIndex: 0,
@@ -56,7 +54,7 @@
     @keydown.arrow-right.window="lightboxOpen && nextPhoto()"
     @keydown.arrow-left.window="lightboxOpen && prevPhoto()">
 
-    <!-- Filter Kategori -->
+    
     <div class="flex flex-wrap gap-2 mb-10">
         @foreach($categories as $cat)
             <button @click="selectedCategory = '{{ $cat }}'"
@@ -67,20 +65,20 @@
         @endforeach
     </div>
 
-    <!-- Gallery Grid — animasi hover tetap dipertahankan -->
+    
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <template x-for="gallery in filteredGalleries" :key="gallery.slug">
             <div @click="openAlbum(gallery)"
                  class="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group cursor-pointer h-64">
 
-                <!-- Cover Image — scale on hover -->
+                
                 <img :src="gallery.cover"
                      :alt="gallery.title"
                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                      loading="lazy"
                      decoding="async">
 
-                <!-- Overlay muncul saat hover -->
+                
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent
                             opacity-0 group-hover:opacity-100 transition-all duration-300
                             flex flex-col justify-end p-5">
@@ -102,7 +100,7 @@
                     </div>
                 </div>
 
-                <!-- Badge jumlah foto di pojok (selalu terlihat) -->
+                
                 <div class="absolute top-3 right-3 bg-black/50 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">
                     <i class="bi bi-images mr-1"></i>
                     <span x-text="gallery.photos.length"></span>
@@ -110,7 +108,7 @@
             </div>
         </template>
 
-        <!-- Empty State -->
+        
         <template x-if="filteredGalleries.length === 0">
             <div class="col-span-3 text-center py-20">
                 <div class="mb-4"><i class="bi bi-images text-4xl text-primary opacity-30"></i></div>
@@ -119,7 +117,7 @@
         </template>
     </div>
 
-    <!-- ===================== LIGHTBOX MODAL ===================== -->
+    
     <div x-show="lightboxOpen"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
@@ -130,7 +128,7 @@
          class="fixed inset-0 z-[9999] bg-black/95 flex flex-col"
          @click.self="closeLightbox()">
 
-        <!-- Header Lightbox -->
+        
         <div class="flex items-center justify-between px-4 md:px-8 py-4 flex-shrink-0">
             <div>
                 <h3 class="text-white font-bold text-lg" x-text="activeAlbum?.title"></h3>
@@ -139,17 +137,17 @@
                     <span x-text="activeAlbum?.photos.length"></span> foto
                 </p>
             </div>
-            <!-- Tutup -->
+            
             <button @click="closeLightbox()"
                     class="text-gray-400 hover:text-white transition text-2xl p-2 hover:bg-white/10 rounded-full">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
 
-        <!-- Foto Utama -->
+        
         <div class="flex-1 flex items-center justify-center relative px-4 min-h-0">
 
-            <!-- Tombol Prev -->
+            
             <button @click="prevPhoto()"
                     :disabled="currentIndex === 0"
                     class="absolute left-2 md:left-6 z-10 w-12 h-12 flex items-center justify-center
@@ -158,7 +156,7 @@
                 <i class="bi bi-chevron-left text-lg"></i>
             </button>
 
-            <!-- Gambar -->
+            
             <template x-if="activeAlbum">
                 <div class="relative max-w-4xl w-full flex flex-col items-center">
                     <img :src="activeAlbum.photos[currentIndex].src"
@@ -167,13 +165,13 @@
                          x-transition:enter-start="opacity-0 scale-95"
                          x-transition:enter-end="opacity-100 scale-100"
                          class="max-h-[60vh] w-auto max-w-full rounded-xl shadow-2xl object-contain">
-                    <!-- Caption -->
+                    
                     <p class="text-gray-300 text-sm mt-4 text-center px-4"
                        x-text="activeAlbum.photos[currentIndex].caption"></p>
                 </div>
             </template>
 
-            <!-- Tombol Next -->
+            
             <button @click="nextPhoto()"
                     :disabled="activeAlbum && currentIndex === activeAlbum.photos.length - 1"
                     class="absolute right-2 md:right-6 z-10 w-12 h-12 flex items-center justify-center
@@ -183,7 +181,7 @@
             </button>
         </div>
 
-        <!-- Thumbnail Strip -->
+        
         <div class="flex-shrink-0 px-4 py-4">
             <div class="flex gap-2 overflow-x-auto pb-1 justify-center"
                  style="scrollbar-width: thin; scrollbar-color: #ffffff40 transparent;">

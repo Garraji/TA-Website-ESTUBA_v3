@@ -31,7 +31,7 @@ class HeroSlideController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('slides', 'public');
+            $data['image'] = $this->storeCompressedImage($request->file('image'), 'slides');
         }
 
         $data['is_active'] = $request->boolean('is_active');
@@ -57,7 +57,7 @@ class HeroSlideController extends Controller
 
         if ($request->hasFile('image')) {
             if ($heroSlide->image) Storage::disk('public')->delete($heroSlide->image);
-            $data['image'] = $request->file('image')->store('slides', 'public');
+            $data['image'] = $this->storeCompressedImage($request->file('image'), 'slides');
         } else {
             unset($data['image']);
         }

@@ -20,7 +20,7 @@
     <body class="font-sans antialiased min-h-screen flex items-center justify-center"
           style="background: linear-gradient(135deg, #1a3566 0%, #2D68C4 60%, #4a8fd4 100%);">
         <div class="w-full max-w-sm px-4 py-8">
-            <!-- Logo / Brand -->
+            
             <div class="text-center mb-8">
                 <div class="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center mx-auto shadow-lg mb-4">
                     <i class="bi bi-mortarboard-fill text-[#1a3566] text-3xl"></i>

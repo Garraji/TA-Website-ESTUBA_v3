@@ -1,4 +1,4 @@
-<!-- Fasilitas Sekolah -->
+
 <section class="bg-background py-16" data-section="fasilitas">
     <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-8">

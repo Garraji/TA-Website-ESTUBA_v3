@@ -7,7 +7,7 @@
     icon="bi bi-controller"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16"
     x-data="{
         modalOpen: false,
@@ -25,11 +25,11 @@
     }"
     @keydown.escape.window="close()">
 
-    <!-- Grid Cards -->
+    
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($extracurricularsArray as $ekskul)
             <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col">
-                <!-- Header dengan icon -->
+                
                 <div class="bg-gradient-to-r from-primary to-secondary p-5 text-center">
                     <i class="{{ $ekskul['icon'] }} text-3xl text-white"></i>
                 </div>
@@ -50,7 +50,7 @@
         @endforeach
     </div>
 
-    <!-- ============ MODAL DETAIL ============ -->
+    
     <div x-show="modalOpen"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
@@ -72,7 +72,7 @@
 
             <template x-if="active">
                 <div>
-                    <!-- Header Modal -->
+                    
                     <div class="bg-gradient-to-r from-primary to-secondary p-8 text-center relative">
                         <button @click="close()"
                                 class="absolute top-3 right-3 text-white/70 hover:text-white text-xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition">
@@ -82,12 +82,12 @@
                         <h2 class="text-2xl font-bold text-white" x-text="active.name"></h2>
                     </div>
 
-                    <!-- Body Modal -->
+                    
                     <div class="p-6">
-                        <!-- Deskripsi -->
+                        
                         <p class="text-gray-600 text-sm leading-relaxed mb-5" x-text="active.description"></p>
 
-                        <!-- Info detail -->
+                        
                         <div class="space-y-3 bg-gray-50 rounded-xl p-4 mb-5">
                             <div class="flex items-start gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -127,7 +127,7 @@
                             </div>
                         </div>
 
-                        <!-- Tombol aksi -->
+                        
                         <div class="flex gap-3">
                             <a href="{{ route('kontak') }}"
                                class="flex-1 bg-primary hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-sm text-center transition">
@@ -146,7 +146,7 @@
 
 </section>
 
-<!-- Ekstra Benefits -->
+
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-3xl font-bold text-primary text-center mb-12">Manfaat Ekstrakurikuler</h2>

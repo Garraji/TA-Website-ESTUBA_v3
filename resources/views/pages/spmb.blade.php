@@ -41,7 +41,7 @@ if (empty($spmbContacts)) {
     icon="bi bi-mortarboard-fill"
 />
 
-<!-- Banner Info -->
+
 <section class="bg-yellow-50 border-b border-yellow-200 py-4">
     <div class="max-w-6xl mx-auto px-4 flex items-center gap-3">
         <i class="bi bi-megaphone-fill text-yellow-500 text-xl flex-shrink-0"></i>
@@ -51,7 +51,7 @@ if (empty($spmbContacts)) {
     </div>
 </section>
 
-<!-- Penjelasan SPMB -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-14">
     <div class="bg-white border border-gray-200 rounded-2xl p-8 lg:p-10">
         <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase">Tentang SPMB / PPDB</span>
@@ -68,7 +68,7 @@ if (empty($spmbContacts)) {
     </div>
 </section>
 
-<!-- Tombol Daftar Sekarang -->
+
 <section class="bg-primary/5 border-y border-primary/10 py-12">
     <div class="max-w-3xl mx-auto px-4 text-center">
         <i class="bi bi-pen-fill text-accent text-5xl mb-4 block"></i>
@@ -101,7 +101,7 @@ if (empty($spmbContacts)) {
     </div>
 </section>
 
-<!-- Batas Waktu, Persyaratan, dan Narahubung -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <h2 class="text-3xl font-bold text-primary mb-2 text-center">Informasi Pendaftaran</h2>
     <p class="text-gray-500 text-center mb-10">{{ $spmbInfoSubtitle }}</p>
@@ -151,7 +151,7 @@ if (empty($spmbContacts)) {
     </div>
 </section>
 
-<!-- CTA -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div class="card-blue-gradient rounded-2xl p-10 text-white text-center">
         <i class="bi bi-backpack2 text-6xl mb-4 opacity-80 block"></i>

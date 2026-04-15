@@ -18,7 +18,7 @@ class ContactMessage extends Model
         return $query->where('is_read', false);
     }
 
-    // ── Alias accessors (views use English names, DB uses Indonesian) ────────
+    
 
     public function getNameAttribute(): string
     {
@@ -40,7 +40,7 @@ class ContactMessage extends Model
         return $this->telepon;
     }
 
-    // ── Label helper ─────────────────────────────────────────────────────────
+    
 
     public function getSubjekLabelAttribute(): string
     {

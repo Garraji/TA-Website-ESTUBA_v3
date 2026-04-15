@@ -13,8 +13,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('icon')->default('bi bi-book');
             $table->text('description')->nullable();
-            $table->string('grade');          // "Kelas 1-6", "Kelas 4-6", etc.
-            $table->string('hours_per_week'); // "4 Jam/Minggu"
+            $table->string('grade');          
+            $table->string('hours_per_week'); 
             $table->unsignedTinyInteger('sort_order')->default(0);
             $table->timestamps();
         });

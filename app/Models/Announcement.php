@@ -12,9 +12,9 @@ class Announcement extends Model
         'is_active' => 'boolean',
     ];
 
-    /**
-     * Get the single active announcement (or a default inactive one).
-     */
+    
+
+
     public static function getActive(): self
     {
         return static::where('is_active', true)->first()

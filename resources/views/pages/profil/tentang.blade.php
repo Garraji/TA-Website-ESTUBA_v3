@@ -7,12 +7,12 @@
     icon="bi bi-building"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Main Content -->
+
         <div class="lg:col-span-2">
-            <!-- Sejarah Singkat -->
+
             <div class="mb-10">
                 <h2 class="text-3xl font-bold text-primary mb-4">Sejarah Singkat</h2>
                 <p class="text-gray-700 mb-4 leading-relaxed">
@@ -23,7 +23,7 @@
                 </p>
             </div>
 
-            <!-- Identitas Sekolah -->
+
             <div class="bg-background p-8 rounded-lg mb-10">
                 <h2 class="text-3xl font-bold text-primary mb-6">Identitas Sekolah</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -46,7 +46,7 @@
                 </div>
             </div>
 
-            <!-- Nilai-Nilai Inti -->
+
             <div>
                 <h2 class="text-3xl font-bold text-primary mb-2">Nilai-Nilai Inti BerAKHLAK</h2>
                 <p class="text-sm text-gray-600 mb-6">Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.</p>
@@ -100,9 +100,9 @@
             </div>
         </div>
 
-        <!-- Sidebar -->
+
         <div class="space-y-6">
-            <!-- Quick Info Card -->
+
             <div class="card-blue-gradient rounded-lg p-6">
                 <h3 class="font-bold text-lg mb-4">Informasi Cepat</h3>
                 <ul class="space-y-3 text-sm">
@@ -125,7 +125,7 @@
                 </ul>
             </div>
 
-            <!-- Related Links -->
+
             <div class="bg-background p-6 rounded-lg">
                 <h3 class="font-bold text-primary mb-4">Halaman Terkait</h3>
                 <ul class="space-y-2">
@@ -136,7 +136,7 @@
                 </ul>
             </div>
 
-            <!-- Contact Card -->
+
             <div class="bg-white border-2 border-primary rounded-lg p-6">
                 <h3 class="font-bold text-primary mb-4">Hubungi Kami</h3>
                 <p class="text-sm text-gray-600 mb-3">Ada pertanyaan tentang sekolah kami?</p>

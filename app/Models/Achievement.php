@@ -26,9 +26,9 @@ class Achievement extends Model
         return $query->orderByDesc('year')->orderByDesc('month')->limit(4);
     }
 
-    /**
-     * Return a human-readable date string like "15 Nov 2024"
-     */
+    
+
+
     public function getDateLabelAttribute(): string
     {
         $bulan = [
@@ -42,7 +42,7 @@ class Achievement extends Model
     public function getPhotoUrlAttribute(): ?string
     {
         if (!$this->photo) return null;
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        
         $disk = Storage::disk('public');
         return $disk->url($this->photo);
     }

@@ -7,7 +7,7 @@
     icon="bi bi-bullseye"
 />
 
-<!-- Visi Section -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface pt-10 pb-4">
     <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <h2 class="text-3xl font-bold mb-3">Visi Kami</h2>
@@ -17,7 +17,7 @@
     </div>
 </section>
 
-<!-- Misi Section -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-12">
     <h2 class="text-3xl font-bold text-primary text-center mb-2">Misi Kami</h2>
     <p class="text-center text-gray-600 mb-8">Langkah nyata untuk mewujudkan visi sekolah.</p>
@@ -43,7 +43,7 @@
     </div>
 </section>
 
-<!-- Values Section -->
+
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-4xl font-bold text-primary text-center mb-2">Nilai-Nilai Inti BerAKHLAK</h2>
@@ -98,7 +98,7 @@
     </div>
 </section>
 
-<!-- Komitmen Section -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <h2 class="text-4xl font-bold text-primary text-center mb-12">Komitmen Kami</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -148,7 +148,7 @@
     </div>
 </section>
 
-<!-- CTA -->
+
 <section class="bg-primary text-white py-12">
     <div class="max-w-4xl mx-auto px-4 text-center">
         <h2 class="text-3xl font-bold mb-4">Mari Bersama Mewujudkan Visi dan Misi Kami</h2>

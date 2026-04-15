@@ -24,7 +24,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Nama --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Nama Ekstrakurikuler <span class="text-red-500">*</span></label>
                 <input type="text" name="name" value="{{ old('name', $ekskul->name ?? '') }}"
@@ -33,7 +33,7 @@
                 @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Ikon --}}
+            
             <div class="mb-4" x-data="{ iconClass: '{{ old('icon', $ekskul->icon ?? 'bi bi-trophy') }}' }">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Ikon (Bootstrap Icons)</label>
                 <div class="flex items-center gap-3">
@@ -49,7 +49,7 @@
                 @error('icon') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Deskripsi --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea name="description" rows="3"
@@ -57,7 +57,7 @@
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Hari & Waktu --}}
+            
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Hari Pelaksanaan</label>
@@ -75,7 +75,7 @@
                 </div>
             </div>
 
-            {{-- Pembina --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Pembina / Instruktur</label>
                 <input type="text" name="instructor" value="{{ old('instructor', $ekskul->instructor ?? '') }}"
@@ -83,7 +83,7 @@
                 @error('instructor') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Urutan --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label>
                 <input type="number" name="sort_order" value="{{ old('sort_order', $ekskul->sort_order ?? 0) }}"
@@ -92,7 +92,7 @@
                 @error('sort_order') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Status Aktif --}}
+            
             <div class="mb-6" x-data="{ on: {{ old('is_active', $ekskul->is_active ?? true) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
                 <input type="hidden" name="is_active" :value="on ? '1' : '0'">

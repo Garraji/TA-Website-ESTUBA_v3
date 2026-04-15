@@ -33,7 +33,7 @@ class TeacherController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('teachers', 'public');
+            $data['photo'] = $this->storeCompressedImage($request->file('photo'), 'teachers');
         }
 
         $data['is_active'] = $request->boolean('is_active');
@@ -60,7 +60,7 @@ class TeacherController extends Controller
 
         if ($request->hasFile('photo')) {
             if ($teacher->photo) Storage::disk('public')->delete($teacher->photo);
-            $data['photo'] = $request->file('photo')->store('teachers', 'public');
+            $data['photo'] = $this->storeCompressedImage($request->file('photo'), 'teachers');
         } else {
             unset($data['photo']);
         }

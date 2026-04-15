@@ -1,6 +1,6 @@
 <x-layouts.app-layout>
 
-<!-- Back Button -->
+
 <section class="bg-primary text-white py-4">
     <div class="max-w-6xl mx-auto px-4">
         <a href="{{ route('kegiatan.galeri') }}" class="text-secondary hover:text-accent inline-flex items-center gap-1 text-sm">
@@ -30,7 +30,7 @@
     @keydown.arrow-right.window="lightboxOpen && next()"
     @keydown.arrow-left.window="lightboxOpen && prev()">
 
-    <!-- Header -->
+    
     <div class="relative mb-8 overflow-hidden rounded-xl border border-primary/25 bg-gradient-to-r from-primary/20 via-secondary/15 to-slate-50 px-4 py-4 md:px-5">
         <div class="pointer-events-none absolute -left-5 top-0 h-full w-10 -skew-x-[20deg] bg-primary/30" aria-hidden="true"></div>
         <p class="relative inline-flex items-center gap-2 rounded-md border border-primary/25 bg-white/75 px-2.5 py-1 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 mb-2">
@@ -48,7 +48,7 @@
         @endif
     </div>
 
-    <!-- Gallery Grid -->
+    
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         @foreach($gallery->photos as $index => $photo)
             <div @click="open({{ $index }})"
@@ -69,7 +69,7 @@
         @endforeach
     </div>
 
-    <!-- Lightbox -->
+    
     <div x-show="lightboxOpen"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
@@ -80,7 +80,7 @@
          class="fixed inset-0 z-[9999] bg-black/95 flex flex-col"
          @click.self="close()">
 
-        <!-- Header -->
+        
         <div class="flex items-center justify-between px-4 md:px-8 py-4 flex-shrink-0">
             <p class="text-gray-400 text-sm">
                 <span x-text="currentIndex + 1"></span> / <span x-text="photos.length"></span>
@@ -90,7 +90,7 @@
             </button>
         </div>
 
-        <!-- Foto Utama -->
+        
         <div class="flex-1 flex items-center justify-center relative px-4 min-h-0">
             <button @click="prev()" :disabled="currentIndex === 0"
                     class="absolute left-2 md:left-6 z-10 w-12 h-12 flex items-center justify-center bg-white/10 hover:bg-white/25 disabled:opacity-20 disabled:cursor-not-allowed text-white rounded-full transition backdrop-blur-sm">
@@ -109,7 +109,7 @@
             </button>
         </div>
 
-        <!-- Thumbnails -->
+        
         <div class="flex-shrink-0 px-4 py-4">
             <div class="flex gap-2 overflow-x-auto pb-1 justify-center"
                  style="scrollbar-width: thin; scrollbar-color: #ffffff40 transparent;">

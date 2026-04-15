@@ -9,7 +9,7 @@ class SiteSettingSeeder extends Seeder
 {
     public function run(): void
     {
-        // School Profile
+        
         $schoolSettings = [
             'school_name'          => 'SDN 1 Banjaran',
             'school_npsn'          => '20318935',
@@ -26,7 +26,7 @@ class SiteSettingSeeder extends Seeder
             SiteSetting::set($key, $value, 'school');
         }
 
-        // Vision & Mission
+        
         SiteSetting::set('vision_text',
             'Terwujudnya peserta didik yang beriman, berakhlak mulia, cerdas, terampil, dan berwawasan global.',
             'visi-misi'
@@ -50,7 +50,7 @@ class SiteSettingSeeder extends Seeder
         ];
         SiteSetting::set('core_values', json_encode($values), 'visi-misi');
 
-        // Principal
+        
         SiteSetting::set('principal_name', 'Dr. Ahmad Suryanto, S.Pd., M.Pd.', 'principal');
         SiteSetting::set('principal_title', 'S.Pd., M.Pd., Ph.D.', 'principal');
         SiteSetting::set('principal_since', '2018', 'principal');
@@ -77,17 +77,17 @@ class SiteSettingSeeder extends Seeder
         ];
         SiteSetting::set('principal_career', json_encode($career), 'principal');
 
-        // ── SEO Global Settings ───────────────────────────────────────────────
+        
         SiteSetting::set('seo_site_name',           'SDN 1 Banjaran',                                                    'seo');
         SiteSetting::set('seo_title_separator',     ' - ',                                                               'seo');
         SiteSetting::set('seo_default_description', 'SDN 1 Banjaran — Sekolah Dasar berkualitas dengan pendidikan holistik, fasilitas modern, dan prestasi gemilang. Membentuk generasi berakhlak mulia dan berprestasi.',  'seo');
         SiteSetting::set('seo_default_og_image',    '',                                                                  'seo');
 
-        // ── SEO Per-Page Settings ─────────────────────────────────────────────
+        
         $seoPages = [
             'seo_page_home' => [
                 'title'       => 'Beranda',
-                'description' => 'Selamat datang di SDN 1 Banjaran — sekolah dasar berkualitas di Banjaran, Bandung. Pendidikan holistik, fasilitas modern, dan prestasi akademik maupun non-akademik terbaik.',
+                'description' => 'Selamat datang di SDN 1 Banjaran — sekolah dasar berkualitas di Banjaran, Kecamatan Bangsri, Kabupaten Jepara, Jawa Tengah. Pendidikan holistik, fasilitas modern, dan prestasi akademik maupun non-akademik terbaik.',
                 'og_image'    => '',
             ],
             'seo_page_profil_tentang' => [

@@ -44,7 +44,12 @@ class KontakController extends Controller
             try {
                 Mail::to($recipient)->send(new ContactMessageReceived($message));
             } catch (\Throwable $e) {
-                Log::error('Gagal mengirim email notifikasi kontak: ' . $e->getMessage());
+                Log::error('Gagal mengirim email notifikasi kontak.', [
+                    'contact_message_id' => $message->id,
+                    'recipient' => $recipient,
+                    'mailer' => config('mail.default'),
+                    'exception' => $e,
+                ]);
             }
         }
 

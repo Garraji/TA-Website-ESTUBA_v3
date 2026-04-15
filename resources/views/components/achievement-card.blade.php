@@ -1,4 +1,4 @@
-<!-- Achievement Card Component -->
+
 <div class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group cursor-pointer card-interactive" data-reveal>
     <div class="relative overflow-hidden h-40">
         @if(!empty($photo))

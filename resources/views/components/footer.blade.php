@@ -1,4 +1,4 @@
-<!-- Footer Component -->
+
 @php
     $schoolSettings = \App\Models\SiteSetting::group('school');
     $socialFacebook = trim($schoolSettings['social_facebook'] ?? '');

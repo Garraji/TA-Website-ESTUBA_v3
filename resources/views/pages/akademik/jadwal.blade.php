@@ -7,10 +7,10 @@
     icon="bi bi-calendar3"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-12" x-data="{ selectedClass: '1' }">
 
-    <!-- Class Selector -->
+    
     <div class="mb-8">
         <p class="font-bold text-primary mb-3 text-lg">Pilih Kelas:</p>
         <div class="flex flex-wrap gap-2">
@@ -24,20 +24,20 @@
         </div>
     </div>
 
-    <!-- Schedule Tables - satu per kelas -->
+    
     @foreach($schedules as $cls => $slots)
     <div x-show="selectedClass === '{{ $cls }}'"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 translate-y-2"
          x-transition:enter-end="opacity-100 translate-y-0">
-        <!-- Info Bar -->
+        
         <div class="bg-primary/5 border border-primary/20 rounded-xl px-5 py-3 mb-4 flex items-center gap-3">
             <i class="bi bi-easel text-accent"></i>
             <span class="font-semibold text-primary">Kelas {{ $cls }}</span>
             <span class="text-gray-500 text-sm">— Tahun Pelajaran {{ $academicYears[$cls] ?? '-' }}</span>
         </div>
 
-        <!-- Table -->
+        
         <div class="bg-white rounded-2xl shadow-md overflow-x-auto">
             <table class="w-full text-sm min-w-[700px]">
                 <thead>
@@ -54,7 +54,7 @@
                             $isBreak = in_array($loop->index, $breakIndexes, true);
                         @endphp
                         <tr class="{{ $isBreak ? 'bg-gray-50' : 'hover:bg-blue-50/30' }} transition-colors border-b border-gray-100">
-                            <!-- Kolom Waktu -->
+                            
                             <td class="px-4 py-2 font-semibold text-xs text-gray-600 bg-gray-50 border-r border-gray-200 whitespace-nowrap">
                                 @if($isBreak)
                                     <span class="text-gray-400 italic"><i class="bi bi-cup-hot mr-1 text-accent opacity-70"></i>{{ $time }}</span>
@@ -63,7 +63,7 @@
                                 @endif
                             </td>
 
-                            <!-- Kolom per Hari -->
+                            
                             @foreach($days as $day)
                                 @php
                                     $subject = $slots[$time][$day] ?? ($slots[str_replace('.', '_', $time)][$day] ?? '-');
@@ -90,7 +90,7 @@
     </div>
     @endforeach
 
-    <!-- Legend -->
+    
     <div class="mt-8 bg-white rounded-2xl shadow-sm p-6">
         <h3 class="font-bold text-primary text-base mb-4"><i class="bi bi-palette mr-2 text-accent"></i>Keterangan Warna</h3>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
@@ -105,7 +105,7 @@
     </div>
 </section>
 
-<!-- Info Jadwal -->
+
 <section class="bg-background py-12">
     <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-2xl font-bold text-primary text-center mb-8">Informasi Jadwal</h2>
@@ -114,14 +114,14 @@
                 <h3 class="font-bold text-primary mb-3"><i class="bi bi-clock mr-2 text-accent"></i>Jam Operasional</h3>
                 <ul class="text-sm text-gray-600 space-y-2">
                     <li><strong>Masuk:</strong> 07.00 WIB</li>
-                    <li><strong>Pulang:</strong> 12.10 WIB</li>
-                    <li><strong>Hari:</strong> Senin – Jumat</li>
+                    <li><strong>Pulang:</strong> 13.00 WIB</li>
+                    <li><strong>Hari:</strong> Senin – Sabtu</li>
                 </ul>
             </div>
             <div class="bg-white rounded-xl shadow-sm p-6">
                 <h3 class="font-bold text-primary mb-3"><i class="bi bi-cup-hot mr-2 text-accent"></i>Waktu Istirahat</h3>
                 <ul class="text-sm text-gray-600 space-y-2">
-                    <li><strong>Istirahat 1:</strong> 09.20 – 09.35</li>
+                    <li><strong>Istirahat 1:</strong> 08.45 – 09.00</li>
                     <li><strong>Istirahat 2:</strong> 10.45 – 11.00</li>
                     <li><strong>Aktivitas:</strong> Makan & bermain</li>
                 </ul>

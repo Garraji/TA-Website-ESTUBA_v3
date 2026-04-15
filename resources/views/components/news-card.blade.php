@@ -1,4 +1,4 @@
-<!-- News Card Component -->
+
 <div class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group cursor-pointer card-interactive" data-reveal>
     <div class="relative overflow-hidden h-40">
         <img src="{{ $image ?? 'https://picsum.photos/400/250?random=' . rand(1, 1000) }}" alt="{{ $title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" decoding="async" width="400" height="250">

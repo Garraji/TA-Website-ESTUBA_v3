@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class SeoService
 {
-    /** Cached globals for the current request */
+    
     private static ?array $globals = null;
 
     private static function globals(): array
@@ -40,6 +40,85 @@ class SeoService
         return self::toAbsoluteUrl(self::globals()['seo_default_og_image'] ?? '');
     }
 
+    private static function boolFromString(mixed $value): ?bool
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $parsed = filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($parsed !== null) {
+            return $parsed;
+        }
+
+        return null;
+    }
+
+    private static function isPrivateHost(?string $host): bool
+    {
+        $host = strtolower(trim((string) $host));
+        if ($host === '') {
+            return true;
+        }
+
+        if (in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
+            return true;
+        }
+
+        foreach (['.test', '.local', '.localhost', '.invalid'] as $suffix) {
+            if (str_ends_with($host, $suffix)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static function shouldAllowIndexing(): bool
+    {
+        $configured = self::boolFromString(self::globals()['seo_allow_indexing'] ?? null);
+        if ($configured !== null) {
+            return $configured;
+        }
+
+        if (app()->environment('production')) {
+            return true;
+        }
+
+        if (app()->environment(['local', 'testing'])) {
+            return false;
+        }
+
+        $host = request()?->getHost();
+        if (!empty($host)) {
+            return !self::isPrivateHost($host);
+        }
+
+        $appHost = parse_url(config('app.url', ''), PHP_URL_HOST);
+        return !self::isPrivateHost($appHost);
+    }
+
+    public static function robotsDirective(): string
+    {
+        return self::shouldAllowIndexing() ? 'index, follow' : 'noindex, nofollow';
+    }
+
+    public static function normalizeCanonicalUrl(string $url): string
+    {
+        $url = trim($url);
+        if ($url === '') {
+            return url()->current();
+        }
+
+        $appUrl = (string) config('app.url', '');
+        $appScheme = strtolower((string) parse_url($appUrl, PHP_URL_SCHEME));
+        if ($appScheme === 'https' && str_starts_with($url, 'http://')) {
+            return 'https://' . ltrim(substr($url, 7), '/');
+        }
+
+        return $url;
+    }
+
     private static function toAbsoluteUrl(?string $value): string
     {
         $value = trim((string) $value);
@@ -54,21 +133,22 @@ class SeoService
         return url($value);
     }
 
-    /**
-     * Build the full page title: "{page title}{separator}{site name}"
-     */
+    
+
+
     public static function fullTitle(string $pageTitle): string
     {
         return $pageTitle . self::separator() . self::siteName();
     }
 
-    /**
-     * Get SEO data for a static page key (e.g. "home", "profil_tentang").
-     */
+    
+
+
     public static function forPage(string $pageKey, string $canonicalUrl): array
     {
         $raw     = SiteSetting::get('seo_page_' . $pageKey, '{}');
         $page    = json_decode($raw, true) ?? [];
+        $canonicalUrl = self::normalizeCanonicalUrl($canonicalUrl);
 
         $title       = !empty($page['title'])       ? $page['title']       : self::siteName();
         $description = !empty($page['description']) ? Str::limit(trim($page['description']), 160) : self::defaultDescription();
@@ -85,11 +165,12 @@ class SeoService
         ];
     }
 
-    /**
-     * Get SEO data for an article detail page.
-     */
+    
+
+
     public static function forArticle(Article $article, string $canonicalUrl): array
     {
+        $canonicalUrl = self::normalizeCanonicalUrl($canonicalUrl);
         $title = $article->title;
 
         $description = $article->excerpt
@@ -146,11 +227,12 @@ class SeoService
         ];
     }
 
-    /**
-     * Get SEO data for a gallery detail page.
-     */
+    
+
+
     public static function forGallery(Gallery $gallery, string $canonicalUrl): array
     {
+        $canonicalUrl = self::normalizeCanonicalUrl($canonicalUrl);
         $title = $gallery->title;
 
         $description = !empty($gallery->description)

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {{-- ── SEO Meta Tags ───────────────────────────────────────────────── --}}
+    
     @php
         $_seo      = $seo ?? [];
         $_title    = $_seo['full_title'] ?? (isset($title) ? $title : (\App\Models\SiteSetting::get('seo_site_name', 'SDN 1 Banjaran')));
@@ -13,7 +13,7 @@
         $_ogType   = $_seo['og_type']     ?? 'website';
         $_canonical= $_seo['canonical']   ?? url()->current();
         $_siteName = $_seo['site_name']   ?? \App\Models\SiteSetting::get('seo_site_name', 'SDN 1 Banjaran');
-        $_robots   = app()->environment('production') ? 'index, follow' : 'noindex, nofollow';
+        $_robots   = \App\Services\SeoService::robotsDirective();
 
         $_school      = \App\Models\SiteSetting::group('school');
         $_schoolLogo  = asset('images/logo_sd.png');
@@ -57,8 +57,9 @@
     <link rel="canonical" href="{{ $_canonical }}">
     <meta name="author" content="{{ $_siteName }}">
     <meta name="robots" content="{{ $_robots }}">
+    <meta name="googlebot" content="{{ $_robots }}">
 
-    {{-- Open Graph --}}
+    
     <meta property="og:type"        content="{{ $_ogType }}">
     <meta property="og:title"       content="{{ $_title }}">
     <meta property="og:description" content="{{ $_desc }}">
@@ -69,7 +70,7 @@
     <meta property="og:image:alt"   content="{{ $_title }}">
     @endif
 
-    {{-- Twitter Card --}}
+    
     <meta name="twitter:card"        content="{{ $_ogImage ? 'summary_large_image' : 'summary' }}">
     <meta name="twitter:title"       content="{{ $_title }}">
     <meta name="twitter:description" content="{{ $_desc }}">
@@ -91,19 +92,19 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Google Fonts -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 <body class="site-shell font-sans text-[#161616] bg-[#F8FAFC] antialiased" x-data="appState()" x-init="init()" @scroll.window="onScroll()">
-    <!-- Skip to main content link for accessibility -->
+    
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded">
         Lompat ke konten utama
     </a>
 
-    <!-- Loading Screen -->
+    
     <div id="loadingScreen" x-show="loading"
          x-transition:leave="transition ease-in-out duration-300"
          x-transition:leave-start="opacity-100"
@@ -118,21 +119,21 @@
         </div>
     </div>
 
-    <!-- Scroll Progress Bar -->
+    
     <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-accent z-40 transition-all duration-200" :style="{ width: scrollPercentage + '%' }" role="progressbar" :aria-valuenow="Math.round(scrollPercentage)" aria-valuemin="0" aria-valuemax="100" aria-label="Progress scroll halaman"></div>
 
-    <!-- Header -->
+    
     @include('components.header')
 
-    <!-- Main Content -->
+    
     <main class="min-h-screen" id="main-content">
         {{ $slot }}
     </main>
 
-    <!-- Footer -->
+    
     @include('components.footer')
 
-    <!-- Back to Top Button -->
+    
     <button @click="scrollToTop()"
             x-show="scrollY > 300"
             x-transition:enter="transition ease-out duration-300"

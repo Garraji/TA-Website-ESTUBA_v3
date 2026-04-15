@@ -35,7 +35,7 @@ class GallerySeeder extends Seeder
                 ]
             );
 
-            // Seed placeholder photos only if gallery was just created
+            
             if ($gallery->wasRecentlyCreated) {
                 $count = rand(5, 8);
                 for ($j = 1; $j <= $count; $j++) {

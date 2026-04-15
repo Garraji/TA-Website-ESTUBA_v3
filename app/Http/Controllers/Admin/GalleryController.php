@@ -36,7 +36,7 @@ class GalleryController extends Controller
         $data['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('galleries/covers', 'public');
+            $data['cover_image'] = $this->storeCompressedImage($request->file('cover_image'), 'galleries/covers');
         }
 
         $gallery = Gallery::create($data);
@@ -64,7 +64,7 @@ class GalleryController extends Controller
 
         if ($request->hasFile('cover_image')) {
             if ($gallery->cover_image) Storage::disk('public')->delete($gallery->cover_image);
-            $data['cover_image'] = $request->file('cover_image')->store('galleries/covers', 'public');
+            $data['cover_image'] = $this->storeCompressedImage($request->file('cover_image'), 'galleries/covers');
         } else {
             unset($data['cover_image']);
         }
@@ -83,7 +83,7 @@ class GalleryController extends Controller
         return redirect()->route('admin.galleries.index')->with('success', 'Album berhasil dihapus.');
     }
 
-    // ── Photo management ─────────────────────────────────────────────────────
+    
 
     public function photos(Gallery $gallery)
     {
@@ -101,7 +101,7 @@ class GalleryController extends Controller
 
         $lastOrder = $gallery->photos()->max('sort_order') ?? 0;
         foreach ($request->file('photos') as $i => $file) {
-            $path = $file->store('galleries/' . $gallery->id, 'public');
+            $path = $this->storeCompressedImage($file, 'galleries/' . $gallery->id);
             GalleryPhoto::create([
                 'gallery_id'  => $gallery->id,
                 'src'         => $path,

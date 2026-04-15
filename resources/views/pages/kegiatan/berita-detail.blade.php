@@ -1,16 +1,16 @@
 <x-layouts.app-layout>
 
-<!-- Article Content -->
+
 <section class="max-w-4xl mx-auto px-4 py-10">
 
-    <!-- Gambar Utama -->
+    
     <div class="rounded-2xl overflow-hidden shadow-md mb-8">
         <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full h-72 md:h-96 object-cover" loading="eager" decoding="async" fetchpriority="high">
     </div>
 
     <div class="bg-white rounded-2xl shadow-sm p-6 md:p-10 mb-8">
 
-        <!-- Meta -->
+        
         <div class="flex flex-wrap items-center gap-3 mb-4">
             <span class="text-xs font-bold px-3 py-1 rounded-full {{ $categoryColors[$article->category] ?? 'bg-gray-100 text-gray-600' }}">
                 {{ $article->category }}
@@ -23,7 +23,7 @@
             </span>
         </div>
 
-        <!-- Judul -->
+        
         <div class="relative mb-6 overflow-hidden rounded-xl border border-primary/25 bg-gradient-to-r from-primary/20 via-secondary/15 to-slate-50 px-4 py-4 md:px-5">
             <div class="pointer-events-none absolute -left-5 top-0 h-full w-10 -skew-x-[20deg] bg-primary/30" aria-hidden="true"></div>
             <p class="relative inline-flex items-center gap-2 rounded-md border border-primary/25 bg-white/75 px-2.5 py-1 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 mb-2">
@@ -35,12 +35,12 @@
             </h1>
         </div>
 
-        <!-- Konten -->
+        
         <div class="prose prose-blue max-w-none text-gray-600 leading-relaxed text-base">
             {!! $article->content !!}
         </div>
 
-        <!-- Share -->
+        
         <div class="border-t border-gray-100 mt-8 pt-6">
             <p class="font-bold text-gray-700 mb-3 text-sm"><i class="bi bi-share mr-2"></i>Bagikan Artikel:</p>
             <div class="flex flex-wrap gap-3">
@@ -62,13 +62,13 @@
         </div>
     </div>
 
-    <!-- Tombol Kembali -->
+    
     <a href="{{ route('kegiatan.berita') }}"
        class="inline-flex items-center gap-2 text-primary hover:text-secondary font-semibold transition mb-10">
         <i class="bi bi-arrow-left text-sm"></i> Kembali ke Semua Berita
     </a>
 
-    <!-- Artikel Terkait -->
+    
     @if($related->isNotEmpty())
     <div>
         <h2 class="text-2xl font-bold text-primary mb-6">Artikel Terkait</h2>

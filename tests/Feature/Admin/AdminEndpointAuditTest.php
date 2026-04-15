@@ -141,7 +141,7 @@ test('database connection works for admin module', function () {
 });
 
 test('all admin get endpoints enforce auth and admin middleware', function () {
-    /** @var TestCase $this */
+    
     $fixtures = makeAdminFixtureSet();
 
     $urls = [
@@ -186,9 +186,9 @@ test('all admin get endpoints enforce auth and admin middleware', function () {
         '/admin/teachers/'.$fixtures['teacher']->id.'/edit',
     ];
 
-    /** @var User $user */
+    
     $user = User::factory()->create(['is_admin' => false]);
-    /** @var User $admin */
+    
     $admin = User::factory()->create(['is_admin' => true]);
 
     foreach ($urls as $url) {
@@ -212,9 +212,9 @@ test('all admin get endpoints enforce auth and admin middleware', function () {
 });
 
 test('all admin write endpoints return expected status and touch database', function () {
-    /** @var TestCase $this */
+    
     $fixtures = makeAdminFixtureSet();
-    /** @var User $admin */
+    
     $admin = User::factory()->create(['is_admin' => true]);
 
     $this->actingAs($admin)->post('/admin/hero-slides', [

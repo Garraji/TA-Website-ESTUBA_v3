@@ -25,7 +25,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Nama --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
                 <input type="text" name="name" value="{{ old('name', $teacher->name ?? '') }}"
@@ -34,7 +34,7 @@
                 @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Mata Pelajaran --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran / Jabatan</label>
                 <input type="text" name="subject" value="{{ old('subject', $teacher->subject ?? '') }}"
@@ -42,7 +42,7 @@
                 @error('subject') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Pendidikan --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Pendidikan Terakhir</label>
                 <input type="text" name="education" value="{{ old('education', $teacher->education ?? '') }}"
@@ -51,7 +51,7 @@
                 @error('education') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Pengalaman --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Pengalaman Mengajar</label>
                 <input type="text" name="experience" value="{{ old('experience', $teacher->experience ?? '') }}"
@@ -60,12 +60,12 @@
                 @error('experience') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Foto --}}
+            
             @php $initPhoto = ($teacher->exists && $teacher->photo_url) ? $teacher->photo_url : ''; @endphp
             <div class="mb-4" x-data="{ preview: {{ json_encode($initPhoto) }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Foto</label>
                 <div class="flex items-center gap-4">
-                    {{-- Circle preview --}}
+                    
                     <div class="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 transition-colors"
                          :class="preview ? 'border-primary/30' : 'border-dashed border-gray-300'">
                         <img x-show="preview" :src="preview" class="w-full h-full object-cover" alt="Preview" x-cloak>
@@ -86,7 +86,7 @@
                 @error('photo') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Urutan --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label>
                 <input type="number" name="sort_order" value="{{ old('sort_order', $teacher->sort_order ?? 0) }}"
@@ -95,7 +95,7 @@
                 @error('sort_order') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Status Aktif --}}
+            
             <div class="mb-6" x-data="{ on: {{ old('is_active', $teacher->is_active ?? true) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
                 <input type="hidden" name="is_active" :value="on ? '1' : '0'">

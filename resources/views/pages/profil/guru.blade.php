@@ -7,13 +7,13 @@
     icon="bi bi-people-fill"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div x-data="{
         teachers: {{ json_encode($teachers->map(fn($t) => ['name' => $t->name, 'subject' => $t->subject, 'education' => $t->education, 'photo' => $t->photo_url])->values()) }}
     }">
 
-        <!-- Teachers Grid -->
+        
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
             <template x-for="(teacher, index) in teachers" :key="teacher.name">
                 <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
@@ -22,11 +22,11 @@
                      x-transition:enter-start="opacity-0 translate-y-4"
                      x-transition:enter-end="opacity-100 translate-y-0">
 
-                    <!-- Foto Portrait -->
+                    
                     <div class="relative">
-                        <!-- Background header biru -->
+                        
                         <div class="bg-gradient-to-b from-blue-100 to-blue-50 pt-4 pb-0">
-                            <!-- Foto persegi panjang vertikal -->
+                            
                             <div class="mx-4 overflow-hidden rounded-xl shadow-md" style="aspect-ratio: 3/4;">
                                 <img :src="teacher.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(teacher.name) + '&background=2D68C4&color=fff&size=200'"
                                      :alt="teacher.name"
@@ -37,7 +37,7 @@
                         </div>
                     </div>
 
-                    <!-- Info -->
+                    
                     <div class="p-4 flex flex-col text-center">
                         <h3 class="font-bold text-gray-800 text-sm leading-tight line-clamp-2 min-h-[2.5rem]" x-text="teacher.name"></h3>
                         <p class="text-primary text-xs font-semibold line-clamp-1 min-h-[1.25rem] mt-1" x-text="teacher.subject"></p>
@@ -49,7 +49,7 @@
     </div>
 </section>
 
-<!-- Teacher Quality Highlights -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <h2 class="text-3xl font-bold text-primary text-center mb-12">Komitmen Kami Terhadap Kualitas Pendidik</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

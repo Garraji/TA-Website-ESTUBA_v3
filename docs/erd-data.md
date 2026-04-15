@@ -1,16 +1,29 @@
 ```
 Table users {
   id bigint [pk]
-  name varchar [unique]
+  name varchar
   email varchar
   password varchar
   is_admin boolean
+}
+
+Table articles {
+  id bigint [pk]
+  title varchar
+  slug varchar
+  category varchar
+  content longtext
+  image varchar
+  author varchar
+  is_published boolean
 }
 
 Table galleries {
   id bigint [pk]
   title varchar
   slug varchar
+  category varchar
+  cover_image varchar
   date date
   is_published boolean
 }
@@ -22,26 +35,17 @@ Table gallery_photos {
   caption varchar
 }
 
-Table articles {
-  id bigint [pk]
-  title varchar
-  slug varchar
-  category varchar
-  author varchar
-  is_published boolean
-}
-
 Table teachers {
   id bigint [pk]
-  name varchar [unique]
+  name varchar
   subject varchar
-  education varchar
+  photo varchar
   is_active boolean
 }
 
 Table curriculum_subjects {
   id bigint [pk]
-  name varchar [unique]
+  name varchar
   grade varchar
   hours_per_week varchar
 }
@@ -66,13 +70,22 @@ Table achievements {
   id bigint [pk]
   title varchar
   category varchar
-  level varchar
   year smallint
+  description text
+}
+
+Table facilities {
+  id bigint [pk]
+  name varchar
+  image varchar
+  description text
+  is_active boolean
 }
 
 Table hero_slides {
   id bigint [pk]
   title varchar
+  subtitle varchar
   image varchar
   is_active boolean
 }
@@ -92,7 +105,7 @@ Table stats {
 
 Table site_settings {
   id bigint [pk]
-  key varchar [unique]
+  key varchar
   value longtext
   group varchar
 }

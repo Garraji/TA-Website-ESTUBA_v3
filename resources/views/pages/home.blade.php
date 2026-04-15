@@ -1,6 +1,6 @@
 <x-layouts.app-layout>
 
-<!-- Hero Section - Carousel -->
+
 <section class="relative w-full h-[46svh] min-h-[320px] sm:min-h-[380px] md:h-[88svh] overflow-hidden bg-primary" x-data="heroCarousel()" x-init="init()" @touchstart.passive="onTouchStart($event)" @touchend.passive="onTouchEnd($event)">
     @php
         $heroFallbackImage = $heroSlides->first()?->image_url;
@@ -34,7 +34,7 @@
                     @if($announcement->is_active)
                     <a href="{{ $announcement->link }}"
                        class="inline-flex items-center gap-2 sm:gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-3 sm:px-5 py-2 sm:py-3 rounded-full transition-all duration-300 hover:scale-105 shadow-lg group max-w-[92vw] sm:max-w-sm">
-                        {{-- Dot animasi --}}
+                        
                         <span class="relative flex-shrink-0 w-3 h-3">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75
                                 @if($announcement->type === 'success') bg-green-400
@@ -45,9 +45,9 @@
                                 @elseif($announcement->type === 'warning') bg-yellow-300
                                 @else bg-blue-300 @endif"></span>
                         </span>
-                        {{-- Teks notifikasi --}}
+                        
                         <span class="text-xs sm:text-sm font-medium italic truncate">{{ $announcement->text }}</span>
-                        {{-- Label tombol --}}
+                        
                         <span class="flex-shrink-0 bg-accent text-primary text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full group-hover:bg-yellow-400 transition-colors duration-200">
                             {{ $announcement->label }} →
                         </span>
@@ -58,7 +58,7 @@
         </div>
     @endforeach
 
-    <!-- Dots / Indicators -->
+    
     <div class="absolute bottom-3 md:bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
         @foreach($heroSlides as $index => $slide)
             <button @click="goToSlide({{ $index }})"
@@ -71,7 +71,7 @@
     </div>
 </section>
 
-<!-- Counter Statistics -->
+
 <section class="relative overflow-hidden -mt-8 md:-mt-16 py-7 md:py-14 z-30" id="counter-section">
     <div class="absolute inset-0 bg-gradient-to-r from-primary via-[#2f74d8] to-secondary"></div>
     <div class="absolute -left-20 top-0 h-44 w-44 rounded-full bg-white/10 blur-3xl"></div>
@@ -119,20 +119,20 @@
     </div>
 </section>
 
-<!-- Sambutan Kepala Sekolah -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-20" data-section="sambutan">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-        <!-- Kolom Foto -->
+        
         <div class="flex justify-center" data-anim="slide-right">
             <div class="relative w-72">
-                <!-- Dekorasi kotak biru di belakang -->
+                
                 <div class="absolute -bottom-3 -right-3 w-full h-full rounded-2xl bg-primary/10 border-2 border-primary/20"></div>
-                <!-- Dekorasi titik-titik -->
+                
                 <div class="absolute -top-4 -left-4 w-20 h-20 opacity-20"
                      style="background-image: radial-gradient(circle, #2D68C4 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
 
-                <!-- Frame foto -->
+                
                 <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white">
                     @php
                         $ppRaw = $principal['principal_photo'] ?? '';
@@ -148,7 +148,7 @@
                          width="400"
                          height="480"
                          style="aspect-ratio: 10/14;">
-                    <!-- Badge nama di bawah foto -->
+                    
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 to-transparent px-4 py-4">
                         <p class="text-white font-bold text-sm leading-tight">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</p>
                         <p class="text-blue-200 text-xs mt-0.5">Kepala Sekolah SDN 1 Banjaran</p>
@@ -157,9 +157,9 @@
             </div>
         </div>
 
-        <!-- Kolom Teks -->
+        
         <div data-anim="slide-left">
-            <!-- Label kecil -->
+            
             <span class="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">
                 Sambutan Kepala Sekolah
             </span>
@@ -167,7 +167,7 @@
                 Membangun Generasi<br><span class="text-primary">Berakhlak & Berprestasi</span>
             </h2>
 
-            <!-- Teks sambutan dengan tanda petik -->
+            
             <div class="relative pl-5 border-l-4 border-accent mb-5">
                 <p class="text-gray-600 leading-relaxed text-sm md:text-base italic">
                     "{{ $principal['principal_greeting'] ?? 'Selamat datang di SDN 1 Banjaran.' }}"
@@ -178,7 +178,7 @@
                 {{ $principal['principal_bio'] ?? '' }}
             </p>
 
-            <!-- Tanda tangan area -->
+            
             <div class="mt-6 flex items-center gap-4 pt-5 border-t border-gray-100">
                 <div>
                     <p class="font-bold text-primary text-sm">{{ $principal['principal_name'] ?? 'Kepala Sekolah' }}</p>
@@ -189,7 +189,7 @@
     </div>
 </section>
 
-<!-- Tentang Singkat -->
+
 <section class="bg-background py-20" data-section="tentang">
     <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-8">
@@ -220,7 +220,7 @@
         </div>
     </div>
 </section>
-<!-- Prestasi Unggulan -->
+
 <section class="bg-background py-20" data-section="prestasi">
     <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-8">
@@ -245,7 +245,7 @@
     </div>
 </section>
 
-<!-- Berita Terbaru -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-20" data-section="berita">
     <div class="text-center mb-8">
         <p class="section-kicker mx-auto">Informasi</p>
@@ -273,7 +273,7 @@
     </div>
 </section>
 
-<!-- Galeri Preview -->
+
 <section class="bg-background py-20" data-section="galeri">
     <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-8">
@@ -302,7 +302,7 @@
 
 @include('components.facilities-section')
 
-<!-- Ekstrakurikuler -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-20" data-section="ekskul">
     <div class="text-center mb-8">
         <p class="section-kicker mx-auto">Kegiatan Siswa</p>
@@ -325,7 +325,7 @@
     </div>
 </section>
 
-<!-- Location & Maps -->
+
 <section class="bg-background pt-20 pb-10" data-section="lokasi">
     <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-8">
@@ -368,7 +368,7 @@
     </div>
 </section>
 
-<!-- CTA Section -->
+
 <section class="bg-gradient-primary py-10" data-section="cta">
     <div class="max-w-3xl mx-auto px-4 text-center text-white" data-anim="zoom-in">
         <h2 class="text-2xl font-semibold mb-2">Daftarkan Anak Anda Sekarang</h2>
@@ -380,18 +380,10 @@
 
 
 <style>
-    /* =============================================
-       SCROLL ANIMATION SYSTEM
-       Tipe: slide-up, slide-left, slide-right,
-             scale-up, zoom-in, flip-up
-    ============================================= */
-
-    [data-anim] {
+[data-anim] {
         will-change: transform, opacity;
     }
-
-    /* slide-up */
-    [data-anim="slide-up"] {
+[data-anim="slide-up"] {
         opacity: 0;
         transform: translateY(50px);
         transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -401,9 +393,7 @@
         opacity: 1;
         transform: translateY(0);
     }
-
-    /* fade-up: fade kuat + naik, paling natural */
-    [data-anim="fade-up"] {
+[data-anim="fade-up"] {
         opacity: 0;
         transform: translateY(40px);
         transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
@@ -413,9 +403,7 @@
         opacity: 1;
         transform: translateY(0);
     }
-
-    /* slide-left (masuk dari kanan) */
-    [data-anim="slide-left"] {
+[data-anim="slide-left"] {
         opacity: 0;
         transform: translateX(60px);
         transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -425,9 +413,7 @@
         opacity: 1;
         transform: translateX(0);
     }
-
-    /* slide-right (masuk dari kiri) */
-    [data-anim="slide-right"] {
+[data-anim="slide-right"] {
         opacity: 0;
         transform: translateX(-60px);
         transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -437,9 +423,7 @@
         opacity: 1;
         transform: translateX(0);
     }
-
-    /* scale-up */
-    [data-anim="scale-up"] {
+[data-anim="scale-up"] {
         opacity: 0;
         transform: scale(0.88) translateY(24px);
         transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -449,9 +433,7 @@
         opacity: 1;
         transform: scale(1) translateY(0);
     }
-
-    /* zoom-in */
-    [data-anim="zoom-in"] {
+[data-anim="zoom-in"] {
         opacity: 0;
         transform: scale(0.8);
         transition: opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -461,9 +443,7 @@
         opacity: 1;
         transform: scale(1);
     }
-
-    /* Section heading: fade + slide up saat masuk */
-    [data-section] h2,
+[data-section] h2,
     [data-section] > div > h2,
     [data-section] > div > div > h2 {
         opacity: 0;
@@ -476,8 +456,7 @@
         opacity: 1;
         transform: translateY(0);
     }
-    /* Sub-heading / deskripsi section */
-    [data-section] > p.text-center,
+[data-section] > p.text-center,
     [data-section] > div > p.text-center,
     [data-section] > div > div > p.text-center {
         opacity: 0;
@@ -493,15 +472,8 @@
 </style>
 
 <script>
-    // =============================================
-    // UNIVERSAL SCROLL ANIMATION ENGINE
-    // Mendukung: slide-up, slide-left, slide-right,
-    //            scale-up, zoom-in
-    // Reset + replay setiap kali masuk viewport
-    // =============================================
     (function() {
         function initAnimations() {
-            // Observer untuk elemen individual [data-anim]
             const elemObs = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     const el = entry.target;
@@ -513,8 +485,6 @@
                     }
                 });
             }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-            // Observer untuk section — heading underline + trigger children
             const sectionObs = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -546,10 +516,7 @@
             visibilityHandler: null,
 
             init() {
-                // Set initial slide
                 this.currentSlide = 0;
-
-                // Start auto-play
                 this.startAutoPlay();
 
                 this.visibilityHandler = () => {
@@ -608,8 +575,6 @@
             }
         }
     }
-
-    // Counter Animation - triggers EVERY time section enters viewport
     function animateCounter(el) {
         const target = parseInt(el.dataset.target);
         const valueEl = el.querySelector('.counter-value');
@@ -617,8 +582,6 @@
         const index = parseInt(el.dataset.index);
         const duration = 3800;
         const delay = index * 200;
-
-        // Reset dulu sebelum animasi
         valueEl.textContent = '0';
         if (barEl) {
             barEl.style.transition = 'none';
@@ -626,13 +589,10 @@
         }
 
         setTimeout(() => {
-            // Animate bar
             if (barEl) {
                 barEl.style.transition = 'transform 2s cubic-bezier(0.25, 1, 0.5, 1)';
                 barEl.style.transform = 'scaleX(1)';
             }
-
-            // Easing lebih lembut agar kenaikan angka tidak terlalu cepat di awal.
             const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
             const startTime = performance.now();
 
@@ -652,8 +612,6 @@
             requestAnimationFrame(update);
         }, delay);
     }
-
-    // Observer tanpa .once — trigger SETIAP kali masuk viewport
     const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {

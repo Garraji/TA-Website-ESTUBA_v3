@@ -25,7 +25,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Judul --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Judul Prestasi <span class="text-red-500">*</span></label>
                 <input type="text" name="title" value="{{ old('title', $achievement->title ?? '') }}"
@@ -34,7 +34,7 @@
                 @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Kategori --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Kategori <span class="text-red-500">*</span></label>
                 <select name="category" required
@@ -47,7 +47,7 @@
                 @error('category') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Tingkat --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Tingkat <span class="text-red-500">*</span></label>
                 <input type="text" name="level" value="{{ old('level', $achievement->level ?? '') }}"
@@ -56,7 +56,7 @@
                 @error('level') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Tahun & Bulan --}}
+            
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Tahun <span class="text-red-500">*</span></label>
@@ -83,7 +83,7 @@
                 </div>
             </div>
 
-            {{-- Deskripsi --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea name="description" rows="4"
@@ -91,7 +91,7 @@
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Unggulan --}}
+            
             <div class="mb-4" x-data="{ on: {{ old('is_featured', $achievement->is_featured ?? false) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Prestasi Unggulan</label>
                 <input type="hidden" name="is_featured" :value="on ? '1' : '0'">
@@ -108,7 +108,7 @@
                 </div>
             </div>
 
-            {{-- Foto Prestasi --}}
+            
             @php $initPhoto = $achievement->photo_url ?? ''; @endphp
             <div class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl"
                  x-data="{ preview: {{ json_encode($initPhoto) }}, removePhoto: false }">
@@ -120,7 +120,7 @@
 
                 <input type="hidden" name="remove_photo" :value="removePhoto ? '1' : '0'">
 
-                {{-- Current photo preview --}}
+                
                 <div class="flex items-start gap-4">
                     <div class="w-28 h-20 rounded-xl overflow-hidden flex-shrink-0 border border-gray-200 bg-gray-100">
                         <img x-show="preview && !removePhoto" :src="preview" class="w-full h-full object-cover" alt="Preview foto" x-cloak>

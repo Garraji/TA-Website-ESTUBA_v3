@@ -1,4 +1,4 @@
-<!-- Facility Card Component -->
+
 <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-2xl hover:scale-105 transition-all duration-300 hover:-translate-y-1 group cursor-pointer border-t-4 border-transparent group-hover:border-primary">
     <div class="text-6xl text-accent mb-4 group-hover:scale-125 transition-transform duration-300 group-hover:-rotate-6">
         {{ $icon ?? '🏫' }}

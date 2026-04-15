@@ -8,16 +8,16 @@ use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
-    private array $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+    private array $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     private array $timeSlots = [
         '07.00 – 07.35', '07.35 – 08.10', '08.10 – 08.45',
-        '08.45 – 09.20', '09.20 – 09.35', '09.35 – 10.10',
+        '08.45 – 09.00', '09.00 – 09.35', '09.35 – 10.10',
         '10.10 – 10.45', '10.45 – 11.00', '11.00 – 11.35',
-        '11.35 – 12.10',
+        '11.50 – 12.25', '12.25 – 13.00',
     ];
 
-    private array $breakIndexes = [4, 7];
+    private array $breakIndexes = [3, 7];
 
     public function index()
     {
@@ -35,7 +35,7 @@ class ScheduleController extends Controller
         if (! $schedule) {
             $schedule = new Schedule([
                 'class_grade'   => $classGrade,
-                'academic_year' => '2024/2025',
+                'academic_year' => '2025/2026',
                 'data'          => [],
             ]);
         }
@@ -69,7 +69,7 @@ class ScheduleController extends Controller
 
             $data[$timeKey] = [];
             foreach ($this->days as $day) {
-                // PHP request parsing may normalize dots in array keys to underscores.
+                
                 $normalizedTime = str_replace('.', '_', $originalTime);
                 $value = $slotsInput[$originalTime][$day]
                     ?? $slotsInput[$normalizedTime][$day]

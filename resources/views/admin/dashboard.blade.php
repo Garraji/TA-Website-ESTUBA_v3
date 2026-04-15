@@ -1,16 +1,16 @@
 <x-admin.layouts.app>
 
-    {{-- ── WELCOME BANNER ─────────────────────────────────────────── --}}
+    
     <div class="rounded-3xl mb-6 overflow-hidden relative"
          style="background: linear-gradient(135deg, #0f1f3d 0%, #1a3c78 55%, #2354a4 100%);">
-        {{-- decorative circles --}}
+        
         <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full opacity-10"
              style="background:radial-gradient(circle,#FFB703,transparent 70%);"></div>
         <div class="absolute bottom-0 left-24 w-32 h-32 rounded-full opacity-10"
              style="background:radial-gradient(circle,#7BCAEF,transparent 70%);"></div>
 
         <div class="relative p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
-            {{-- Avatar large --}}
+            
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-extrabold flex-shrink-0 shadow-lg"
                  style="background:linear-gradient(135deg,#FFB703,#fb8c00);color:#0f1f3d;">
                 {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    {{-- ── STATS CARDS ─────────────────────────────────────────────── --}}
+    
     <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
         @php
         $cards = [
@@ -55,7 +55,7 @@
         <a href="{{ route($card['route']) }}"
            class="card-lift group relative bg-white rounded-2xl border border-blue-50 p-5 overflow-hidden block"
            style="box-shadow:0 4px 18px rgba(45,104,196,0.09);">
-            {{-- gradient strip top --}}
+            
             <div class="absolute top-0 left-0 right-0 h-1 rounded-t-2xl"
                  style="background:linear-gradient(90deg,{{ $card['from'] }},{{ $card['to'] }});"></div>
 
@@ -72,10 +72,10 @@
         @endforeach
     </div>
 
-    {{-- ── BOTTOM TWO COLUMNS ──────────────────────────────────────── --}}
+    
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
-        {{-- Recent Messages ----------------------------------------- --}}
+        
         <div class="bg-white rounded-2xl border border-blue-50 overflow-hidden"
              style="box-shadow:0 4px 18px rgba(45,104,196,0.09);">
             <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
@@ -125,7 +125,7 @@
             </div>
         </div>
 
-        {{-- Recent Articles ----------------------------------------- --}}
+        
         <div class="bg-white rounded-2xl border border-blue-50 overflow-hidden"
              style="box-shadow:0 4px 18px rgba(45,104,196,0.09);">
             <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">

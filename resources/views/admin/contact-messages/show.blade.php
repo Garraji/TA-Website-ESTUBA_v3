@@ -6,7 +6,7 @@
     />
 
     <div class="max-w-2xl space-y-4">
-        {{-- Card Pesan --}}
+        
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <div class="flex items-start justify-between mb-6">
                 <div>
@@ -51,7 +51,7 @@
             </div>
         </div>
 
-        {{-- Aksi --}}
+        
         <div class="flex items-center space-x-3">
             <a href="{{ route('admin.contact-messages.index') }}"
                class="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition">

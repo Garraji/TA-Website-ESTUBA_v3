@@ -12,14 +12,10 @@
 
     <style>
         [x-cloak] { display: none !important; }
-
-        /* Sidebar scrollbar */
-        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
         .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
         .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
-
-        /* Nav item */
-        .nav-item {
+.nav-item {
             display: flex; align-items: center; gap: 9px;
             margin: 1px 8px; padding: 7px 9px;
             border-radius: 10px; font-size: 12.5px; font-weight: 500;
@@ -42,9 +38,7 @@
         }
         .nav-item.active .nav-icon { background: rgba(255,183,3,0.2); color: #FFB703; }
         .nav-item:hover .nav-icon  { background: rgba(255,255,255,0.11); }
-
-        /* Section divider */
-        .nav-section {
+.nav-section {
             display: flex; align-items: center; gap: 7px;
             margin: 13px 10px 3px;
         }
@@ -57,9 +51,7 @@
             text-transform: uppercase; color: rgba(255,255,255,0.25);
             white-space: nowrap;
         }
-
-        /* Card hover lift */
-        .card-lift { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.card-lift { transition: transform 0.18s ease, box-shadow 0.18s ease; }
         .card-lift:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 32px rgba(45,104,196,0.13) !important;
@@ -72,14 +64,14 @@
     x-data="{ sidebarOpen: window.innerWidth >= 1024, hapusModal: { buka: false, url: '', label: '', csrf: '' } }"
     @buka-hapus-modal.window="hapusModal = { buka: true, url: $event.detail.url, label: $event.detail.label, csrf: '{{ csrf_token() }}' }">
 
-    {{-- ═══════════════ SIDEBAR ═══════════════ --}}
+    
     <aside class="fixed top-0 left-0 h-full w-[15.5rem] z-50 flex flex-col select-none
                   transform transition-transform duration-300"
            style="background: linear-gradient(170deg, #0d1b3e 0%, #0f2460 60%, #162f7a 100%);
                   box-shadow: 4px 0 24px rgba(13,27,62,0.35);"
            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
 
-        {{-- Brand --}}
+        
         <div class="flex items-center gap-3 px-4 py-4"
              style="border-bottom: 1px solid rgba(255,255,255,0.07);">
             <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg"
@@ -92,7 +84,7 @@
             </div>
         </div>
 
-        {{-- Nav --}}
+        
         <nav class="sidebar-scroll flex-1 overflow-y-auto py-2">
             @php
                 $cur = request()->route()?->getName() ?? '';
@@ -203,10 +195,15 @@
                 <span class="nav-icon"><i class="bi bi-backpack2-fill"></i></span>
                 <span>SPMB / PPDB</span>
             </a>
+            <a href="{{ route('admin.settings.seo') }}"
+               class="nav-item {{ $cur === 'admin.settings.seo' ? 'active' : '' }}">
+                <span class="nav-icon"><i class="bi bi-search"></i></span>
+                <span>Pengaturan SEO</span>
+            </a>
             <div class="h-3"></div>
         </nav>
 
-        {{-- User Footer --}}
+        
         <div class="px-3 py-3 flex-shrink-0"
              style="border-top:1px solid rgba(255,255,255,0.07); background:rgba(0,0,0,0.2);">
             <div class="flex items-center gap-2.5">
@@ -232,17 +229,17 @@
         </div>
     </aside>
 
-    {{-- Sidebar backdrop (mobile) --}}
+    
     <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
          class="fixed inset-0 bg-black/55 backdrop-blur-sm z-40 lg:hidden"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
          x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
     </div>
 
-    {{-- ═══════════════ MAIN AREA ═══════════════ --}}
+    
     <div class="lg:pl-[15.5rem] min-h-screen flex flex-col">
 
-        {{-- Topbar --}}
+        
         <header class="sticky top-0 z-30 flex items-center gap-3 px-4 md:px-6"
                 style="height:58px; background:#fff;
                        border-bottom:1px solid #dce6f5;
@@ -253,7 +250,7 @@
                 <i class="bi bi-list text-xl"></i>
             </button>
 
-            {{-- Breadcrumb --}}
+            
             <div class="hidden sm:flex items-center gap-2 text-sm flex-1 min-w-0">
                 <span class="font-semibold" style="color:#2D68C4;">Admin</span>
                 <i class="bi bi-chevron-right text-gray-300 text-xs"></i>
@@ -279,6 +276,7 @@
                             str_contains($rn, 'vision-mission')   => 'Visi & Misi',
                             str_contains($rn, 'principal')        => 'Kepala Sekolah',
                             str_contains($rn, 'spmb')             => 'SPMB / PPDB',
+                            str_contains($rn, 'settings.seo')     => 'Pengaturan SEO',
                             default                                => 'Pengaturan',
                         };
                     @endphp
@@ -304,7 +302,7 @@
             </div>
         </header>
 
-        {{-- Flash alerts --}}
+        
         <div class="px-4 md:px-6 pt-5 space-y-2.5">
             @if(session('success'))
             <div class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium"
@@ -330,12 +328,12 @@
             @endif
         </div>
 
-        {{-- Page content --}}
+        
         <main class="flex-1 px-4 md:px-6 pt-5 pb-10">
             {{ $slot }}
         </main>
 
-        {{-- Footer --}}
+        
         <div class="px-6 py-3 flex items-center justify-between flex-wrap gap-2"
              style="border-top:1px solid #dce6f5; background:#f4f8ff;">
             <p style="font-size:11.5px; color:#94a3b8;">
@@ -345,7 +343,7 @@
         </div>
     </div>
 
-    {{-- ═══════════════ DELETE MODAL ═══════════════ --}}
+    
     <div x-show="hapusModal.buka" x-cloak
          class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"

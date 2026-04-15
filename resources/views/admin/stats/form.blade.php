@@ -24,7 +24,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Label --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Label <span class="text-red-500">*</span></label>
                 <input type="text" name="label" value="{{ old('label', $stat->label ?? '') }}"
@@ -33,7 +33,7 @@
                 @error('label') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Angka --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Angka / Nilai <span class="text-red-500">*</span></label>
                 <input type="number" name="number" value="{{ old('number', $stat->number ?? '') }}"
@@ -42,7 +42,7 @@
                 @error('number') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Ikon --}}
+            
             <div class="mb-4" x-data="{ iconClass: '{{ old('icon', $stat->icon ?? 'bi bi-star') }}' }">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Ikon (Bootstrap Icons)</label>
                 <div class="flex items-center gap-3">
@@ -58,7 +58,7 @@
                 @error('icon') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Urutan --}}
+            
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label>
                 <input type="number" name="sort_order" value="{{ old('sort_order', $stat->sort_order ?? 0) }}"

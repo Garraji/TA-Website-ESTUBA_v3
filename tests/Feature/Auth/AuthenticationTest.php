@@ -48,7 +48,7 @@ test('non admin users can not authenticate using the login screen', function () 
 });
 
 test('users can logout', function () {
-    /** @var User $user */
+    
     $user = User::factory()->create(['is_admin' => true]);
 
     $response = actingAs($user)->post('/logout');

@@ -25,7 +25,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Judul --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Judul <span class="text-red-500">*</span></label>
                 <input type="text" name="title" value="{{ old('title', $slide->title ?? '') }}"
@@ -34,7 +34,7 @@
                 @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Subjudul --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Subjudul</label>
                 <input type="text" name="subtitle" value="{{ old('subtitle', $slide->subtitle ?? '') }}"
@@ -42,7 +42,7 @@
                 @error('subtitle') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Gambar --}}
+            
             @php $initImg = ($slide->exists && $slide->image_url) ? $slide->image_url : ''; @endphp
             <div class="mb-4" x-data="{ preview: {{ json_encode($initImg) }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Slide</label>
@@ -62,7 +62,7 @@
                 @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Urutan --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label>
                 <input type="number" name="sort_order" value="{{ old('sort_order', $slide->sort_order ?? 0) }}"
@@ -71,7 +71,7 @@
                 @error('sort_order') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Status Aktif --}}
+            
             <div class="mb-6" x-data="{ on: {{ old('is_active', $slide->is_active ?? false) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Status Slide</label>
                 <input type="hidden" name="is_active" :value="on ? '1' : '0'">

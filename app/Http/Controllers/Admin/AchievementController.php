@@ -36,7 +36,7 @@ class AchievementController extends Controller
         $data['month']       = $request->filled('month') ? $request->month : null;
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('achievements', 'public');
+            $data['photo'] = $this->storeCompressedImage($request->file('photo'), 'achievements');
         }
 
         Achievement::create($data);
@@ -64,7 +64,7 @@ class AchievementController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['month']       = $request->filled('month') ? $request->month : null;
 
-        // Remove existing photo if requested
+        
         if ($request->boolean('remove_photo')) {
             if ($achievement->photo) {
                 Storage::disk('public')->delete($achievement->photo);
@@ -72,12 +72,12 @@ class AchievementController extends Controller
             $data['photo'] = null;
         }
 
-        // Replace with new upload
+        
         if ($request->hasFile('photo')) {
             if ($achievement->photo) {
                 Storage::disk('public')->delete($achievement->photo);
             }
-            $data['photo'] = $request->file('photo')->store('achievements', 'public');
+            $data['photo'] = $this->storeCompressedImage($request->file('photo'), 'achievements');
         }
 
         unset($data['remove_photo']);

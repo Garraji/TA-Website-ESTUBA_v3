@@ -7,7 +7,7 @@
     icon="bi bi-trophy-fill"
 />
 
-<!-- Main Content -->
+
 <section class="max-w-6xl mx-auto px-4 page-surface py-16">
     <div x-data="{
         achievements: {{ json_encode($achievementsArray) }},
@@ -23,7 +23,7 @@
             });
         }
     }">
-        <!-- Achievements Timeline -->
+        
         <div class="space-y-5 md:space-y-6">
             <template x-for="(achievement, index) in filteredAchievements" :key="index">
                 <div class="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_18px_42px_-28px_rgba(17,42,89,0.6)] hover:shadow-[0_24px_50px_-26px_rgba(12,38,84,0.75)] transition-all duration-300" x-show="true" x-transition>
@@ -70,7 +70,7 @@
                 </div>
             </template>
 
-            <!-- Empty State -->
+            
             <template x-if="filteredAchievements.length === 0">
                 <div class="text-center py-12">
                     <p class="text-gray-500 text-lg">Tidak ada data prestasi.</p>
@@ -80,7 +80,7 @@
     </div>
 </section>
 
-<!-- Pembinaan Prestasi -->
+
 <section class="bg-background py-16">
     <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-3xl font-bold text-primary text-center mb-2">Pembinaan Prestasi</h2>

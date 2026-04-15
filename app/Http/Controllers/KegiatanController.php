@@ -14,7 +14,7 @@ class KegiatanController extends Controller
     {
         $articles = Article::published()->orderByDesc('published_at')->get();
 
-        // Transform to arrays for Alpine.js json_encode compatibility
+        
         $articlesArray = $articles->map(fn($a) => [
             'title'    => $a->title,
             'slug'     => $a->slug,
@@ -71,7 +71,7 @@ class KegiatanController extends Controller
         $galleriesCollection = Gallery::published()->orderByDesc('date')->with('photos')->get();
         $categories          = ['Semua'] + $galleriesCollection->pluck('category')->unique()->values()->toArray();
 
-        // Pass as array for Alpine.js lightbox
+        
         $galleriesArray = $galleriesCollection->map(fn($g) => [
             'title'    => $g->title,
             'slug'     => $g->slug,
@@ -100,7 +100,7 @@ class KegiatanController extends Controller
     {
         $extracurriculars = Extracurricular::active()->get();
 
-        // Pass as array (blade + Alpine modal uses json_encode per card)
+        
         $extracurricularsArray = $extracurriculars->map(fn($e) => [
             'name'        => $e->name,
             'icon'        => $e->icon,

@@ -26,9 +26,9 @@ class Gallery extends Model
         return $query->where('is_published', true);
     }
 
-    /**
-     * Auto-generate a unique slug from title.
-     */
+    
+
+
     public static function generateSlug(string $title, ?int $exceptId = null): string
     {
         $slug = Str::slug($title);
@@ -61,7 +61,7 @@ class Gallery extends Model
         return 'https://picsum.photos/640/400?random=' . $this->id;
     }
 
-    // Alias used in admin views
+    
     public function getCoverImageUrlAttribute(): string
     {
         return $this->getCoverUrlAttribute();

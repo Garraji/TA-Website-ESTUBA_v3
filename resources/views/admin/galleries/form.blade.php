@@ -25,7 +25,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Judul --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Judul <span class="text-red-500">*</span></label>
                 <input type="text" name="title" value="{{ old('title', $gallery->title ?? '') }}"
@@ -34,7 +34,7 @@
                 @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Kategori --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
                 <select name="category"
@@ -47,7 +47,7 @@
                 @error('category') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Deskripsi --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea name="description" rows="3"
@@ -55,7 +55,7 @@
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Gambar Sampul --}}
+            
             @php $initCover = ($gallery->exists && $gallery->cover_image_url) ? $gallery->cover_image_url : ''; @endphp
             <div class="mb-4" x-data="{ preview: {{ json_encode($initCover) }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Sampul</label>
@@ -75,7 +75,7 @@
                 @error('cover_image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Tanggal --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Kegiatan</label>
                 <input type="date" name="date" value="{{ old('date', $gallery->exists ? ($gallery->date?->format('Y-m-d') ?? '') : '') }}"
@@ -83,7 +83,7 @@
                 @error('date') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Terbitkan --}}
+            
             <div class="mb-6" x-data="{ on: {{ old('is_published', $gallery->is_published ?? false) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Visibilitas</label>
                 <input type="hidden" name="is_published" :value="on ? '1' : '0'">

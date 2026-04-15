@@ -5,7 +5,7 @@
     $socialYoutube = trim($schoolSettings['social_youtube'] ?? '');
 @endphp
 
-<!-- Header Component -->
+
 <header x-data="{
     isSticky: false,
     mobileMenuOpen: false,
@@ -28,7 +28,7 @@
 @keydown.escape.window="closeMobileMenu()"
 class="sticky top-0 z-[70] bg-white transition-all duration-300"
 :class="isSticky ? 'shadow-[0_16px_32px_-22px_rgba(16,45,92,0.75)] border-b border-accent/45 backdrop-blur-sm bg-white/95' : 'shadow-md border-b border-transparent'">
-    <!-- Top Bar Info -->
+    
     <div class="bg-gradient-to-r from-primary to-secondary text-white text-xs py-2 hidden md:block">
         <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
             <div class="flex items-center space-x-6">
@@ -56,11 +56,11 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
         </div>
     </div>
 
-    <!-- Main Navigation Bar -->
+    
     <nav class="bg-primary text-white relative overflow-visible border-b border-white/20 shadow-[0_12px_28px_-20px_rgba(6,22,46,0.8)]">
         <div class="pointer-events-none absolute inset-0 opacity-35" style="background: linear-gradient(110deg, rgba(255,255,255,0.08), rgba(255,255,255,0) 30%, rgba(255,255,255,0.1) 62%, rgba(255,255,255,0));"></div>
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <!-- Logo & Branding -->
+            
             <a href="/" class="min-w-0 flex items-center space-x-3 hover:opacity-90 transition mr-1 sm:mr-3 lg:mr-8">
                 <div class="w-10 h-10 flex items-center justify-center overflow-hidden flex-shrink-0">
                     <img src="{{ asset('images/logo_sd.png') }}" alt="Logo SDN 1 Banjaran" class="w-full h-full object-contain" width="40" height="40" loading="eager" decoding="async" fetchpriority="high">
@@ -71,13 +71,13 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
                 </div>
             </a>
 
-            <!-- Desktop Menu -->
+            
             <div class="hidden lg:flex items-center space-x-1">
                 <a href="/" class="px-4 py-2 hover:bg-white/12 rounded-lg transition font-medium duration-200 border border-transparent hover:border-white/15">
                     <i class="bi bi-house mr-2"></i>Beranda
                 </a>
 
-                <!-- Profil Dropdown -->
+                
                 <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'profil'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/12 rounded-lg transition font-medium duration-200 flex items-center space-x-1 border border-transparent hover:border-white/15">
                         <span><i class="bi bi-person-circle mr-1"></i>Profil</span>
@@ -106,7 +106,7 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
                     </div>
                 </div>
 
-                <!-- Akademik Dropdown -->
+                
                 <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'akademik'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/12 rounded-lg transition font-medium duration-200 flex items-center space-x-1 border border-transparent hover:border-white/15">
                         <span><i class="bi bi-book mr-1"></i>Akademik</span>
@@ -132,7 +132,7 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
                     </div>
                 </div>
 
-                <!-- Kegiatan Dropdown -->
+                
                 <div @mouseenter="clearTimeout(dropdownTimer); activeDropdown = 'kegiatan'" @mouseleave="dropdownTimer = setTimeout(() => activeDropdown = null, 200)" class="relative">
                     <button class="px-4 py-2 hover:bg-white/12 rounded-lg transition font-medium duration-200 flex items-center space-x-1 border border-transparent hover:border-white/15">
                         <span><i class="bi bi-calendar3 mr-1"></i>Kegiatan</span>
@@ -162,13 +162,13 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
                     <i class="bi bi-mortarboard mr-2"></i>SPMB
                 </a>
 
-                <!-- CTA Button -->
+                
                 <a href="{{ route('kontak') }}" class="ml-2 bg-accent hover:bg-yellow-500 text-primary font-bold px-4 py-2 rounded-xl transition-all duration-200 ease-out transform-gpu hover:-translate-y-1 active:translate-y-px active:scale-[0.97] shadow-md hover:shadow-xl active:shadow-sm">
                     <i class="bi bi-envelope mr-2"></i>Hubungi
                 </a>
             </div>
 
-            <!-- Mobile Menu Toggle -->
+            
             <button @click="toggleMobileMenu()" data-menu-toggle class="lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 text-2xl hover:bg-white/20 transition-all duration-250 transform-gpu active:scale-95 active:rotate-3 shadow-sm" :class="mobileMenuOpen ? 'text-primary bg-white shadow-md ring-2 ring-white/35' : 'text-white'" aria-label="Toggle menu navigasi mobile" :aria-expanded="mobileMenuOpen ? 'true' : 'false'">
                 <i :class="mobileMenuOpen ? 'bi bi-x-lg rotate-180 scale-110' : 'bi bi-list rotate-0 scale-100'" class="transition-transform duration-300 ease-out"></i>
             </button>
@@ -185,7 +185,7 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
              @click="closeMobileMenu()"
              aria-hidden="true"></div>
 
-        <!-- Mobile Menu -->
+        
         <div x-show="mobileMenuOpen" x-cloak style="display:none;"
                x-transition:enter="transition ease-out duration-260"
                x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98] max-h-0"
@@ -195,7 +195,7 @@ class="sticky top-0 z-[70] bg-white transition-all duration-300"
                x-transition:leave-end="opacity-0 -translate-y-2 scale-[0.98] max-h-0"
              data-mobile-menu
              @click.outside="closeMobileMenu()"
-             class="lg:hidden absolute left-0 right-0 top-full z-50 bg-gradient-to-b from-blue-700 to-blue-800 px-4 pt-3 pb-4 border-t border-secondary/30 overflow-hidden max-h-[calc(100vh-5.5rem)] overflow-y-auto shadow-2xl">
+             class="lg:hidden absolute left-0 right-0 top-full z-50 card-blue-gradient px-4 pt-3 pb-4 border-t border-secondary/30 overflow-hidden max-h-[calc(100vh-5.5rem)] overflow-y-auto shadow-2xl">
             <div class="space-y-2">
                 <div class="grid grid-cols-2 gap-2 pb-2 border-b border-white/15">
                     <a href="{{ route('spmb') }}" @click="closeMobileMenu()" class="block bg-secondary hover:bg-secondary/90 text-primary font-bold px-3 py-2.5 rounded-lg transition text-center text-sm shadow-sm" x-transition:enter="transition ease-out duration-250" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0">

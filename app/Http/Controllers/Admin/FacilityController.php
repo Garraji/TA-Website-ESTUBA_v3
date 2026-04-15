@@ -35,7 +35,7 @@ class FacilityController extends Controller
         $data['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = $this->storeCompressedImage($request->file('image'), 'facilities');
         }
 
         Facility::create($data);
@@ -65,7 +65,7 @@ class FacilityController extends Controller
             if ($facility->image) {
                 Storage::disk('public')->delete($facility->image);
             }
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = $this->storeCompressedImage($request->file('image'), 'facilities');
         } else {
             unset($data['image']);
         }

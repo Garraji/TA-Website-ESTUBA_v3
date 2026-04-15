@@ -14,22 +14,16 @@
     <style>
         [x-cloak] { display: none !important; }
         body { font-family: 'Inter', sans-serif; }
-
-        /* ── Sidebar scrollbar ── */
-        #admin-sidebar .sidebar-nav::-webkit-scrollbar { width: 3px; }
+#admin-sidebar .sidebar-nav::-webkit-scrollbar { width: 3px; }
         #admin-sidebar .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
         #admin-sidebar .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
-
-        /* ── Active nav item ── */
-        .nav-active {
+.nav-active {
             background: linear-gradient(135deg, rgba(255,183,3,0.18) 0%, rgba(255,183,3,0.07) 100%);
             color: #FFB703 !important;
             border-left: 3px solid #FFB703;
         }
         .nav-active i { color: #FFB703 !important; }
-
-        /* ── Sidebar section label line ── */
-        .nav-section {
+.nav-section {
             position: relative;
             display: flex;
             align-items: center;
@@ -42,16 +36,10 @@
             height: 1px;
             background: rgba(255,255,255,0.07);
         }
-
-        /* ── Toast slide-in ── */
-        @keyframes toastIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes toastIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
         .toast-enter { animation: toastIn 0.3s ease forwards; }
-
-        /* ── Page fade-in ── */
-        .page-content { animation: toastIn 0.25s ease; }
-
-        /* ── Card hover lift ── */
-        .card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.page-content { animation: toastIn 0.25s ease; }
+.card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .card-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
     </style>
 </head>
@@ -62,21 +50,17 @@
     }"
     @buka-hapus-modal.window="hapusModal = { buka: true, url: $event.detail.url, label: $event.detail.label, csrf: '{{ csrf_token() }}' }">
 
-    {{-- ────────────────────────────────────────────────────────────
-         SIDEBAR OVERLAY (mobile)
-    ──────────────────────────────────────────────────────────────── --}}
+    
     <div x-show="sidebarOpen" @click="sidebarOpen = false"
          class="fixed inset-0 z-20 bg-black/60 backdrop-blur-sm lg:hidden" x-cloak></div>
 
-    {{-- ────────────────────────────────────────────────────────────
-         SIDEBAR
-    ──────────────────────────────────────────────────────────────── --}}
+    
     <aside id="admin-sidebar"
            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
            class="fixed inset-y-0 left-0 z-30 w-64 text-white transform transition-transform duration-300 ease-in-out lg:translate-x-0 flex flex-col select-none"
            style="background: #0f1f3d;">
 
-        {{-- Brand -------------------------------------------------------- --}}
+        
         <div class="flex items-center gap-3 px-5 py-5" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
             <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg"
                  style="background: linear-gradient(135deg, #FFB703 0%, #fb8c00 100%);">
@@ -88,7 +72,7 @@
             </div>
         </div>
 
-        {{-- Nav ---------------------------------------------------------- --}}
+        
         <nav class="sidebar-nav flex-1 overflow-y-auto py-3 text-sm">
 
             @php
@@ -108,13 +92,13 @@
             }
             @endphp
 
-            {{-- Dashboard --}}
+            
             <div class="nav-section">
                 <span class="text-[9px] font-bold tracking-[0.12em] uppercase" style="color:rgba(255,255,255,0.3);">Beranda</span>
             </div>
             {!! navLink('admin.dashboard', 'bi bi-grid-1x2-fill', 'Dashboard', $current) !!}
 
-            {{-- Konten --}}
+            
             <div class="nav-section">
                 <span class="text-[9px] font-bold tracking-[0.12em] uppercase" style="color:rgba(255,255,255,0.3);">Konten Utama</span>
             </div>
@@ -122,7 +106,7 @@
             {!! navLink('admin.announcement.edit', 'bi bi-megaphone-fill', 'Pengumuman', $current) !!}
             {!! navLink('admin.stats.index', 'bi bi-bar-chart-fill', 'Statistik', $current) !!}
 
-            {{-- Akademik --}}
+            
             <div class="nav-section">
                 <span class="text-[9px] font-bold tracking-[0.12em] uppercase" style="color:rgba(255,255,255,0.3);">Akademik</span>
             </div>
@@ -130,7 +114,7 @@
             {!! navLink('admin.curriculum.index', 'bi bi-book-fill', 'Kurikulum', $current) !!}
             {!! navLink('admin.schedules.index', 'bi bi-calendar3', 'Jadwal', $current) !!}
 
-            {{-- Kegiatan --}}
+            
             <div class="nav-section">
                 <span class="text-[9px] font-bold tracking-[0.12em] uppercase" style="color:rgba(255,255,255,0.3);">Kegiatan</span>
             </div>
@@ -138,13 +122,13 @@
             {!! navLink('admin.galleries.index', 'bi bi-images', 'Galeri Foto', $current) !!}
             {!! navLink('admin.extracurriculars.index', 'bi bi-lightning-charge-fill', 'Ekstrakurikuler', $current) !!}
 
-            {{-- SDM --}}
+            
             <div class="nav-section">
                 <span class="text-[9px] font-bold tracking-[0.12em] uppercase" style="color:rgba(255,255,255,0.3);">Sumber Daya</span>
             </div>
             {!! navLink('admin.teachers.index', 'bi bi-person-video3', 'Data Guru', $current) !!}
 
-            {{-- Pesan & Config --}}
+            
             <div class="nav-section">
                 <span class="text-[9px] font-bold tracking-[0.12em] uppercase" style="color:rgba(255,255,255,0.3);">Pesan & Konfigurasi</span>
             </div>
@@ -167,7 +151,7 @@
             <div class="h-4"></div>
         </nav>
 
-        {{-- Sidebar Footer ----------------------------------------------- --}}
+        
         <div class="px-4 py-4" style="border-top: 1px solid rgba(255,255,255,0.07); background: rgba(0,0,0,0.25);">
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-extrabold flex-shrink-0 shadow"
@@ -201,22 +185,20 @@
         </div>
     </aside>
 
-    {{-- ────────────────────────────────────────────────────────────
-         MAIN WRAPPER
-    ──────────────────────────────────────────────────────────────── --}}
+    
     <div class="lg:ml-64 min-h-screen flex flex-col">
 
-        {{-- ── TOP BAR ─────────────────────────────────────────────── --}}
+        
         <header class="sticky top-0 z-10" style="background:#fff; border-bottom: 1px solid #e8ecf0; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
             <div class="flex items-center h-[60px] px-4 lg:px-6 gap-3">
 
-                {{-- Mobile hamburger --}}
+                
                 <button @click="sidebarOpen = !sidebarOpen"
                         class="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors flex-shrink-0">
                     <i class="bi bi-list text-xl leading-none"></i>
                 </button>
 
-                {{-- Mobile brand --}}
+                
                 <div class="flex items-center gap-2 lg:hidden flex-shrink-0">
                     <div class="w-7 h-7 rounded-lg flex items-center justify-center"
                          style="background:linear-gradient(135deg,#FFB703,#fb8c00);">
@@ -225,19 +207,19 @@
                     <span class="text-sm font-bold text-gray-700">Admin Panel</span>
                 </div>
 
-                {{-- Spacer --}}
+                
                 <div class="flex-1"></div>
 
-                {{-- Right actions --}}
+                
                 <div class="flex items-center gap-1">
-                    {{-- Lihat Website --}}
+                    
                     <a href="{{ route('home') }}" target="_blank"
                        class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-primary hover:bg-primary/5 px-3 py-2 rounded-lg transition-colors">
                         <i class="bi bi-globe2 text-sm"></i>
                         <span>Lihat Website</span>
                     </a>
 
-                    {{-- Notification Bell --}}
+                    
                     @php $topbarUnread = \App\Models\ContactMessage::unread()->count(); @endphp
                     <a href="{{ route('admin.contact-messages.index') }}"
                        class="relative p-2 rounded-lg transition-colors {{ $topbarUnread > 0 ? 'text-primary bg-primary/5 hover:bg-primary/10' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100' }}">
@@ -249,10 +231,10 @@
                         @endif
                     </a>
 
-                    {{-- Divider --}}
+                    
                     <div class="hidden sm:block w-px h-7 bg-gray-200 mx-1"></div>
 
-                    {{-- User chip --}}
+                    
                     <div class="hidden sm:flex items-center gap-2.5 pl-1">
                         <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold flex-shrink-0 shadow-sm"
                              style="background:linear-gradient(135deg,#FFB703,#fb8c00);color:#0f1f3d;">
@@ -267,10 +249,10 @@
             </div>
         </header>
 
-        {{-- ── PAGE CONTENT ────────────────────────────────────────── --}}
+        
         <main class="flex-1 p-4 lg:p-6 page-content">
 
-            {{-- Flash: success --}}
+            
             @if(session('success'))
             <div x-data="{ show: true }" x-show="show" x-cloak
                  x-init="setTimeout(() => show = false, 5000)"
@@ -289,7 +271,7 @@
             </div>
             @endif
 
-            {{-- Flash: error --}}
+            
             @if(session('error'))
             <div x-data="{ show: true }" x-show="show" x-cloak
                  x-init="setTimeout(() => show = false, 6000)"
@@ -311,15 +293,13 @@
             {{ $slot }}
         </main>
 
-        {{-- Footer --}}
+        
         <footer class="px-6 py-4 text-center text-[11px] text-gray-400 border-t border-gray-200/70">
             &copy; {{ date('Y') }} Admin Panel &mdash; SDN 1 Banjaran. All rights reserved.
         </footer>
     </div>
 
-    {{-- ────────────────────────────────────────────────────────────
-         GLOBAL DELETE MODAL
-    ──────────────────────────────────────────────────────────────── --}}
+    
     <div x-show="hapusModal.buka" x-cloak
          class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
@@ -333,7 +313,7 @@
              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
 
-            {{-- Icon --}}
+            
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
                  style="background:linear-gradient(135deg,#fee2e2,#fecaca);">
                 <i class="bi bi-trash3-fill text-red-500 text-2xl"></i>

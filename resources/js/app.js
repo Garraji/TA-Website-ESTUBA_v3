@@ -5,9 +5,8 @@ import Alpine from 'alpinejs';
 window.Alpine = Alpine;
 document.documentElement.classList.add('js-ready');
 
-// ====================================
-// Global Application State
-// ====================================
+
+
 window.appState = () => {
     return {
         loading: true,
@@ -90,9 +89,8 @@ window.appState = () => {
     };
 };
 
-// ====================================
-// Carousel Component
-// ====================================
+
+
 window.carousel = () => {
     return {
         currentSlide: 0,
@@ -128,9 +126,8 @@ window.carousel = () => {
     };
 };
 
-// ====================================
-// Counter Component (For Stats)
-// ====================================
+
+
 window.counterUp = (element, target, duration = 2000) => {
     let current = 0;
     const increment = target / (duration / 16);
@@ -146,9 +143,8 @@ window.counterUp = (element, target, duration = 2000) => {
     }, 16);
 };
 
-// ====================================
-// Form Validator Component
-// ====================================
+
+
 window.formValidator = () => {
     return {
         formData: {
@@ -199,7 +195,7 @@ window.formValidator = () => {
             if (!this.validate()) return;
 
             this.loading = true;
-            // Simulated submission
+
             await new Promise(resolve => setTimeout(resolve, 1500));
 
             this.success = true;
@@ -224,9 +220,8 @@ window.formValidator = () => {
     };
 };
 
-// ====================================
-// Accordion Component
-// ====================================
+
+
 window.accordion = () => {
     return {
         activeItem: null,
@@ -241,9 +236,8 @@ window.accordion = () => {
     };
 };
 
-// ====================================
-// Modal Component
-// ====================================
+
+
 window.modal = () => {
     return {
         isOpen: false,
@@ -264,9 +258,8 @@ window.modal = () => {
     };
 };
 
-// ====================================
-// Intersection Observer for Scroll Animations
-// ====================================
+
+
 window.initScrollAnimations = () => {
     const observerOptions = {
         threshold: 0.1,
@@ -290,9 +283,8 @@ window.initScrollAnimations = () => {
     });
 };
 
-// ====================================
-// Generic reveal animation for UI blocks
-// ====================================
+
+
 window.initModernReveals = () => {
     const revealEls = document.querySelectorAll('[data-reveal]:not([data-reveal-init])');
     if (!revealEls.length) return;
@@ -328,12 +320,10 @@ window.initModernReveals = () => {
     });
 };
 
-// ====================================
-// Initialize Alpine
-// ====================================
+
+
 Alpine.start();
 
-// Initialize scroll animations after DOM ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         window.initScrollAnimations();

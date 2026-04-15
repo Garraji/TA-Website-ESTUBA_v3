@@ -4,7 +4,7 @@
         :backUrl="route('admin.galleries.index')"
     />
 
-    {{-- Upload Form --}}
+    
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
         <h3 class="text-base font-semibold text-gray-700 mb-4">Unggah Foto Baru</h3>
 
@@ -46,7 +46,7 @@
         </form>
     </div>
 
-    {{-- Foto yang Ada --}}
+    
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
         <div class="flex items-center justify-between mb-4">
             <h3 class="text-base font-semibold text-gray-700">Foto dalam Galeri ({{ count($photos) }})</h3>

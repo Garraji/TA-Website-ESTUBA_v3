@@ -24,7 +24,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Nama --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Nama Mata Pelajaran <span class="text-red-500">*</span></label>
                 <input type="text" name="name" value="{{ old('name', $subject->name ?? '') }}"
@@ -33,7 +33,7 @@
                 @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Ikon --}}
+            
             <div class="mb-4" x-data="{ iconClass: '{{ old('icon', $subject->icon ?? 'bi bi-book') }}' }">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Ikon (Bootstrap Icons)</label>
                 <div class="flex items-center gap-3">
@@ -48,7 +48,7 @@
                 @error('icon') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Deskripsi --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea name="description" rows="3"
@@ -56,7 +56,7 @@
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Kelas & Jam --}}
+            
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Kelas</label>
@@ -74,7 +74,7 @@
                 </div>
             </div>
 
-            {{-- Urutan --}}
+            
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label>
                 <input type="number" name="sort_order" value="{{ old('sort_order', $subject->sort_order ?? 0) }}"

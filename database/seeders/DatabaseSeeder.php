@@ -8,15 +8,15 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
+    
+
+
     public function run(): void
     {
         $adminEmail = env('ADMIN_EMAIL', 'banjaran1.sdn@gmail.com');
         $adminPassword = env('ADMIN_PASSWORD', 'Banjaran1sdn@');
 
-        // Create or update admin user with strong default credentials.
+        
         User::updateOrCreate(
             ['email' => $adminEmail],
             [

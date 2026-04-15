@@ -1,4 +1,4 @@
-<!-- Testimonial Card Component -->
+
 <div class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-2xl p-6 transition-all duration-300 hover:-translate-y-1 group cursor-pointer border-l-4 border-l-transparent hover:border-l-primary card-interactive" data-reveal>
     <div class="flex items-center mb-4">
         <div class="relative">

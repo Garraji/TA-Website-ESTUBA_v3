@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('achievements', function (Blueprint $table) {
-            // Nullable photo path – stored in public disk, used for featured cards on homepage
+            
             $table->string('photo')->nullable()->after('is_featured');
         });
     }

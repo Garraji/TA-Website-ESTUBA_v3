@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Gallery;
+use App\Services\SeoService;
 
 class SitemapController extends Controller
 {
@@ -20,5 +21,20 @@ class SitemapController extends Controller
         return response()
             ->view('sitemap', compact('articles', 'galleries'))
             ->header('Content-Type', 'application/xml; charset=utf-8');
+    }
+
+    public function robots()
+    {
+        if (!SeoService::shouldAllowIndexing()) {
+            $content = "User-agent: *\nDisallow: /\n";
+
+            return response($content)
+                ->header('Content-Type', 'text/plain; charset=utf-8');
+        }
+
+        $content = "User-agent: *\nAllow: /\n\nSitemap: " . route('sitemap') . "\n";
+
+        return response($content)
+            ->header('Content-Type', 'text/plain; charset=utf-8');
     }
 }

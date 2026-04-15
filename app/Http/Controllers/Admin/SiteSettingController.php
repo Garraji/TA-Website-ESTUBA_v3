@@ -50,7 +50,7 @@ class SiteSettingController extends Controller
         ];
     }
 
-    // ── School Profile ────────────────────────────────────────────────────────
+    
 
     public function schoolProfile()
     {
@@ -89,7 +89,7 @@ class SiteSettingController extends Controller
         return redirect()->route('admin.settings.school-profile')->with('success', 'Profil sekolah berhasil diperbarui.');
     }
 
-    // ── Vision & Mission ─────────────────────────────────────────────────────
+    
 
     public function visionMission()
     {
@@ -142,7 +142,7 @@ class SiteSettingController extends Controller
         return redirect()->route('admin.settings.vision-mission')->with('success', 'Visi & Misi berhasil diperbarui.');
     }
 
-    // ── SPMB / PPDB ──────────────────────────────────────────────────────────────
+    
 
     public function spmb()
     {
@@ -229,7 +229,7 @@ class SiteSettingController extends Controller
             ->toArray();
         SiteSetting::set('spmb_contacts', json_encode($contacts), 'spmb');
 
-        // Save schedule as JSON (filter out empty rows)
+        
         $schedule = collect($request->input('schedule', []))
             ->filter(fn($row) => !empty(trim($row['label'] ?? '')))
             ->values()
@@ -246,7 +246,7 @@ class SiteSettingController extends Controller
         return redirect()->route('admin.settings.spmb')->with('success', 'Pengaturan SPMB berhasil diperbarui.');
     }
 
-    // ── Principal ─────────────────────────────────────────────────────────────
+    
 
     public function principal()
     {
@@ -277,7 +277,7 @@ class SiteSettingController extends Controller
         if ($request->hasFile('principal_photo')) {
             $old = SiteSetting::get('principal_photo');
             if ($old && !str_starts_with($old, 'http')) Storage::disk('public')->delete($old);
-            $path = $request->file('principal_photo')->store('principal', 'public');
+            $path = $this->storeCompressedImage($request->file('principal_photo'), 'principal');
             SiteSetting::set('principal_photo', $path, 'principal');
         }
 
@@ -290,14 +290,18 @@ class SiteSettingController extends Controller
         return redirect()->route('admin.settings.principal')->with('success', 'Data kepala sekolah berhasil diperbarui.');
     }
 
-    // ── SEO Settings ──────────────────────────────────────────────────────────
+    
 
     public function seo()
     {
         $globals  = SiteSetting::group('seo');
         $pages    = SiteSetting::group('seo_pages');
 
-        // Define the ordered list of static pages with labels
+        if (!array_key_exists('seo_allow_indexing', $globals)) {
+            $globals['seo_allow_indexing'] = app()->environment('production') ? '1' : '0';
+        }
+
+        
         $pageList = [
             'seo_page_home'                     => 'Beranda',
             'seo_page_profil_tentang'            => 'Profil — Tentang Kami',
@@ -314,7 +318,7 @@ class SiteSettingController extends Controller
             'seo_page_spmb'                      => 'SPMB / PPDB',
         ];
 
-        // Parse each page's JSON into an array
+        
         $pageData = [];
         foreach ($pageList as $key => $label) {
             $pageData[$key] = array_merge(
@@ -333,21 +337,23 @@ class SiteSettingController extends Controller
             'seo_title_separator'     => 'required|string|max:20',
             'seo_default_description' => 'nullable|string|max:500',
             'seo_default_og_image'    => 'nullable|url|max:500',
+            'seo_allow_indexing'      => 'nullable|boolean',
             'pages'                   => 'nullable|array',
             'pages.*.title'           => 'nullable|string|max:100',
             'pages.*.description'     => 'nullable|string|max:500',
             'pages.*.og_image'        => 'nullable|url|max:500',
         ]);
 
-        // Global SEO settings
+        
         SiteSetting::set('seo_site_name',           $request->input('seo_site_name', ''),           'seo');
         SiteSetting::set('seo_title_separator',     $request->input('seo_title_separator', ' - '),  'seo');
         SiteSetting::set('seo_default_description', $request->input('seo_default_description', ''), 'seo');
         SiteSetting::set('seo_default_og_image',    $request->input('seo_default_og_image', ''),    'seo');
+        SiteSetting::set('seo_allow_indexing',      $request->has('seo_allow_indexing') ? '1' : '0', 'seo');
 
-        // Per-page SEO settings
+        
         foreach ($request->input('pages', []) as $key => $data) {
-            // Whitelist allowed page keys to prevent arbitrary key injection
+            
             if (!preg_match('/^seo_page_[a-z0-9_]+$/', $key)) {
                 continue;
             }

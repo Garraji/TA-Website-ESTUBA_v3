@@ -9,7 +9,7 @@
             @csrf
             @method('PUT')
 
-            <input type="hidden" name="original_academic_year" value="{{ $schedule->academic_year ?? '2024/2025' }}">
+            <input type="hidden" name="original_academic_year" value="{{ $schedule->academic_year ?? '2025/2026' }}">
             <input type="hidden" name="class_grade" value="{{ $classGrade }}">
 
             <div class="flex items-start justify-between mb-4 gap-4">
@@ -22,7 +22,7 @@
                             id="academic_year"
                             type="text"
                             name="academic_year"
-                            value="{{ old('academic_year', $schedule->academic_year ?? '2024/2025') }}"
+                            value="{{ old('academic_year', $schedule->academic_year ?? '2025/2026') }}"
                             class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-primary focus:ring-primary"
                             placeholder="Contoh: 2025/2026"
                             required
@@ -75,7 +75,7 @@
                             @endphp
 
                             @if($isBreak)
-                                {{-- Baris Istirahat --}}
+                                
                                 <tr class="bg-yellow-50">
                                     <td class="px-2 py-1.5 border border-gray-200 text-gray-500 font-medium">
                                         <input type="hidden" name="original_times[{{ $slotIndex }}]" value="{{ $slot }}">

@@ -25,7 +25,7 @@
                 @method('PUT')
             @endif
 
-            {{-- Judul --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Judul <span class="text-red-500">*</span></label>
                 <input type="text" name="title" value="{{ old('title', $article->title ?? '') }}"
@@ -34,7 +34,7 @@
                 @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Penulis --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Penulis</label>
                 <input type="text" name="author" value="{{ old('author', $article->author ?? 'Admin') }}"
@@ -42,7 +42,7 @@
                 @error('author') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Ringkasan --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Ringkasan / Excerpt</label>
                 <textarea name="excerpt" rows="3"
@@ -50,7 +50,7 @@
                 @error('excerpt') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Konten --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Konten <span class="text-red-500">*</span></label>
                 <textarea name="content" rows="15" required
@@ -58,7 +58,7 @@
                 @error('content') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Gambar --}}
+            
             @php $initArticleImg = ($article->exists && $article->image_url) ? $article->image_url : ''; @endphp
             <div class="mb-4" x-data="{ preview: {{ json_encode($initArticleImg) }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Sampul</label>
@@ -78,7 +78,7 @@
                 @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Tanggal Terbit --}}
+            
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal & Waktu Terbit</label>
                 <input type="datetime-local" name="published_at"
@@ -87,7 +87,7 @@
                 @error('published_at') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            {{-- Terbitkan --}}
+            
             <div class="mb-6" x-data="{ on: {{ old('is_published', $article->is_published ?? false) ? 'true' : 'false' }} }">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Status Penerbitan</label>
                 <input type="hidden" name="is_published" :value="on ? '1' : '0'">

@@ -1,7 +1,7 @@
 <?php echo '<?xml version="1.0" encoding="UTF-8"?>'; ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-    {{-- Static pages --}}
+    
     <url>
         <loc>{{ url('/') }}</loc>
         <changefreq>weekly</changefreq>
@@ -68,7 +68,7 @@
         <priority>0.8</priority>
     </url>
 
-    {{-- Dynamic: Articles --}}
+    
     @foreach($articles as $article)
     <url>
         <loc>{{ route('kegiatan.berita.detail', $article->slug) }}</loc>
@@ -78,7 +78,7 @@
     </url>
     @endforeach
 
-    {{-- Dynamic: Galleries --}}
+    
     @foreach($galleries as $gallery)
     <url>
         <loc>{{ route('kegiatan.galeri.detail', $gallery->slug) }}</loc>

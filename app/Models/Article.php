@@ -28,9 +28,9 @@ class Article extends Model
         return $query->published()->orderByDesc('published_at')->limit(6);
     }
 
-    /**
-     * Auto-generate a unique slug from title.
-     */
+    
+
+
     public static function generateSlug(string $title, ?int $exceptId = null): string
     {
         $slug = Str::slug($title);
